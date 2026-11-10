@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TdA</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;color:#111}
+  nav{display:flex;gap:1rem;padding:1rem;background:#eee;flex-wrap:wrap}
+  main{max-width:800px;margin:auto;padding:1rem}
+  .card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:.5rem 0}
+  input,button,textarea{padding:.5rem;margin:.2rem 0;font:inherit}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const $ = s => document.querySelector(s);
+const api = (url, opt = {}) => fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opt,
+  body: opt.body && JSON.stringify(opt.body) });
+const go = p => { history.pushState({}, '', p); render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-link]');
+  if (a) { e.preventDefault(); go(a.getAttribute('href')); }
+});
+window.onpopstate = render;
+
+async function render() {
+  const me = await (await api('/api/me')).json();
+  $('#nav').innerHTML = `<a data-link href="/">Domů</a><a data-link href="/courses">Kurzy</a>` +
+    (me.loggedIn ? `<a data-link href="/dashboard">Dashboard</a><a href="#" id="out">Odhlásit</a>`
+                 : `<a data-link href="/login">Přihlášení</a>`);
+  if ($('#out')) $('#out').onclick = async e => { e.preventDefault(); await api('/api/logout', { method: 'POST' }); go('/'); };
+  const p = location.pathname, app = $('#app');
+
+  if (p === '/') app.innerHTML = `<h1>Hello TdA</h1><a data-link href="/courses">Zobrazit kurzy</a>`;
+  else if (p === '/courses') {
+    app.innerHTML = `<h1>Kurzy</h1><input id="q" placeholder="Hledat podle názvu"><div id="list"></div>`;
+    const load = async () => {
+      const cs = await (await api('/api/courses?q=' + encodeURIComponent($('#q').value))).json();
+      $('#list').innerHTML = cs.map(c => `<div class="card"><h3><a data-link href="/courses/${c.uuid}">${c.name}</a></h3><p>${c.description}</p></div>`).join('');
+    };
+    $('#q').oninput = load; load();
+  } else if (p.startsWith('/courses/')) {
+    const r = await api('/api/courses/' + p.split('/')[2]);
+    if (!r.ok) return app.innerHTML = '<h1>Kurz nenalezen</h1>';
+    const c = await r.json();
+    app.innerHTML = `<h1>${c.name}</h1><p>${c.description}</p><!-- TODO: podklady, kvízy, feed -->`;
+  } else if (p === '/login') {
+    app.innerHTML = `<h1>Přihlášení</h1><input id="u" placeholder="Jméno"><br><input id="pw" type="password" placeholder="Heslo"><br><button id="b">Přihlásit</button><p id="err"></p>`;
+    $('#b').onclick = async () => {
+      const r = await api('/api/login', { method: 'POST', body: { username: $('#u').value, password: $('#pw').value } });
+      r.ok ? go('/dashboard') : $('#err').textContent = 'Špatné přihlašovací údaje';
+    };
+  } else if (p === '/dashboard') {
+    if (!me.loggedIn) return go('/login');
+    app.innerHTML = `<h1>Dashboard</h1><input id="n" placeholder="Název"><br><textarea id="d" placeholder="Popisek"></textarea><br><button id="add">Přidat kurz</button><div id="list"></div>`;
+    const load = async () => {
+      const cs = await (await api('/api/courses')).json();
+      $('#list').innerHTML = cs.map(c => `<div class="card"><b>${c.name}</b><p>${c.description}</p>
+        <button data-edit="${c.uuid}">Upravit</button><button data-del="${c.uuid}">Smazat</button></div>`).join('');
+    };
+    $('#add').onclick = async () => { await api('/api/courses', { method: 'POST', body: { name: $('#n').value, description: $('#d').value } }); $('#n').value = $('#d').value = ''; load(); };
+    $('#list').onclick = async e => {
+      const del = e.target.dataset.del, ed = e.target.dataset.edit;
+      if (del) { await api('/api/courses/' + del, { method: 'DELETE' }); load(); }
+      if (ed) {
+        const name = prompt('Nový název'); if (!name) return;
+        const description = prompt('Nový popisek') || '';
+        await api('/api/courses/' + ed, { method: 'PUT', body: { name, description } }); load();
+      }
+    };
+    load();
+  } else app.innerHTML = '<h1>404</h1>';
+}
+render();
+</script>
+</body>
+</html>
