@@ -1,0 +1,15 @@
+# Závislosti – instalují se přes "npm install"
+node_modules/
+
+# Složka s nahranými soubory – patří k datům, ne ke kódu
+uploads/*
+!uploads/.gitkeep
+
+# Systémové soubory
+.DS_Store
+Thumbs.db
+
+# Logy
+*.log
+npm-debug.log*
+
