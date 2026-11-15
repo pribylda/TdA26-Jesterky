@@ -3,10 +3,10 @@
    ══════════════════════════════════════════ */
 
 async function viewDashboard() {
-  // Ověř přihlášení
+  // Ověř přihlášení (server nepřihlášeného přesměruje také, tohle hlídá SPA navigaci)
   let me;
   try { me = await (await api('/api/me')).json(); } catch { me = {}; }
-  if (!me.loggedIn) { go('/login'); return; }
+  if (!me.loggedIn) { history.replaceState({}, '', '/login'); render(); return; }
 
   $('#app').innerHTML = `
     <div class="section">
@@ -14,82 +14,101 @@ async function viewDashboard() {
         <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">
         Dashboard – správa kurzů
       </h2>
-      <p class="section-subtitle">Přidávejte, upravujte a mažte kurzy.</p>
+      <p class="section-subtitle">Přidávejte, upravujte a mažte kurzy a jejich studijní materiály.</p>
 
-      <!-- Formulář pro přidání kurzu -->
-      <div class="card" style="margin-bottom:1.5rem;gap:.8rem">
-        <h3 style="font-size:1rem">Přidat nový kurz</h3>
-        <input id="new-name" class="form-input" placeholder="Název kurzu">
-        <textarea id="new-desc" class="form-input" placeholder="Popis kurzu"
-                  rows="3" style="resize:vertical"></textarea>
-        <button class="btn-blue" id="btn-add" style="width:fit-content">
-          + Přidat kurz
-        </button>
-      </div>
+      <form class="card" id="course-form" style="margin-bottom:1.5rem;gap:.8rem">
+        <h3 id="form-title" style="font-size:1rem">Přidat nový kurz</h3>
+        <input id="f-name" class="form-input" placeholder="Název kurzu" maxlength="120" required>
+        <textarea id="f-desc" class="form-input" placeholder="Krátký popisek kurzu"
+                  rows="3" maxlength="1000" style="resize:vertical"></textarea>
+        <p id="form-err" style="color:#c0392b;font-size:.9rem;min-height:1.2em"></p>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn-blue" id="btn-save" type="submit">+ Přidat kurz</button>
+          <button class="btn-blue" id="btn-cancel" type="button"
+                  style="display:none;background:#777">Zrušit úpravu</button>
+        </div>
+      </form>
 
-      <!-- Seznam existujících kurzů -->
-      <div class="courses-grid" id="dash-list">
-        <div class="empty">Načítám…</div>
-      </div>
+      <div class="courses-grid" id="dash-list"><div class="empty">Načítám…</div></div>
     </div>`;
 
+  let courses = [];
+  let editing = null; // uuid upravovaného kurzu
+
+  const resetForm = () => {
+    editing = null;
+    $('#f-name').value = $('#f-desc').value = '';
+    $('#form-title').textContent = 'Přidat nový kurz';
+    $('#btn-save').textContent = '+ Přidat kurz';
+    $('#btn-cancel').style.display = 'none';
+    $('#form-err').textContent = '';
+  };
+
   const load = async () => {
-    const cs  = await (await api('/api/courses')).json();
-    const el  = $('#dash-list');
+    const r = await api('/api/courses');
+    courses = await r.json();
+    const el = $('#dash-list');
     if (!el) return;
+    if (!courses.length) { el.innerHTML = '<div class="empty">Zatím žádné kurzy.</div>'; return; }
 
-    if (!cs.length) {
-      el.innerHTML = '<div class="empty">Zatím žádné kurzy.</div>';
-      return;
-    }
-
-    el.innerHTML = cs.map(c => `
+    el.innerHTML = courses.map(c => `
       <div class="card">
-        <div class="card-header"><h3>${c.name}</h3></div>
-        <p>${c.description || 'Bez popisu.'}</p>
+        <div class="card-header"><h3>${esc(c.name)}</h3></div>
+        <p>${esc(c.description) || 'Bez popisu.'}</p>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.updatedAt)}</span>
-          <span style="display:flex;gap:.5rem">
-            <button class="btn-blue"
-                    onclick="_editCourse('${c.uuid}','${encodeURIComponent(c.name)}','${encodeURIComponent(c.description || '')}')">
-              Upravit
-            </button>
-            <button class="btn-danger" onclick="_deleteCourse('${c.uuid}')">
-              Smazat
-            </button>
+          <span class="card-actions">
+            <a class="btn-blue" href="/dashboard/courses/${esc(c.uuid)}" data-link>Materiály a kvízy</a>
+            <button class="btn-blue" data-edit="${esc(c.uuid)}">Upravit</button>
+            <button class="btn-danger" data-del="${esc(c.uuid)}">Smazat</button>
           </span>
         </div>
       </div>`).join('');
   };
 
-  // Přidání kurzu
-  $('#btn-add').onclick = async () => {
-    const name = $('#new-name').value.trim();
-    if (!name) return;
-    await api('/api/courses', {
-      method: 'POST',
-      body: { name, description: $('#new-desc').value },
-    });
-    $('#new-name').value = $('#new-desc').value = '';
-    load();
-  };
+  // Delegované kliknutí na Upravit / Smazat
+  $('#dash-list').addEventListener('click', async e => {
+    const ed = e.target.closest('[data-edit]');
+    const dl = e.target.closest('[data-del]');
+    if (ed) {
+      const c = courses.find(x => x.uuid === ed.dataset.edit);
+      if (!c) return;
+      editing = c.uuid;
+      $('#f-name').value = c.name;
+      $('#f-desc').value = c.description || '';
+      $('#form-title').textContent = 'Upravit kurz';
+      $('#btn-save').textContent = 'Uložit změny';
+      $('#btn-cancel').style.display = '';
+      $('#form-err').textContent = '';
+      $('#course-form').scrollIntoView({ behavior: 'smooth' });
+      $('#f-name').focus();
+    } else if (dl) {
+      if (!confirm('Opravdu smazat kurz?')) return;
+      const r = await api('/api/courses/' + encodeURIComponent(dl.dataset.del), { method: 'DELETE' });
+      if (r.status === 401) return go('/login');
+      if (editing === dl.dataset.del) resetForm();
+      load();
+    }
+  });
 
-  // Smazání (globální funkce – volaná z inline onclick)
-  window._deleteCourse = async uuid => {
-    if (!confirm('Opravdu smazat kurz?')) return;
-    await api('/api/courses/' + uuid, { method: 'DELETE' });
-    load();
-  };
+  $('#btn-cancel').onclick = resetForm;
 
-  // Úprava (globální funkce – volaná z inline onclick)
-  window._editCourse = async (uuid, encName, encDesc) => {
-    const name = prompt('Nový název:', decodeURIComponent(encName));
-    if (!name) return;
-    const description = prompt('Nový popis:', decodeURIComponent(encDesc)) || '';
-    await api('/api/courses/' + uuid, { method: 'PUT', body: { name, description } });
+  // Přidání / uložení úpravy
+  $('#course-form').onsubmit = async e => {
+    e.preventDefault();
+    const name = $('#f-name').value.trim();
+    if (!name) { $('#form-err').textContent = 'Název kurzu je povinný.'; return; }
+    const description = $('#f-desc').value.trim();
+    if (!description) { $('#form-err').textContent = 'Krátký popisek kurzu je povinný.'; return; }
+    const body = { name, description };
+    const r = editing
+      ? await api('/api/courses/' + encodeURIComponent(editing), { method: 'PUT', body })
+      : await api('/api/courses', { method: 'POST', body });
+    if (r.status === 401) return go('/login');
+    if (!r.ok) { $('#form-err').textContent = 'Uložení se nezdařilo.'; return; }
+    resetForm();
     load();
   };
 
   load();
 }
-

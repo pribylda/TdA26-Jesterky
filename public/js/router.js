@@ -11,10 +11,12 @@ function go(path) {
   render();
 }
 
-/* Zachycení kliknutí na [data-link] kotvy – SPA navigace */
+/* SPA navigace: kliknutí na [data-link] odkaz nebo na kartu s [data-href] */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-link]');
-  if (a) { e.preventDefault(); go(a.getAttribute('href')); }
+  if (a) { e.preventDefault(); go(a.getAttribute('href')); return; }
+  const card = e.target.closest('[data-href]');
+  if (card && !e.target.closest('a, button')) go(card.dataset.href);
 });
 
 /* Tlačítko Zpět/Vpřed v prohlížeči */
@@ -29,7 +31,7 @@ async function updateNav() {
 
     if (me.loggedIn) {
       authEl.innerHTML = `
-        <a href="/dashboard" data-link style="font-weight:700;color:var(--blue)">Dashboard</a>
+        <a href="/dashboard" data-link class="nav-dashboard">Dashboard</a>
         <button class="btn-login" id="btn-logout" style="margin-left:.5rem">Odhlásit</button>`;
       $('#btn-logout').onclick = async () => {
         await api('/api/logout', { method: 'POST' });
@@ -37,13 +39,14 @@ async function updateNav() {
       };
     } else {
       authEl.innerHTML = `
-        <button class="btn-login" onclick="go('/login')">Přihlásit se</button>`;
+        <a class="btn-login" href="/login" data-link>Přihlásit se</a>`;
     }
   } catch { /* server nedostupný – necháme výchozí stav */ }
 }
 
 /* ── Hlavní render funkce ───────────────────────────────────── */
 async function render() {
+  stopFeed();          // zavře SSE spojení předchozí stránky
   updateNav();
   const p = location.pathname;
 
@@ -52,6 +55,7 @@ async function render() {
   else if (p.startsWith('/courses/')) viewCourseDetail(p.split('/')[2]);
   else if (p === '/login')          viewLogin();
   else if (p === '/dashboard')      viewDashboard();
+  else if (p.startsWith('/dashboard/courses/')) viewDashboardCourse(p.split('/')[3]);
   else                              view404();
 }
 

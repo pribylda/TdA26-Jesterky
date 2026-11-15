@@ -12,14 +12,18 @@
 
 /* ── Design tokeny (barvy z brandmanuálu TdA) ── */
 :root {
-  --blue:       #0070bb;
-  --blue-dark:  #0257a5;
-  --black:      #1d1d1b;
+  --blue:       #0070BB;   /* základní – vzdělávání */
+  --green:      #91F5AD;   /* základní – rozvoj */
+  --blue-dark:  #0257A5;
+  --mint:       #6DD4B1;
+  --teal:       #49B3B4;
+  --sky:        #2592B8;
+  --black:      #1A1A1A;
   --white:      #ffffff;
   --bg:         #f4f7fb;
   --card-bg:    #ffffff;
   --border:     #d6e4f0;
-  --text-muted: #6b7a8d;
+  --text-muted: #5b6b7a;
   --radius:     12px;
   --shadow:     0 2px 12px rgba(2, 87, 165, .10);
 }

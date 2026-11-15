@@ -1,7 +1,53 @@
 # Tour de App – tým Jesterky
 
-**Členové týmu:** Anna Uhlířová & David Přibyl  
-**Technologie:** Node.js (v26), Express, SQLite (vestavěný modul `node:sqlite`), vanilla JS (SPA)
+## Tým
+
+**Název týmu:** Jesterky
+
+| Člen | Role |
+|---|---|
+| Anna Uhlířová | _doplňte roli_ |
+| David Přibyl | _doplňte roli_ |
+
+## Použité technologie
+
+- **Backend:** Node.js (v22.5 a novější, testováno na v22 a v26), Express 4
+- **Databáze:** SQLite přes vestavěný modul `node:sqlite` (žádné nativní knihovny, nic se nekompiluje)
+- **Frontend:** vanilla JavaScript (SPA s vlastním routerem), HTML5, CSS3 – bez frameworků a bez build kroku
+- **Real-time:** Server-Sent Events (SSE) pro informační kanál kurzu
+- **Brandmanuál TdA:** písmo Dosis, barvy `#0070BB`, `#0257A5`, `#91F5AD`, `#1A1A1A`, oficiální loga a ikony ze složky `public/assets/`
+
+## Rychlý start a doba nasazení
+
+Potřebujete jen Node.js 22.5+ (Docker ani žádná databáze se neinstalují).
+
+```bash
+cd "projekt jesterky"
+npm install      # jediná závislost je Express
+npm start        # aplikace běží na http://localhost:3000
+```
+
+**Doba nasazení:** `npm install` trvá řádově sekundy (naměřeno cca 1 s s cache, na čisté instalaci do cca 10 s podle rychlosti sítě), server je po `npm start` připravený za méně než 1 s. Celé nasazení tedy zabere zhruba 10–15 sekund (bez instalace samotného Node.js). Databáze je v paměti a naplní se sama při startu, takže není co migrovat ani konfigurovat.
+
+Port lze změnit proměnnou `PORT`. Přihlášení lektora: uživatel `lecturer`, heslo `TdA26!`.
+
+## Co aplikace umí
+
+- **Kurzy** – katalog s vyhledáváním, detail kurzu; lektor kurzy vytváří, upravuje a maže (fáze 1).
+- **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem (fáze 2).
+- **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky pro lektora (fáze 3).
+- **Informační kanál** – příspěvky lektora (úprava s označením, mazání), automatické události a okamžité zobrazení přes SSE (fáze 4).
+
+## Brandmanuál a responzivita
+
+- Používáme pouze oficiální písmo, barvy, loga a ikony TdA; ikony akcí, kanálu a dalších prvků jsou z dodaných podkladů.
+- Rozhraní jsme ověřili v Chromu v šířkách **375 px (telefon), 768 px (tablet) a 1366 px (počítač)** na všech stránkách (domů, kurzy, detail kurzu, přihlášení, dashboard, správa kurzu). Nikde se neobjevuje vodorovné posouvání, navigace se na malých displejích zmenšuje a tlačítka se zalamují pod text.
+- Ovládací prvky mají popisky, stavy chyb mají `role="alert"` a animace respektují `prefers-reduced-motion`.
+
+## Další informace
+
+- Veškerý text z databáze se na frontendu escapuje (ochrana proti XSS), hesla jsou hashovaná (scrypt), SQL dotazy jsou parametrizované a platí CSP bez inline skriptů (podrobnosti v části Zabezpečení níže).
+- Podrobná dokumentace API a jednotlivých fází je dále v tomto souboru.
 
 ---
 
@@ -15,14 +61,20 @@
 6. [API – přehled dostupných adres](#api--přehled-dostupných-adres)
 7. [Přihlášení](#přihlášení)
 8. [Plán dalšího vývoje](#-plán-dalšího-vývoje)
+9. [Zabezpečení](#zabezpečení)
+10. [Soulad s OpenAPI specifikací](#soulad-s-openapi-specifikací-tour-de-app)
+11. [Fáze 2 – studijní podklady ke kurzu](#fáze-2--studijní-podklady-ke-kurzu)
+12. [Fáze 3 – kvízy](#fáze-3--kvízy)
+13. [Fáze 4 – informační kanál a SSE](#fáze-4--informační-kanál-a-sse)
 
 ---
 
 ## Co tento projekt dělá?
 
-Tato aplikace je jednoduchý **výukový portál Think different Academy** (fáze 1).
+Tato aplikace je jednoduchý **výukový portál Think different Academy** (fáze 1–4: kurzy, studijní materiály, kvízy a informační kanál).
 - **Studenti / návštěvníci** mohou prohlížet nabídku kurzů a vyhledávat v nich bez nutnosti přihlášení.
-- **Lektor** se může přihlásit do administrace (Dashboard) a spravovat kurzy (přidávat nové, upravovat název a popis, mazat).
+- **Lektor** se může přihlásit do administrace (Dashboard) a spravovat kurzy (přidávat nové, upravovat název a popis, mazat), k nim studijní materiály (soubory a odkazy), kvízy a příspěvky v informačním kanálu.
+- **Studenti** ke kurzu navíc vidí materiály, mohou vyplňovat kvízy a sledovat novinky v kurzu živě.
 
 Aplikace běží jako webový server na Node.js. V prohlížeči funguje jako moderní **SPA (Single Page Application)** – stránka se při klikání na odkazy nepřenačítá celá, pouze JavaScript dynamicky vyměňuje obsah.
 
@@ -33,7 +85,7 @@ Aplikace běží jako webový server na Node.js. V prohlížeči funguje jako mo
 Projekt se spouští **přímo v terminálu** (PowerShell, Příkazový řádek nebo Bash) bez nutnosti instalovat Docker.
 
 ### Požadavky
-- Nainstalovaný [Node.js](https://nodejs.org/) verze **v22.5 nebo novější** (plně otestováno a optimalizováno pro **Node.js v26**).
+- Nainstalovaný [Node.js](https://nodejs.org/) verze **v22.5 nebo novější** (testováno na v22 a v26).
 
 > **Proč není potřeba nic složitého instalovat?**  
 > Používáme vestavěný modul `node:sqlite`, který je přímo součástí moderního Node.js. Díky tomu není potřeba kompilovat žádné externí knihovny přes C++ nástroje a projekt funguje okamžitě na všech počítačích.
@@ -42,7 +94,7 @@ Projekt se spouští **přímo v terminálu** (PowerShell, Příkazový řádek 
 
 ```bash
 # 1. Přejdi do složky projektu
-cd projekt_jesterky
+cd "projekt jesterky"
 
 # 2. Nainstaluj závislosti (pouze při prvním spuštění nebo po stažení z GitHubu)
 npm install
@@ -62,8 +114,8 @@ Server ukončíš stisknutím zkratky `Ctrl + C` v terminálu.
 ## Aktuální struktura souborů a složek
 
 ```
-projekt_jesterky/
-├── server.js                  ← 🧠 Hlavní běžící server (Express + node:sqlite API)
+projekt jesterky/
+├── server.js                  ← 🧠 Vstupní bod, jen spouští src/server.js
 ├── package.json               ← 📦 Konfigurace projektu, skripty a závislosti
 ├── package-lock.json          ← 🔒 Přesné uzamčené verze nainstalovaných balíčků
 ├── .gitignore                 ← 🙈 Seznam souborů, které se nenahrávají na GitHub
@@ -78,41 +130,53 @@ projekt_jesterky/
 │   │   ├── api.js             ← Pomocné funkce pro volání API a formátování
 │   │   ├── router.js          ← Klientský router (obsluha URL a přepínání stránek)
 │   │   └── views/             ← Samostatné JavaScriptové moduly jednotlivých obrazovek
-│   │       ├── home.js        ← Domovská stránka (Hero, statistiky, přehled)
+│   │       ├── home.js        ← Domovská stránka (Hero, „O nás“, nejnovější kurzy)
 │   │       ├── courses.js     ← Seznam všech kurzů s vyhledáváním
-│   │       ├── courseDetail.js← Detail konkrétního kurzu
+│   │       ├── courseDetail.js← Detail kurzu včetně studijních materiálů
 │   │       ├── login.js       ← Přihlašovací formulář pro lektora
-│   │       └── dashboard.js   ← Administrace kurzů (přidání, úprava, smazání)
+│   │       ├── dashboard.js   ← Administrace kurzů (přidání, úprava, smazání)
+│   │       ├── quiz.js        ← Kvízy na stránce kurzu: spuštění, vyplnění, výsledek (fáze 3)
+│   │       ├── feed.js        ← Informační kanál kurzu: živé zobrazení (SSE), správa příspěvků pro lektora (fáze 4)
+│   │       ├── dashboardQuizzes.js ← Správa kvízů a jejich výsledků pro lektora (fáze 3)
+│   │       └── dashboardCourse.js ← Správa materiálů a kvízů jednoho kurzu (fáze 2 + 3)
 │   └── assets/                ← Statické soubory podle brandmanuálu
 │       ├── TdA _ Fonts/       ← Oficiální písmo Dosis (TTF soubory)
-│       ├── TdA _ Icons/       ← Ikony v SVG a PNG (obtížnosti, akce, zvířátka)
+│       ├── TdA _ Icons/       ← Ikony v SVG a PNG (úrovně, akce, zvířátka)
 │       └── TdA _ Logo/        ← Oficiální loga TdA v SVG a PNG
 │
-├── src/                       ← 🏗️ Modulární architektura pro budoucí fáze projektu
+├── src/                       ← 🏗️ Backend: Express aplikace, databáze, middleware, routy a služby
 │   ├── server.js              ← Startovací skript backendu
 │   ├── app.js                 ← Konfigurace Express aplikace a middleware
 │   ├── config.js              ← Nastavení portů, limitů a přístupů
 │   ├── db/
 │   │   ├── index.js           ← Připojení k databázi
-│   │   ├── schema.js          ← SQL schémata tabulek
+│   │   ├── schema.js          ← SQL schémata tabulek (users, courses, materials, quizzes, questions, submissions, feed_posts)
 │   │   └── seed.js            ← Naplnění databáze vzorovými daty
 │   ├── middleware/
 │   │   ├── auth.js            ← Kontrola přihlášení lektora
-│   │   └── errors.js          ← Jednotné ošetření chyb (400, 404, 500)
+│   │   ├── errors.js          ← Jednotné ošetření chyb (400, 404, 500)
+│   │   ├── security.js        ← Bezpečnostní hlavičky (CSP…) a kontrola Origin (CSRF)
+│   │   └── rateLimit.js       ← Omezení počtu neúspěšných přihlášení
 │   ├── routes/                ← Oddělené routy pro jednotlivé fáze
 │   │   ├── api.js             ← Informace o organizaci
 │   │   ├── auth.js            ← Login, logout, ověření relace
 │   │   ├── courses.js         ← Správa kurzů
-│   │   ├── materials.js       ← Nahrávání a stahování podkladů (fáze 2)
-│   │   ├── quizzes.js         ← Kvízy a testy (fáze 3)
-│   │   ├── feed.js            ← Příspěvky v kurzech (fáze 4)
+│   │   ├── materials.js       ← API podkladů kurzu: soubory a odkazy (fáze 2)
+│   │   ├── files.js           ← Stahování souborů (/uploads) a faviconů (/favicons)
+│   │   ├── quizzes.js         ← API kvízů, odevzdání a výsledků (fáze 3)
+│   │   ├── feed.js            ← API informačního kanálu a SSE stream (fáze 4)
 │   │   └── pages.js           ← Obsluha HTML šablon
 │   └── services/
-│       ├── sse.js             ← Real-time přenos dat (Server-Sent Events)
-│       ├── feedEvents.js      ← Automatické generování příspěvků
-│       └── favicon.js         ← Stahování ikon webů u odkazů
+│       ├── password.js        ← Hashování hesel (scrypt)
+│       ├── materials.js       ← Převod podkladů z databáze na JSON podle specifikace
+│       ├── quizzes.js         ← Kvízy: validace, ukládání, vyhodnocení, statistiky (fáze 3)
+│       ├── multipart.js       ← Zpracování nahrávaných souborů (multipart/form-data)
+│       ├── files.js           ← Ukládání a mazání souborů na disku
+│       ├── sse.js             ← Server-Sent Events: odběratelé podle kurzu, rozesílání, heartbeat (fáze 4)
+│       ├── feedEvents.js      ← Ukládání příspěvků a automatických událostí + jejich rozeslání (fáze 4)
+│       └── favicon.js         ← Stahování ikon webů u odkazů (s ochranou proti SSRF)
 │
-└── uploads/                   ← 📁 Úložiště pro nahrané soubory (materiály)
+└── uploads/                   ← 📁 Nahrané soubory (název = UUID); favicons/ = ikony odkazů
     └── .gitkeep
 ```
 
@@ -123,12 +187,7 @@ projekt_jesterky/
 ### Kořenová složka projektu
 
 #### `server.js`
-Aktuální **hlavní server aplikace**.
-- Využívá framework **Express**.
-- Pro databázi využívá moderní vestavěný modul **`node:sqlite`** (`DatabaseSync`), který běží v paměti (`:memory:`).
-- Při spuštění automaticky vytvoří tabulku `courses` a vloží základní ukázková data.
-- Zpracovává všechny API požadavky (`/api/login`, `/api/courses` atd.).
-- Servíruje statické soubory z adresáře `public/` pod URL předponou `/static/`.
+Pouze vstupní bod – načte `src/server.js`. Veškerá logika backendu je ve složce `src/`.
 
 #### `package.json`
 Základní konfigurační soubor Node.js projektu.
@@ -155,49 +214,64 @@ Jediný HTML soubor aplikace (Single Page Application). Neobsahuje žádné zbyt
 - Načítá JavaScriptové soubory ve správném pořadí (pomocné funkce → jednotlivé pohledy → router).
 
 #### Složka `public/css/`
-- **`base.css`**: Základní nastavení vzhledu – import lokálního písma Dosis z `assets/`, definice barevných proměnných z brandmanuálu (`--blue: #0070bb`, `--blue-dark: #0257a5`, `--black: #1d1d1b`), CSS reset a globální nastavení textu.
-- **`components.css`**: Styly pro opakující se komponenty – navigace, hero sekce, karty kurzů (`.card`), odznaky obtížnosti (`.badge`), formuláře a tlačítka.
+- **`base.css`**: Základní nastavení vzhledu – import lokálního písma Dosis z `assets/`, definice barevných proměnných z brandmanuálu (`--blue: #0070bb`, `--blue-dark: #0257a5`, `--black: #1a1a1a`), CSS reset a globální nastavení textu.
+- **`components.css`**: Styly pro opakující se komponenty – navigace, hero sekce, karty kurzů (`.card`), formuláře a tlačítka.
 
 #### Složka `public/js/`
 - **`api.js`**: Pomocné funkce pro komunikaci se serverem:
   - `api(url, options)` – obal nad funkcí `fetch`, který automaticky nastavuje hlavičky a převádí data na JSON.
-  - `diffBadge(level)` – vygeneruje HTML odznak s ikonkou podle zadané obtížnosti kurzu.
+  - `esc(text)` – escapuje text před vložením do HTML (ochrana proti XSS).
   - `formatDate(isoString)` – formátuje datum do přehledné české podoby.
 - **`router.js`**: Klientský směrovač (router):
   - Hlídá změny v URL adrese (jak při kliknutí na odkaz, tak při použití tlačítek Zpět/Vpřed v prohlížeči).
-  - Volá funkci `render()`, která podle cesty (`/`, `/courses`, `/login`, `/dashboard`) spustí odpovídající view.
+  - Volá funkci `render()`, která podle cesty (`/`, `/courses`, `/courses/:uuid`, `/login`, `/dashboard`, `/dashboard/courses/:uuid`, jinak stránka 404) spustí odpovídající view.
   - Spravuje zobrazení přihlašovacího tlačítka v navigaci (`updateNav`).
 
 #### Složka `public/js/views/`
 Každá „stránka" má svůj vlastní oddělený soubor:
-- **`home.js` (`viewHome`)**: Domovská stránka – uvítací Hero banner, živá statistika počtu kurzů a výběr nejnovějších kurzů.
+- **`home.js` (`viewHome`)**: Domovská stránka – uvítací Hero banner, krátký text „O nás“ a výběr až 6 nejnovějších kurzů.
 - **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledávacím polem.
-- **`courseDetail.js` (`viewCourseDetail`)**: Obrazovka s podrobnostmi o kurzu a připravenými bloky pro materiály a kvízy.
+- **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu, informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
 - **`login.js` (`viewLogin`)**: Přihlašovací formulář pro lektora s ošetřením chyb.
-- **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu a možnost upravovat nebo mazat existující kurzy.
+- **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu, úprava a mazání existujících kurzů a odkaz **Materiály a kvízy** na správu jednoho kurzu.
+- **`dashboardCourse.js` (`viewDashboardCourse`)**: Správa jednoho kurzu: studijní materiály (soubory a odkazy), informační kanál a kvízy.
+- **`dashboardQuizzes.js`**: Editor kvízů a zobrazení jejich výsledků pro lektora (součást `dashboardCourse.js`).
+- **`quiz.js`**: Kvízy na stránce kurzu – spuštění, vyplnění a zobrazení výsledku (součást `courseDetail.js`).
+- **`feed.js`**: Informační kanál kurzu – živé zobrazení přes SSE a správa příspěvků pro lektora (součást `courseDetail.js` a `dashboardCourse.js`).
 
 #### Složka `public/assets/`
 Všechny grafické podklady z dodaného brandmanuálu:
 - **`TdA _ Fonts/`**: TTF soubory písma Dosis (různé tloušťky i variabilní font).
-- **`TdA _ Icons/`**: Vektorové (SVG) i rastrové (PNG) ikony pro jednotlivé úrovně obtížnosti (beginner, easy, medium, hard, extreme), systémové ikony a maskot.
+- **`TdA _ Icons/`**: Vektorové (SVG) i rastrové (PNG) ikony (úrovně obtížnosti beginner až extreme, akce, systémové ikony a maskot). Aplikace používá jen část z nich; kurzy zatím obtížnost nemají.
 - **`TdA _ Logo/`**: Oficiální logotypy Think different Academy v různých barevných variantách.
 
 ---
 
-### Složka `src/` – Připravená modulární struktura backendu
+### Složka `src/` – Backend
 
-Pro další rozvoj aplikace (fáze 2–4) je k dispozici čistě oddělená adresářová struktura, kam se postupně přenese logika ze souboru `server.js`:
-- **`src/app.js`**: Nastavení Expressu, načtení middleware a registrace všech cest.
-- **`src/config.js`**: Centrální konfigurace (číslo portu, limity velikosti nahrávaných souborů na 30 MB, povolené formáty).
-- **`src/db/`**: Oddělené vytvoření databáze (`index.js`), SQL schémata všech tabulek (`schema.js`) a výchozí data (`seed.js`).
-- **`src/middleware/`**: Bezpečnostní mezivrstvy – ověření lektora (`auth.js`) a chybové stavy (`errors.js`).
-- **`src/routes/`**: Každá entita má své vlastní routy (`courses.js`, `materials.js`, `quizzes.js`, `feed.js`).
-- **`src/services/`**: Speciální služby – `sse.js` pro Server-Sent Events, `feedEvents.js` pro automatické notifikace a `favicon.js` pro stahování ikon odkazů.
+- **`server.js`** – spuštění serveru, **`app.js`** – sestavení Express aplikace (middleware + routy), **`config.js`** – nastavení (port, limity, lektorský účet; lze přepsat proměnnými prostředí `PORT`, `LECTURER_USERNAME`, `LECTURER_PASSWORD`).
+- **`db/`** – `index.js` (připojení, SQLite v paměti), `schema.js` (tabulky `users`, `courses`, `materials`, `quizzes`, `questions`, `submissions`, `feed_posts`), `seed.js` (výchozí data při každém startu).
+- **`middleware/`** – `auth.js` (session, `requireAuth`), `security.js` (hlavičky, CSP, kontrola Origin), `rateLimit.js` (omezení pokusů o login), `errors.js` (JSON chyby).
+- **`routes/`** – `api.js`, `auth.js`, `courses.js`, `pages.js` (SPA); `materials.js` (fáze 2) a `quizzes.js` (fáze 3) jsou hotové, `feed.js` (fáze 4) je hotový.
+- **`services/`** – `password.js` (hashování hesel); `sse.js` a `feedEvents.js` (fáze 4), `favicon.js` (fáze 2) a další služby kvízů a souborů.
+
+---
+
+## Zabezpečení
+
+- Hesla jsou hashovaná (scrypt se solí), porovnání je v konstantním čase i pro neexistující uživatele.
+- Session: náhodné 256bitové ID, cookie `HttpOnly; SameSite=Lax` (+ `Secure` přes HTTPS), platnost 8 h, nové ID při každém přihlášení.
+- Administrace webu (`/dashboard`, `/dashboard/courses/:uuid`) přesměruje nepřihlášeného na `/login` a výsledky kvízů (`GET /api/quizzes/{quizId}/results`) vyžadují přihlášení vždy (401).
+- Zápisové endpointy API (`POST/PUT/DELETE` u kurzů, materiálů, kvízů a kanálu) jsou podle zadání (OpenAPI) **ve výchozím stavu veřejné**. Po nastavení proměnné prostředí `API_WRITE_AUTH=1` vyžadují přihlášení lektora (401).
+- Omezení pokusů o přihlášení (10 neúspěšných za minutu z jedné adresy → 429).
+- Ochrana proti XSS: veškerý text z databáze se na frontendu escapuje; CSP `script-src 'self'` (bez inline skriptů).
+- Další hlavičky: `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Cache-Control: no-store` pro API; kontrola hlavičky `Origin` (ochrana proti CSRF) platí vždy pro `/api/login` a `/api/logout`; pro ostatní zápisy do API se zapíná spolu s `API_WRITE_AUTH=1`.
+- Všechny SQL dotazy jsou parametrizované; vstupy se validují (typ, délka názvu a popisku, formát UUID); limit velikosti těla požadavku.
 
 ---
 
 ### Složka `uploads/`
-Místo, kam se budou ukládat nahrané studijní materiály (PDF, prezentace, obrázky) ve fázi 2. Je ignorována systémem Git.
+Místo, kam se ukládají nahrané studijní materiály (soubory z fáze 2) a ve složce `favicons/` ikony webů u odkazů. Obsah složky je ignorován systémem Git (kromě `.gitkeep`).
 
 ---
 
@@ -208,10 +282,10 @@ Uživatel v prohlížeči (index.html + router.js + views/*.js)
        │
        │  HTTP požadavky přes fetch (GET, POST, PUT, DELETE)
        ▼
-   server.js (Express server běží na portu 3000)
+   server.js → src/server.js (Express server běží na portu 3000)
        │
        ├── /api/courses  ──► SQLite databáze (v paměti přes node:sqlite)
-       ├── /api/login    ──► Ověření jména/hesla → uložení relace do Set(sid)
+       ├── /api/login    ──► Ověření jména/hesla → uložení relace v paměti serveru (Map sid → uživatel)
        ├── /static/*     ──► Vrací CSS, JS skripty a obrázky z public/
        └── /*            ──► Vrací index.html (SPA fallback pro všechny URL)
 ```
@@ -232,12 +306,14 @@ Uživatel v prohlížeči (index.html + router.js + views/*.js)
 | `GET` | `/api` | Veřejné | Informace o organizaci (Student Cyber Games) |
 | `GET` | `/api/me` | Veřejné | Zjistí, zda je uživatel aktuálně přihlášen jako lektor |
 | `POST` | `/api/login` | Veřejné | Přihlášení lektora (ověří heslo a nastaví cookie `sid`) |
-| `POST` | `/api/logout` | Přihlášený | Odhlášení lektora a smazání session |
+| `POST` | `/api/logout` | Veřejné | Odhlášení lektora a smazání session |
 | `GET` | `/api/courses` | Veřejné | Seznam všech kurzů (podporuje vyhledávání přes `?q=název`) |
 | `GET` | `/api/courses/:uuid` | Veřejné | Získání detailu jednoho kurzu podle UUID |
-| `POST` | `/api/courses` | **Pouze lektor** | Vytvoření nového kurzu (`name`, `description`) |
-| `PUT` | `/api/courses/:uuid` | **Pouze lektor** | Úprava existujícího kurzu |
-| `DELETE` | `/api/courses/:uuid` | **Pouze lektor** | Smazání kurzu |
+| `POST` | `/api/courses` | Zápis (viz poznámka) | Vytvoření nového kurzu (`name`, `description`) |
+| `PUT` | `/api/courses/:uuid` | Zápis (viz poznámka) | Úprava existujícího kurzu |
+| `DELETE` | `/api/courses/:uuid` | Zápis (viz poznámka) | Smazání kurzu |
+
+**Poznámka k oprávněním „Zápis“:** podle OpenAPI specifikace je API veřejné, proto je zápis ve výchozím stavu otevřený. S `API_WRITE_AUTH=1` je dostupný jen přihlášenému lektorovi (jinak `401`). Přihlášení chrání vždy administraci ve webu.
 
 ---
 
@@ -262,12 +338,113 @@ Projekt je rozdělen do navazujících soutěžních fází:
   - Vytvoření, zobrazení, vyhledávání, úprava a mazání kurzů.
   - Přihlašování lektora a ochrana administrátorských endpointů.
   - Responzivní frontend s využitím oficiální identity TdA (font Dosis, ikony, barvy).
-- [ ] **Fáze 2 – Studijní podklady a soubory**
+- [x] **Fáze 2 – Studijní podklady a soubory**
   - Nahrávání souborů ke kurzu (limit do 30 MB, kontrola povolených přípon).
   - Ukládání souborů do složky `uploads/` a stahování pro studenty.
-- [ ] **Fáze 3 – Kvízy a hodnocení**
-  - Tvorba kvízových otázek a možností odpovědí lektorem.
-  - Vyplňování kvízu studenty a vyhodnocení výsledků.
-- [ ] **Fáze 4 – Živý feed a Server-Sent Events (SSE)**
-  - Real-time proud zpráv pro studenty v kurzu.
-  - Automatické generování událostí (přidání materiálu, spuštění kvízu).
+- [x] **Fáze 3 – Kvízy a hodnocení**
+  - Tvorba, úprava a mazání kvízů a jednotlivých otázek lektorem.
+  - Vyplňování kvízu studenty, skóre a správné odpovědi po odevzdání, anonymní výsledky pro lektora.
+- [x] **Fáze 4 – Informační kanál a Server-Sent Events (SSE)**
+  - Příspěvky lektora (přidání, úprava s označením „upraveno“, mazání).
+  - Automatické události (nový materiál, nový kvíz).
+  - Okamžité zobrazení u všech připojených uživatelů přes SSE, vše uloženo v databázi.
+
+## Soulad s OpenAPI specifikací (Tour de App)
+
+- Všechny cesty z dodané specifikace jsou implementované, včetně `/api/courses/{courseId}/quizzes/{quizId}` a `/submit`; odevzdání kvízu vrací `200`, odpovědi se přiřazují podle `uuid` otázky a odpověď obsahuje `correctPerQuestion`.
+- Otázky kvízů vždy obsahují správnou odpověď (`correctIndex` / `correctIndices`), jak říká schéma `Question`. Webový frontend ji studentovi ukáže až po odevzdání kvízu.
+
+- Specifikace říká, že API je veřejné bez autentizace, proto jsou `POST/PUT/DELETE /api/courses` ve výchozím stavu bez přihlášení. Přihlášení lektora chrání administraci ve webu. Přihlášení pro zápis do API lze zapnout proměnnou prostředí `API_WRITE_AUTH=1`.
+- `PUT /api/courses/{id}` přijímá `name` i `description` nepovinně (mění jen poslaná pole).
+- `GET /api/courses/{id}` vrací i pole `materials`, `quizzes` a `feed` (informační kanál, od nejnovějšího).
+
+## Fáze 2 – studijní podklady ke kurzu
+
+**API** (`/api/courses/{courseId}/materials`, viz OpenAPI): `GET` (seznam od nejnovějšího), `POST`, `PUT /{materialId}`, `DELETE /{materialId}`.
+
+- **Soubor** (`multipart/form-data`: `type=file`, `name`, `description`, `file`): povoleny `.pdf .docx .txt .png .jpg .jpeg .gif .mp4 .mp3`, max. 30 MB. Nepodporovaný formát nebo příliš velký soubor → `400 Bad Request`. Soubory se ukládají do `uploads/` pod náhodným UUID názvem a stahují se vždy jako příloha (`/uploads/<uuid>.<přípona>`).
+- **Odkaz** (`application/json`: `type=url`, `name`, `description`, `url`): jen `http://` a `https://`. Favicon cílové stránky se stáhne na server (`/favicons/…`); stahování je chráněné proti SSRF (žádné lokální/privátní adresy, časový a velikostní limit).
+- `PUT` mění jen poslaná pole; u souboru lze poslat i nový soubor (starý se smaže). Typ materiálu měnit nelze.
+- Smazání kurzu nebo materiálu smaže i soubory z disku. Při startu se osiřelé soubory z minulého běhu smažou (databáze je jen v paměti).
+- Do detailu kurzu (`GET /api/courses/{id}`) se materiály vracejí v poli `materials`.
+
+**Frontend:** studenti vidí materiály v detailu kurzu pod hlavními informacemi (`/courses/:uuid`). Lektor je spravuje v `/dashboard` → tlačítko **Materiály a kvízy** u kurzu (`/dashboard/courses/:uuid`).
+
+**Nastavení** (`src/config.js`): `UPLOAD_DIR` (proměnná prostředí, výchozí `uploads/`), `MAX_FILE_BYTES`, `ALLOWED_FILES`.
+
+> Pozor: na hostingu musí být adresář pro nahrávání zapisovatelný. Jinak nastavte `UPLOAD_DIR` na zapisovatelnou cestu (např. `/tmp/uploads`).
+
+## Fáze 3 – kvízy
+
+**Model:** kvíz patří ke kurzu a má otázky dvou typů – `singleChoice` (jedna správná odpověď) a `multipleChoice` (více správných). Kvíz, otázka i odevzdání mají vlastní UUID. Kurz může mít libovolně kvízů; vždy se řadí od nejnovějšího.
+
+**API:**
+
+| Metoda | Adresa | Oprávnění | Popis |
+|---|---|---|---|
+| `GET` | `/api/courses/{courseId}/quizzes` | Veřejné | Kvízy kurzu (nejnovější první), včetně `attemptsCount` |
+| `POST` | `/api/courses/{courseId}/quizzes` | zápis (viz níže) | Vytvoření kvízu (`title`, `questions`) → `201` |
+| `GET` | `/api/courses/{courseId}/quizzes/{quizId}` | Veřejné | Detail kvízu |
+| `PUT` | `/api/courses/{courseId}/quizzes/{quizId}` | zápis | Úprava názvu a/nebo otázek |
+| `DELETE` | `/api/courses/{courseId}/quizzes/{quizId}` | zápis | Smazání kvízu i jeho výsledků → `204` |
+| `POST` | `/api/courses/{courseId}/quizzes/{quizId}/submit` | Veřejné | Odevzdání kvízu, vrací skóre a správné odpovědi → `200` |
+| `GET` | `/api/courses/{courseId}/quizzes/{quizId}/results` | **Pouze lektor** | Anonymní výsledky všech odevzdání |
+
+Stejné operace jsou dostupné i na zkrácených adresách `/api/quizzes/{quizId}`, `/api/quizzes/{quizId}/submit` a `/api/quizzes/{quizId}/results` (používá je frontend). Kvíz, který nepatří do kurzu v adrese, vrací `404`.
+
+„Zápis“ se řídí stejně jako u kurzů: ve výchozím stavu otevřený, s `API_WRITE_AUTH=1` jen pro přihlášeného lektora. Výsledky (`/results`) vyžadují přihlášení **vždy**.
+
+**Otázka** (`questions[]` při vytvoření / úpravě):
+
+```json
+{ "type": "singleChoice",   "question": "Který tag vytvoří odkaz?", "options": ["<a>", "<link>"], "correctIndex": 0 }
+{ "type": "multipleChoice", "question": "Které značky jsou sémantické?", "options": ["<header>", "<div>", "<footer>"], "correctIndices": [0, 2] }
+```
+
+Limity: 2–10 možností, název kvízu max. 120 znaků, text otázky 500, možnost 200, max. 100 otázek (`src/config.js`). Neplatný vstup → `400`, neexistující kvíz/kurz/otázka → `404`.
+
+**Úprava otázek:** `PUT` s polem `questions` posílá celý nový seznam. Otázka s existujícím `uuid` se upraví (UUID zůstane), otázka bez `uuid` se přidá, otázky, které v seznamu chybí, se smažou. Pořadí otázek určuje pořadí v poli. Úprava je atomická (transakce).
+
+**Odevzdání:** `POST …/submit` s tělem `{ "answers": [{ "uuid": "…", "selectedIndices": [0, 2] }] }`, kde `uuid` je UUID otázky (u `singleChoice` lze poslat i `selectedIndex`; přijímá se také `questionUuid` a nepovinný `comment`). Za každou otázku je 1 bod; u `multipleChoice` se bod dá jen když jsou vybrány přesně všechny správné možnosti a žádná špatná. Nezodpovězená otázka = 0 bodů. Odpověď (`200`) obsahuje `quizUuid`, `score`, `maxScore`, `submittedAt`, `correctPerQuestion` (pole `true`/`false` v pořadí otázek), `attemptsCount` a u každé otázky v poli `results` také `selectedIndices`, `correctIndices`, `isCorrect`.
+
+**Správné odpovědi** jsou podle OpenAPI součástí každé otázky v `GET` (`correctIndex` u `singleChoice`, `correctIndices` u `multipleChoice`). Webová aplikace je studentovi ukáže až po odevzdání kvízu.
+
+**Anonymita:** tabulka `submissions` obsahuje jen skóre, odpovědi a čas odevzdání – žádné ID uživatele, IP adresu ani cookie. Veřejně je vidět pouze počet vyplnění (`attemptsCount`, na stránce kurzu „Vyplněno 3×“).
+
+**Frontend:** studenti vidí kvízy v detailu kurzu pod materiály a spouští je tlačítkem **Spustit kvíz** přímo na stránce; po odeslání vidí skóre, svoje odpovědi a správné odpovědi. Lektor kvízy spravuje v `/dashboard` → **Materiály a kvízy** (`/dashboard/courses/:uuid`): přidání, úprava jednotlivých otázek a možností, mazání a tlačítko **Výsledky** (počet vyplnění, průměrná úspěšnost, úspěšnost jednotlivých otázek, seznam odevzdání).
+
+> Poznámka: úpravou textu nebo možností otázky se starší výsledky nepřepočítávají; zůstávají tak, jak byly v okamžiku odevzdání.
+
+## Fáze 4 – informační kanál a SSE
+
+**Model:** každý kurz má vlastní kanál. Položka (`feed_posts`) má unikátní `uuid`, `type`, `message`, `edited` a časová razítka `createdAt` a `updatedAt` (ISO 8601, UTC). Jsou dva typy:
+
+- `manual` – příspěvek lektora. Lze ho upravit (pak má `edited: true` a v kanálu je vidět štítek „upraveno“ s časem úpravy) a smazat.
+- `system` – automatická událost s polem `event` (`material_created` při přidání studijního materiálu, `quiz_created` při vytvoření kvízu). Neupravuje se (`403`), smazat ji lze.
+
+**API:**
+
+| Metoda | Adresa | Oprávnění | Popis |
+|---|---|---|---|
+| `GET` | `/api/courses/{courseId}/feed` | Veřejné | Kanál kurzu, nejnovější první |
+| `POST` | `/api/courses/{courseId}/feed` | zápis | Nový příspěvek lektora (`message`, max. 2000 znaků) → `201` |
+| `PUT` | `/api/courses/{courseId}/feed/{postId}` | zápis | Úprava textu, nastaví `edited: true` |
+| `DELETE` | `/api/courses/{courseId}/feed/{postId}` | zápis | Smazání → `204` |
+| `GET` | `/api/courses/{courseId}/feed/stream` | Veřejné | SSE stream (`text/event-stream`) |
+
+„Zápis“ se řídí stejně jako u kurzů a kvízů (ve výchozím stavu otevřený, s `API_WRITE_AUTH=1` jen pro přihlášeného lektora). Prázdná nebo příliš dlouhá zpráva → `400`, neexistující kurz nebo příspěvek → `404`.
+
+**SSE:** prohlížeč si otevře jediné trvalé spojení (`new EventSource('/api/courses/{id}/feed/stream')`) a server do něj posílá pojmenované události, jejichž `data` je JSON:
+
+| Událost | Kdy | Obsah `data` |
+|---|---|---|
+| `created` | nový příspěvek nebo automatická událost | celý příspěvek |
+| `new_post` | totéž jako `created` (název z příkladu v OpenAPI, pro jiné klienty) | celý příspěvek |
+| `updated` | příspěvek byl upraven | celý příspěvek |
+| `deleted` | příspěvek byl smazán | `{ "uuid": "…" }` |
+
+Postup je vždy stejný: akce → uložení do databáze → okamžité rozeslání všem připojeným uživatelům daného kurzu. Server posílá každých 25 s komentář `: ping`, aby spojení nezavřela proxy, a hlavičku `X-Accel-Buffering: no`, aby odpověď nebyla bufferována. Po výpadku se prohlížeč připojí sám (`retry: 3000`) a frontend si kanál znovu načte, aby nic nezmeškal. Při smazání kurzu se jeho spojení zavřou.
+
+**Frontend:** studenti vidí sekci **Novinky v kurzu** nad materiály v detailu kurzu a nové položky se objeví samy (indikátor „Živě“). Lektor kanál spravuje v `/dashboard/courses/:uuid` (formulář pro nový příspěvek, **Upravit**, **Smazat**); přidá-li tam materiál nebo kvíz, událost se v kanálu objeví automaticky. Text se vždy escapuje (XSS) a spojení se zavírá při opuštění stránky.
+
+> Poznámka: databáze je v paměti, takže se kanál po restartu serveru vrací k výchozím datům (viz `src/db/seed.js`).

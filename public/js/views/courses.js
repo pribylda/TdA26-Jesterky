@@ -20,7 +20,9 @@ function viewCourses() {
 
   const load = async () => {
     const q  = $('#q')?.value || '';
-    const cs = await (await api('/api/courses?q=' + encodeURIComponent(q))).json();
+    let cs;
+    try { cs = await (await api('/api/courses?q=' + encodeURIComponent(q))).json(); }
+    catch { const e = $('#course-list'); if (e) e.innerHTML = '<div class="empty">Nepodařilo se načíst kurzy.</div>'; return; }
     const el = $('#course-list');
     if (!el) return;
 
@@ -34,15 +36,15 @@ function viewCourses() {
     }
 
     el.innerHTML = cs.map(c => `
-      <div class="card" onclick="go('/courses/${c.uuid}')">
+      <div class="card" data-href="/courses/${esc(c.uuid)}">
         <div class="card-header">
-          <h3>${c.name}</h3>
+          <h3>${esc(c.name)}</h3>
           ${diffBadge(c.difficulty)}
         </div>
-        <p>${c.description || 'Bez popisu.'}</p>
+        <p>${esc(c.description) || 'Bez popisu.'}</p>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.createdAt)}</span>
-          <a href="/courses/${c.uuid}" data-link>Otevřít &rsaquo;</a>
+          <a href="/courses/${esc(c.uuid)}" data-link>Otevřít &rsaquo;</a>
         </div>
       </div>`).join('');
   };

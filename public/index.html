@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Think different Academy</title>
+  <meta name="description" content="Think different Academy – vzdělávací platforma pro rozvoj kritického a kreativního myšlení.">
+  <meta name="theme-color" content="#0070BB">
+  <link rel="icon" type="image/svg+xml" href="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_erb.svg">
 
   <!-- Styly -->
   <link rel="stylesheet" href="/static/css/base.css">
@@ -14,14 +17,14 @@
   <!-- Navigace – obsah vyplní router.js -->
   <nav>
     <a class="nav-logo" href="/" data-link>
-      <img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni.svg"
+      <img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1.svg"
            alt="Think different Academy">
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/" data-link>Domů</a></li>
       <li><a href="/courses" data-link>Kurzy</a></li>
       <li id="nav-auth">
-        <button class="btn-login" onclick="go('/login')">Přihlásit se</button>
+        <a class="btn-login" href="/login" data-link>Přihlásit se</a>
       </li>
     </ul>
   </nav>
@@ -32,7 +35,7 @@
   <!-- Patička -->
   <footer>
     <img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_bily.svg" alt="">
-    &copy; 2026 Think different Academy &mdash; Student Cyber Games
+    &copy; 2026 Think different Academy &mdash; nezisková organizace
   </footer>
 
   <!-- JavaScript: pořadí načítání je důležité! -->
@@ -43,8 +46,12 @@
   <script src="/static/js/views/home.js"></script>
   <script src="/static/js/views/courses.js"></script>
   <script src="/static/js/views/courseDetail.js"></script>
+  <script src="/static/js/views/quiz.js"></script>
+  <script src="/static/js/views/feed.js"></script>
   <script src="/static/js/views/login.js"></script>
   <script src="/static/js/views/dashboard.js"></script>
+  <script src="/static/js/views/dashboardQuizzes.js"></script>
+  <script src="/static/js/views/dashboardCourse.js"></script>
 
   <!-- 3) Router – spustí render() jako poslední (views musí být načteny) -->
   <script src="/static/js/router.js"></script>

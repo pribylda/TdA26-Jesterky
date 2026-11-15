@@ -1,0 +1,53 @@
+// Centrální konfigurace aplikace.
+module.exports = {
+  PORT: Number(process.env.PORT) || 3000,
+
+  // Pevně daný lektorský účet (registrace se zatím neřeší).
+  // Hodnoty lze přepsat proměnnými prostředí, ve výchozím stavu platí zadání.
+  LECTURER_USERNAME: process.env.LECTURER_USERNAME || 'lecturer',
+  LECTURER_PASSWORD: process.env.LECTURER_PASSWORD || 'TdA26!',
+
+  // Specifikace Tour de App říká, že API je veřejné (bez autentizace). Zápis do API je proto
+  // ve výchozím stavu otevřený; přihlášení chrání jen administraci ve webu.
+  // API_WRITE_AUTH=1 vyžaduje přihlášení i pro POST/PUT/DELETE.
+  API_WRITE_AUTH: process.env.API_WRITE_AUTH === '1',
+
+  SESSION_TTL_MS: 8 * 60 * 60 * 1000,   // platnost přihlášení: 8 hodin
+  LOGIN_MAX_ATTEMPTS: 10,               // max. pokusů o přihlášení …
+  LOGIN_WINDOW_MS: 60 * 1000,           // … za 1 minutu z jedné adresy
+
+  BODY_LIMIT: '256kb',                  // kvíz s mnoha otázkami je větší než kurz
+
+  // Fáze 2: studijní materiály
+  UPLOAD_DIR: process.env.UPLOAD_DIR || require('path').join(__dirname, '..', 'uploads'),
+  MAX_FILE_BYTES: 30 * 1024 * 1024,     // max. 30 MB na jeden soubor
+  MATERIAL_NAME_MAX: 120,
+  MATERIAL_DESCRIPTION_MAX: 1000,
+  MATERIAL_URL_MAX: 2048,
+  // Povolené přípony souborů a jejich MIME typ (typ určuje server, ne klient).
+  ALLOWED_FILES: {
+    pdf:  'application/pdf',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    txt:  'text/plain',
+    png:  'image/png',
+    jpg:  'image/jpeg',
+    jpeg: 'image/jpeg',
+    gif:  'image/gif',
+    mp4:  'video/mp4',
+    mp3:  'audio/mpeg',
+  },
+  FAVICON_TIMEOUT_MS: 3000,
+  FAVICON_ALLOW_PRIVATE: process.env.FAVICON_ALLOW_PRIVATE === '1', // jen pro testy!
+  // Fáze 3: kvízy
+  QUIZ_TITLE_MAX: 120,
+  QUIZ_QUESTION_MAX: 500,
+  QUIZ_OPTION_MAX: 200,
+  QUIZ_OPTIONS_MIN: 2,
+  QUIZ_OPTIONS_MAX: 10,
+  QUIZ_QUESTIONS_MAX: 100,
+  // Fáze 4: informační kanál
+  FEED_MESSAGE_MAX: 2000,
+  SSE_HEARTBEAT_MS: 25 * 1000,          // komentář „:ping“ drží spojení otevřené i přes proxy
+  COURSE_NAME_MAX: 120,
+  COURSE_DESCRIPTION_MAX: 1000,
+};
