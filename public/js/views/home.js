@@ -72,6 +72,7 @@ async function _loadHomeCourses() {
         <div class="meta-tags">
           ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
           ${c.teacher  ? `<span class="tag-teacher">👤 ${esc(c.teacher)}</span>` : ''}
+          ${courseStatusBadge(c.closedAt)}
         </div>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.createdAt)}</span>
