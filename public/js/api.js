@@ -53,6 +53,46 @@ function diffBadge(level) {
 }
 
 /**
+ * Zjistí, zda je kurz již uzavřený podle data closedAt.
+ */
+function isCourseClosed(closedAt) {
+  if (!closedAt) return false;
+  const d = new Date(closedAt);
+  return !isNaN(d.getTime()) && d <= new Date();
+}
+
+/**
+ * Vrátí HTML odznaku se stavem kurzu (Aktivní s budoucím datem nebo Uzavřený s datem).
+ */
+function courseStatusBadge(closedAt) {
+  if (!closedAt) return '<span class="tag-active">✅ Aktivní</span>';
+  return isCourseClosed(closedAt)
+    ? `<span class="tag-closed">🔒 Uzavřen (${formatDate(closedAt)})</span>`
+    : `<span class="tag-active">📅 Uzavře se: ${formatDate(closedAt)}</span>`;
+}
+
+/**
+ * Vrátí HTML náhledového obrázku kurzu, nebo výchozí pozadí ze složky assets s logem TdA.
+ * Pokud je kurz uzavřený, obrázek i pozadí se zobrazí černobíle (grayscale).
+ */
+function courseThumbHtml(c) {
+  const hasImg = !!(c && c.imageUrl);
+  const closed = isCourseClosed(c && c.closedAt);
+  const classes = ['card-thumb'];
+  if (!hasImg) classes.push('card-thumb-default');
+  if (closed) classes.push('is-closed');
+
+  return `
+    <div class="${classes.join(' ')}">
+      ${hasImg ? `<img src="${esc(c.imageUrl)}" alt="${esc(c.name)}" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('card-thumb-default');">` : ''}
+      <img class="card-thumb-icon"
+           src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
+           alt="Think different Academy">
+      ${closed ? '<span class="thumb-closed-badge">🔒 Uzavřeno</span>' : ''}
+    </div>`;
+}
+
+/**
  * Formátuje ISO datum do českého formátu.
  * @param {string} iso
  */

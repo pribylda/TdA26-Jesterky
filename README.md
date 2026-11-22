@@ -33,7 +33,7 @@ Port lze změnit proměnnou `PORT`. Přihlášení lektora: uživatel `lecturer`
 
 ## Co aplikace umí
 
-- **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, stav aktivní/uzavřený, řazení), detail kurzu; lektor kurzy vytváří (jméno lektora se propisuje automaticky z přihlášení), upravuje a maže (pouze své vlastní kurzy).
+- **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, stav aktivní/uzavřený, řazení), detail kurzu; lektor kurzy vytváří s povinnými poli (název, popisek, předmět, obtížnost, datum uzavření; jméno lektora se propisuje automaticky z přihlášení), může nahrát volitelný náhledový obrázek (nebo se použije výchozí motiv s logem z `public/assets/`), upravuje a maže (pouze své vlastní kurzy). U uzavřených kurzů je obrázek černobílý a běžní uživatelé nemohou stahovat soubory ani vypracovávat kvízy.
 - **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem; spravovat smí pouze autor kurzu (fáze 2).
 - **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky; kvízy smí vytvářet a upravovat pouze autor kurzu (fáze 3).
 - **Informační kanál** – příspěvky lektora (úprava s označením, mazání), automatické události a okamžité zobrazení přes SSE; spravuje autor kurzu (fáze 4).

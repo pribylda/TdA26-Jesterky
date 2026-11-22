@@ -6,44 +6,77 @@ const config = require('../config');
 const { writeGuard, currentUser, requireAuth } = require('../middleware/auth');
 const { listMaterials } = require('../services/materials');
 const { listQuizzes } = require('../services/quizzes');
-const { removeFile } = require('../services/files');
+const { removeFile, extOf, saveCoverImage, removeCoverImage } = require('../services/files');
+const { parseMultipart, HttpError } = require('../services/multipart');
 const { listFeed } = require('../services/feedEvents');
 const sse = require('../services/sse');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ALLOWED_IMG_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'];
 const now = () => new Date().toISOString();
 const getCourse = uuid => db.prepare('SELECT * FROM courses WHERE uuid = ?').get(uuid);
 const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-// Ověří a očistí tělo požadavku; vrací { name, description, subject, difficulty, closedAt } nebo { error }.
+// Pomocná funkce pro čtení vstupu kurzu (JSON nebo multipart se souborem náhledu)
+async function readCourseInput(req) {
+  if ((req.headers['content-type'] || '').toLowerCase().startsWith('multipart/form-data')) {
+    return parseMultipart(req);
+  }
+  return { fields: req.body && typeof req.body === 'object' ? req.body : {}, file: null };
+}
+
+// Ověří a očistí tělo požadavku; vrací { name, description, subject, difficulty, closedAt, imageUrl } nebo { error }.
+// Při vytváření jsou pole name, description, subject, difficulty a closedAt povinná.
 // Při aktualizaci (existing) jsou pole nepovinná a chybějící se ponechají.
-// Jméno lektora (teacher) a authorId se neberou z těla, ale automaticky z přihlášeného uživatele.
 function parseCourse(body, existing) {
-  const { name, description, subject, difficulty, closedAt } = body || {};
+  const { name, description, subject, difficulty, closedAt, imageUrl } = body || {};
+
+  // Název
   if (name === undefined && existing) { /* ponechat */ }
   else if (typeof name !== 'string' || !name.trim())
-    return { error: 'Pole name je povinné' };
+    return { error: 'Název kurzu je povinný' };
   else if (name.trim().length > config.COURSE_NAME_MAX)
     return { error: `Název může mít nejvýše ${config.COURSE_NAME_MAX} znaků` };
-  if (description != null && typeof description !== 'string')
-    return { error: 'Pole description musí být text' };
-  if ((description || '').length > config.COURSE_DESCRIPTION_MAX)
+
+  // Popisek
+  if (description === undefined && existing) { /* ponechat */ }
+  else if (typeof description !== 'string' || !description.trim())
+    return { error: 'Krátký popisek kurzu je povinný' };
+  else if (description.trim().length > config.COURSE_DESCRIPTION_MAX)
     return { error: `Popisek může mít nejvýše ${config.COURSE_DESCRIPTION_MAX} znaků` };
-  if (subject != null && typeof subject !== 'string')
-    return { error: 'Pole subject musí být text' };
-  if ((subject || '').length > config.COURSE_SUBJECT_MAX)
+
+  // Předmět
+  if (subject === undefined && existing) { /* ponechat */ }
+  else if (typeof subject !== 'string' || !subject.trim())
+    return { error: 'Předmět kurzu je povinný' };
+  else if (subject.trim().length > config.COURSE_SUBJECT_MAX)
     return { error: `Předmět může mít nejvýše ${config.COURSE_SUBJECT_MAX} znaků` };
-  if (difficulty != null && difficulty !== '' && !config.COURSE_DIFFICULTIES.includes(difficulty))
-    return { error: `Neplatná obtížnost` };
+
+  // Obtížnost
+  const validDiffs = config.COURSE_DIFFICULTIES.filter(Boolean);
+  if (difficulty === undefined && existing) { /* ponechat */ }
+  else if (!difficulty || !validDiffs.includes(difficulty))
+    return { error: `Obtížnost je povinná (povolené: ${validDiffs.join(', ')})` };
+
+  // Datum uzavření
   const dateRe = /^\d{4}-\d{2}-\d{2}$/;
-  if (closedAt != null && closedAt !== '' && !dateRe.test(closedAt))
-    return { error: 'Datum uzavření musí být ve formátu RRRR-MM-DD' };
+  if (closedAt === undefined && existing) { /* ponechat */ }
+  else if (!closedAt || !dateRe.test(closedAt))
+    return { error: 'Datum uzavření je povinné ve formátu RRRR-MM-DD' };
+
+  // Náhledový obrázek (nepovinný)
+  if (imageUrl != null && typeof imageUrl !== 'string')
+    return { error: 'Pole imageUrl musí být text' };
+  if ((imageUrl || '').length > 2048)
+    return { error: 'Cesta k obrázku je příliš dlouhá' };
+
   return {
     name:        name === undefined ? existing.name : name.trim(),
-    description: description === undefined && existing ? existing.description : (description || '').trim(),
-    subject:     subject     === undefined && existing ? existing.subject     : (subject     || '').trim(),
-    difficulty:  difficulty  === undefined && existing ? existing.difficulty  : (difficulty  || ''),
-    closedAt:    closedAt    === undefined && existing ? existing.closedAt    : (closedAt    || ''),
+    description: description === undefined ? existing.description : description.trim(),
+    subject:     subject     === undefined ? existing.subject     : subject.trim(),
+    difficulty:  difficulty  === undefined ? existing.difficulty  : difficulty,
+    closedAt:    closedAt    === undefined ? existing.closedAt    : closedAt,
+    imageUrl:    imageUrl    === undefined && existing ? existing.imageUrl : (imageUrl || '').trim(),
   };
 }
 
@@ -77,23 +110,47 @@ router.get('/:uuid', (req, res) => {
   c ? res.json({ ...c, materials: listMaterials(c.uuid, req), quizzes: listQuizzes(c.uuid), feed: listFeed(c.uuid) }) : res.status(404).json({ message: 'Kurz nenalezen' });
 });
 
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   const user = currentUser(req);
   if (!user) return res.status(401).json({ message: 'Pro vytvoření kurzu musíte být přihlášen' });
 
-  const p = parseCourse(req.body);
-  if (p.error) return res.status(400).json({ message: p.error });
+  let fields, file;
+  try {
+    const input = await readCourseInput(req);
+    fields = input.fields;
+    file = input.file;
+  } catch (err) {
+    return res.status(err.status || 400).json({ message: err.message || 'Chyba při čtení dat' });
+  }
+
+  let imageUrl = (fields.imageUrl || '').trim();
+  if (file) {
+    const ext = extOf(file.filename);
+    if (!ALLOWED_IMG_EXTS.includes(ext)) {
+      return res.status(400).json({ message: `Nepodporovaný formát obrázku. Povolené: ${ALLOWED_IMG_EXTS.join(', ')}` });
+    }
+    if (file.data.length > 5 * 1024 * 1024) {
+      return res.status(400).json({ message: 'Obrázek je příliš velký (max. 5 MB)' });
+    }
+    imageUrl = saveCoverImage(file.data, ext);
+  }
+
+  const p = parseCourse({ ...fields, imageUrl });
+  if (p.error) {
+    if (file) removeCoverImage(imageUrl);
+    return res.status(400).json({ message: p.error });
+  }
 
   const uuid = crypto.randomUUID(), t = now();
   const authorId = user.uuid;
   const teacher = user.username;
 
-  db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?)')
-    .run(uuid, p.name, p.description, p.subject, teacher, p.difficulty, p.closedAt, authorId, t, t);
+  db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .run(uuid, p.name, p.description, p.subject, teacher, p.difficulty, p.closedAt, authorId, p.imageUrl, t, t);
   res.status(201).json(getCourse(uuid));
 });
 
-router.put('/:uuid', (req, res) => {
+router.put('/:uuid', async (req, res) => {
   const existing = getCourse(req.params.uuid);
   if (!existing) return res.status(404).json({ message: 'Kurz nenalezen' });
 
@@ -105,11 +162,42 @@ router.put('/:uuid', (req, res) => {
     return res.status(403).json({ message: 'Tento kurz může upravit pouze lektor, který jej vytvořil' });
   }
 
-  const p = parseCourse(req.body, existing);
-  if (p.error) return res.status(400).json({ message: p.error });
+  let fields, file;
+  try {
+    const input = await readCourseInput(req);
+    fields = input.fields;
+    file = input.file;
+  } catch (err) {
+    return res.status(err.status || 400).json({ message: err.message || 'Chyba při čtení dat' });
+  }
 
-  db.prepare('UPDATE courses SET name = ?, description = ?, subject = ?, difficulty = ?, closedAt = ?, updatedAt = ? WHERE uuid = ?')
-    .run(p.name, p.description, p.subject, p.difficulty, p.closedAt, now(), req.params.uuid);
+  let imageUrl = fields.imageUrl !== undefined ? fields.imageUrl.trim() : existing.imageUrl;
+  let newCoverUploaded = false;
+  if (file) {
+    const ext = extOf(file.filename);
+    if (!ALLOWED_IMG_EXTS.includes(ext)) {
+      return res.status(400).json({ message: `Nepodporovaný formát obrázku. Povolené: ${ALLOWED_IMG_EXTS.join(', ')}` });
+    }
+    if (file.data.length > 5 * 1024 * 1024) {
+      return res.status(400).json({ message: 'Obrázek je příliš velký (max. 5 MB)' });
+    }
+    imageUrl = saveCoverImage(file.data, ext);
+    newCoverUploaded = true;
+  }
+
+  const p = parseCourse({ ...fields, imageUrl }, existing);
+  if (p.error) {
+    if (newCoverUploaded) removeCoverImage(imageUrl);
+    return res.status(400).json({ message: p.error });
+  }
+
+  // Pokud byl nahrán nový cover nebo byl obrázek změněn/odebrán, starý lokální smažeme
+  if ((newCoverUploaded || (fields.imageUrl !== undefined && fields.imageUrl !== existing.imageUrl)) && existing.imageUrl) {
+    removeCoverImage(existing.imageUrl);
+  }
+
+  db.prepare('UPDATE courses SET name = ?, description = ?, subject = ?, difficulty = ?, closedAt = ?, imageUrl = ?, updatedAt = ? WHERE uuid = ?')
+    .run(p.name, p.description, p.subject, p.difficulty, p.closedAt, p.imageUrl, now(), req.params.uuid);
   res.json(getCourse(req.params.uuid));
 });
 
@@ -128,7 +216,11 @@ router.delete('/:uuid', (req, res) => {
   // soubory materiálů smažeme z disku (řádky v databázi zmizí kaskádně)
   const files = db.prepare("SELECT storedName FROM materials WHERE courseId = ? AND type = 'file'").all(req.params.uuid);
   const r = db.prepare('DELETE FROM courses WHERE uuid = ?').run(req.params.uuid);
-  if (r.changes) { files.forEach(f => removeFile(f.storedName)); sse.closeCourse(req.params.uuid); }
+  if (r.changes) {
+    files.forEach(f => removeFile(f.storedName));
+    if (existing.imageUrl) removeCoverImage(existing.imageUrl);
+    sse.closeCourse(req.params.uuid);
+  }
   r.changes ? res.status(204).end() : res.status(404).json({ message: 'Kurz nenalezen' });
 });
 

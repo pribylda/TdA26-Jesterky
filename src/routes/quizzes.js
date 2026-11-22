@@ -58,7 +58,14 @@ const handlers = {
     res.status(204).end();
   },
   // Odevzdání: veřejné a anonymní – neukládá se IP, cookie ani žádný identifikátor uživatele.
-  submit:  (req, res) => res.status(200).json(Q.submitQuiz(req.quiz, req.body)),
+  // Pokud je kurz uzavřen, studenti kvízy odevzdávat nesmí.
+  submit:  (req, res) => {
+    const course = db.prepare('SELECT closedAt FROM courses WHERE uuid = ?').get(req.quiz.courseId);
+    if (course && course.closedAt && new Date(course.closedAt) <= new Date()) {
+      return res.status(403).json({ message: 'Kurz je již uzavřen, kvízy nelze vypracovávat ani odevzdávat.' });
+    }
+    res.status(200).json(Q.submitQuiz(req.quiz, req.body));
+  },
   // Výsledky jsou dostupné jen autorovi kurzu
   results: (req, res) => {
     ensureCourseAuthor(req.quiz.courseId, req);

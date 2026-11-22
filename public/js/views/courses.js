@@ -5,9 +5,7 @@
 /* Vrátí badge se stavem kurzu (Aktivní / Uzavřený). */
 function statusBadge(closedAt) {
   if (!closedAt) return '<span class="tag-active">✅ Aktivní</span>';
-  const closed = new Date(closedAt);
-  if (isNaN(closed)) return '';
-  return closed <= new Date()
+  return isCourseClosed(closedAt)
     ? '<span class="tag-closed">🔒 Uzavřený</span>'
     : '<span class="tag-active">✅ Aktivní</span>';
 }
@@ -102,12 +100,11 @@ function viewCourses() {
     }
 
     /* Filtr stavu (aktivní/uzavřený) se dělá na klientovi */
-    const now = new Date();
     let list = cs;
     if (status === 'active') {
-      list = cs.filter(c => !c.closedAt || new Date(c.closedAt) > now);
+      list = cs.filter(c => !isCourseClosed(c.closedAt));
     } else if (status === 'closed') {
-      list = cs.filter(c => c.closedAt && new Date(c.closedAt) <= now);
+      list = cs.filter(c => isCourseClosed(c.closedAt));
     }
 
     const el = $('#course-list');
@@ -124,6 +121,7 @@ function viewCourses() {
 
     el.innerHTML = list.map(c => `
       <div class="card" data-href="/courses/${esc(c.uuid)}">
+        ${courseThumbHtml(c)}
         <div class="card-header">
           <h3>${esc(c.name)}</h3>
           ${diffBadge(c.difficulty)}
@@ -132,7 +130,7 @@ function viewCourses() {
         <div class="meta-tags">
           ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
           ${c.teacher  ? `<span class="tag-teacher">👤 ${esc(c.teacher)}</span>` : ''}
-          ${statusBadge(c.closedAt)}
+          ${courseStatusBadge(c.closedAt)}
         </div>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.createdAt)}</span>

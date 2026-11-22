@@ -63,6 +63,7 @@ async function _loadHomeCourses() {
 
     grid.innerHTML = cs.slice(0, 6).map(c => `
       <div class="card" data-href="/courses/${esc(c.uuid)}">
+        ${courseThumbHtml(c)}
         <div class="card-header">
           <h3>${esc(c.name)}</h3>
           ${diffBadge(c.difficulty)}

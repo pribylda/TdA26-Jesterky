@@ -3,20 +3,25 @@
    ══════════════════════════════════════════ */
 
 /** Seznam studijních materiálů (od nejnovějšího). */
-function renderMaterials(list) {
+function renderMaterials(list, isClosed = false) {
   if (!list.length) return '<div class="card"><p>K tomuto kurzu zatím nejsou žádné materiály.</p></div>';
   return '<ul class="materials-list">' + list.map(m => {
     const desc = m.description ? `<p>${esc(m.description)}</p>` : '';
-    if (m.type === 'file') return `
-      <li class="material">
-        <span class="material-icon">${materialIcon(m)}</span>
-        <div class="material-body">
-          <strong>${esc(m.name)}</strong>
-          <span class="tag">${esc(fileExt(m.fileName))} · ${formatSize(m.sizeBytes || 0)}</span>
-          ${desc}
-        </div>
-        <a class="btn-blue" href="${esc(localPath(m.fileUrl))}" download>Stáhnout</a>
-      </li>`;
+    if (m.type === 'file') {
+      const downloadBtn = isClosed
+        ? `<span class="tag-closed" style="align-self:center;padding:.35rem .75rem" title="Kurz je již uzavřen, soubory nelze stahovat">🔒 Stahování uzavřeno</span>`
+        : `<a class="btn-blue" href="${esc(localPath(m.fileUrl))}" download>Stáhnout</a>`;
+      return `
+        <li class="material">
+          <span class="material-icon">${materialIcon(m)}</span>
+          <div class="material-body">
+            <strong>${esc(m.name)}</strong>
+            <span class="tag">${esc(fileExt(m.fileName))} · ${formatSize(m.sizeBytes || 0)}</span>
+            ${desc}
+          </div>
+          ${downloadBtn}
+        </li>`;
+    }
     return `
       <li class="material">
         <span class="material-icon">${materialIcon(m)}</span>
@@ -53,17 +58,34 @@ async function viewCourseDetail(uuid) {
         <span class="meta-value">${esc(value)}</span>
       </div>` : '';
 
+    const isClosed = isCourseClosed(c.closedAt);
+
     const diffLabel = { beginner:'Začátečník', easy:'Lehká', medium:'Střední', hard:'Těžká', extreme:'Extrémní' };
     const metaRows = [
       metaItem('Předmět', c.subject),
       metaItem('Kantor', c.teacher),
       c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)} ${esc(diffLabel[c.difficulty] || c.difficulty)}</span></div>` : '',
-      metaItem('Datum uzavření', c.closedAt),
+      metaItem(isClosed ? 'Uzavřen dne' : 'Datum uzavření', formatDate(c.closedAt)),
+      `<div class="course-meta-item"><span class="meta-label">Stav</span><span class="meta-value">${courseStatusBadge(c.closedAt)}</span></div>`,
     ].join('');
+
+    const bannerHtml = c.imageUrl
+      ? `<div class="course-detail-banner ${isClosed ? 'is-closed' : ''}">
+           <img src="${esc(c.imageUrl)}" alt="${esc(c.name)}"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-thumb-default');">
+           ${isClosed ? '<span class="thumb-closed-badge">🔒 Kurz je již uzavřen</span>' : ''}
+         </div>`
+      : `<div class="course-detail-banner card-thumb-default ${isClosed ? 'is-closed' : ''}">
+           <img class="card-thumb-icon"
+                src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
+                alt="Think different Academy">
+           ${isClosed ? '<span class="thumb-closed-badge">🔒 Kurz je již uzavřen</span>' : ''}
+         </div>`;
 
     $('#app').innerHTML = `
       <div class="section">
         <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
+        ${bannerHtml}
         <h2 class="section-title" style="margin-top:1rem">
           ${esc(c.name)} ${diffBadge(c.difficulty)}
         </h2>
@@ -80,15 +102,15 @@ async function viewCourseDetail(uuid) {
           <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
           Studijní materiály
         </h3>
-        ${renderMaterials(c.materials || [])}
+        ${renderMaterials(c.materials || [], isClosed)}
 
         <h3 class="materials-title">
           <img src="/static/assets/TdA _ Icons/vector/vector-black/t-play-black.svg" alt="">
           Kvízy
         </h3>
-        <div id="quiz-section">${renderQuizzes(c.quizzes || [])}</div>
+        <div id="quiz-section">${renderQuizzes(c.quizzes || [], isClosed)}</div>
       </div>`;
-    bindQuizzes($('#quiz-section'), c.quizzes || []);
+    if (!isClosed) bindQuizzes($('#quiz-section'), c.quizzes || []);
     mountFeed($('#feed-section'), c.uuid);
   } catch {
     $('#app').innerHTML = `<div class="section"><h2>Chyba při načítání kurzu.</h2></div>`;

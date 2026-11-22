@@ -5,10 +5,13 @@
    ══════════════════════════════════════════ */
 
 /** Seznam kvízů (API je vrací od nejnovějšího). */
-function renderQuizzes(list) {
+function renderQuizzes(list, isClosed = false) {
   if (!list.length) return '<div class="quiz-empty">K tomuto kurzu zatím nejsou žádné kvízy.</div>';
   return '<ul class="quiz-list">' + list.map(q => {
     const n = q.questions.length;
+    const actionBtn = isClosed
+      ? '<span class="tag-closed" style="align-self:center;padding:.35rem .75rem">🔒 Kvíz uzavřen</span>'
+      : `<button class="btn-blue" data-start ${n ? '' : 'disabled title="Kvíz zatím nemá žádné otázky"'}>Spustit kvíz</button>`;
     return `
       <li class="quiz" data-quiz="${esc(q.uuid)}">
         <div class="quiz-head">
@@ -17,7 +20,7 @@ function renderQuizzes(list) {
             <span class="tag">${n} ${plural(n, 'otázka', 'otázky', 'otázek')}</span>
             <span class="tag" data-attempts>Vyplněno ${q.attemptsCount}×</span>
           </div>
-          <button class="btn-blue" data-start ${n ? '' : 'disabled title="Kvíz zatím nemá žádné otázky"'}>Spustit kvíz</button>
+          ${actionBtn}
         </div>
         <div class="quiz-body"></div>
       </li>`;

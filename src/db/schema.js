@@ -17,6 +17,7 @@ function createSchema(db) {
       difficulty  TEXT NOT NULL DEFAULT '',   -- beginner | easy | medium | hard | extreme
       closedAt    TEXT NOT NULL DEFAULT '',   -- datum uzavření kurzu (ISO date)
       authorId    TEXT NOT NULL DEFAULT '',   -- uuid lektora z tabulky users
+      imageUrl    TEXT NOT NULL DEFAULT '',   -- cesta k nahranému obrázku nebo URL
       createdAt   TEXT NOT NULL,
       updatedAt   TEXT NOT NULL
     );

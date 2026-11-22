@@ -3,7 +3,7 @@ const CSP = [
   "default-src 'self'",
   "script-src 'self'",              // žádné inline skripty
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https: http:", // povoluje náhledy kurzů z URL adres
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
