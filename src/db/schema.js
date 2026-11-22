@@ -12,6 +12,11 @@ function createSchema(db) {
       uuid        TEXT PRIMARY KEY,
       name        TEXT NOT NULL,
       description TEXT NOT NULL DEFAULT '',
+      subject     TEXT NOT NULL DEFAULT '',   -- předmět (Informatika, Matematika, …)
+      teacher     TEXT NOT NULL DEFAULT '',   -- jméno kantora (z přihlášení)
+      difficulty  TEXT NOT NULL DEFAULT '',   -- beginner | easy | medium | hard | extreme
+      closedAt    TEXT NOT NULL DEFAULT '',   -- datum uzavření kurzu (ISO date)
+      authorId    TEXT NOT NULL DEFAULT '',   -- uuid lektora z tabulky users
       createdAt   TEXT NOT NULL,
       updatedAt   TEXT NOT NULL
     );

@@ -68,6 +68,10 @@ async function _loadHomeCourses() {
           ${diffBadge(c.difficulty)}
         </div>
         <p>${esc(c.description) || 'Bez popisu.'}</p>
+        <div class="meta-tags">
+          ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
+          ${c.teacher  ? `<span class="tag-teacher">👤 ${esc(c.teacher)}</span>` : ''}
+        </div>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.createdAt)}</span>
           <a href="/courses/${esc(c.uuid)}" data-link>Detail &rsaquo;</a>

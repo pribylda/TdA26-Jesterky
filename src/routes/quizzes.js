@@ -5,10 +5,22 @@
 //   /api/quizzes/:quizId/results     – výsledky všech uživatelů (jen lektor)
 const express = require('express');
 const db = require('../db');
-const { writeGuard, requireAuth } = require('../middleware/auth');
+const { writeGuard, requireAuth, currentUser } = require('../middleware/auth');
 const { HttpError } = require('../services/multipart');
 const Q = require('../services/quizzes');
 const { createEvent } = require('../services/feedEvents');
+
+// Ověří, že uživatel je přihlášen a je autorem kurzu
+function ensureCourseAuthor(courseId, req) {
+  const course = db.prepare('SELECT * FROM courses WHERE uuid = ?').get(courseId);
+  if (!course) throw new HttpError(404, 'Kurz nenalezen');
+  const user = currentUser(req);
+  if (!user) throw new HttpError(401, 'Pro správu kvízů musíte být přihlášen');
+  if (course.authorId && course.authorId !== user.uuid) {
+    throw new HttpError(403, 'Kvízy tohoto kurzu může spravovat pouze lektor, který kurz vytvořil');
+  }
+  return course;
+}
 
 // ── Kvízy v rámci kurzu ──
 const courseRouter = express.Router({ mergeParams: true });
@@ -23,7 +35,8 @@ courseRouter.use((req, res, next) => {
 
 courseRouter.get('/', (req, res) => res.json(Q.listQuizzes(req.params.courseId)));
 
-courseRouter.post('/', writeGuard, (req, res) => {
+courseRouter.post('/', (req, res) => {
+  ensureCourseAuthor(req.params.courseId, req);
   const quiz = Q.createQuiz(req.params.courseId, req.body);
   createEvent(req.params.courseId, 'quiz_created', `Byl přidán nový kvíz: ${quiz.title}`);
   res.status(201).json(quiz);
@@ -35,20 +48,30 @@ courseRouter.post('/', writeGuard, (req, res) => {
 //   /api/quizzes/:quizId                     (zkrácená adresa, používá ji frontend)
 const handlers = {
   get:     (req, res) => res.json(Q.toQuiz(req.quiz)),
-  put:     (req, res) => res.json(Q.updateQuiz(req.quiz, req.body)),
-  delete:  (req, res) => { Q.deleteQuiz(req.quiz.uuid); res.status(204).end(); },
+  put:     (req, res) => {
+    ensureCourseAuthor(req.quiz.courseId, req);
+    res.json(Q.updateQuiz(req.quiz, req.body));
+  },
+  delete:  (req, res) => {
+    ensureCourseAuthor(req.quiz.courseId, req);
+    Q.deleteQuiz(req.quiz.uuid);
+    res.status(204).end();
+  },
   // Odevzdání: veřejné a anonymní – neukládá se IP, cookie ani žádný identifikátor uživatele.
   submit:  (req, res) => res.status(200).json(Q.submitQuiz(req.quiz, req.body)),
-  // Výsledky jsou dostupné jen lektorovi (přihlášení se zde vyžaduje vždy, i bez API_WRITE_AUTH).
-  results: (req, res) => res.json(Q.quizResults(req.quiz)),
+  // Výsledky jsou dostupné jen autorovi kurzu
+  results: (req, res) => {
+    ensureCourseAuthor(req.quiz.courseId, req);
+    res.json(Q.quizResults(req.quiz));
+  },
 };
 
 function mount(router) {
   router.get('/:quizId', handlers.get);
-  router.put('/:quizId', writeGuard, handlers.put);
-  router.delete('/:quizId', writeGuard, handlers.delete);
+  router.put('/:quizId', handlers.put);
+  router.delete('/:quizId', handlers.delete);
   router.post('/:quizId/submit', handlers.submit);
-  router.get('/:quizId/results', requireAuth, handlers.results);
+  router.get('/:quizId/results', handlers.results);
 }
 
 // /api/courses/:courseId/quizzes/:quizId – kvíz musí patřit do daného kurzu

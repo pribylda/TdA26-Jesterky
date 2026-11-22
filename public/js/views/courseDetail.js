@@ -45,6 +45,22 @@ async function viewCourseDetail(uuid) {
     }
 
     const c = await r.json();
+
+    /* Pomocná funkce pro řádek metadat */
+    const metaItem = (label, value) => value ? `
+      <div class="course-meta-item">
+        <span class="meta-label">${label}</span>
+        <span class="meta-value">${esc(value)}</span>
+      </div>` : '';
+
+    const diffLabel = { beginner:'Začátečník', easy:'Lehká', medium:'Střední', hard:'Těžká', extreme:'Extrémní' };
+    const metaRows = [
+      metaItem('Předmět', c.subject),
+      metaItem('Kantor', c.teacher),
+      c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)} ${esc(diffLabel[c.difficulty] || c.difficulty)}</span></div>` : '',
+      metaItem('Datum uzavření', c.closedAt),
+    ].join('');
+
     $('#app').innerHTML = `
       <div class="section">
         <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
@@ -52,6 +68,7 @@ async function viewCourseDetail(uuid) {
           ${esc(c.name)} ${diffBadge(c.difficulty)}
         </h2>
         <p class="section-subtitle">${esc(c.description) || 'Bez popisu.'}</p>
+        ${metaRows ? `<div class="course-meta-grid">${metaRows}</div>` : ''}
 
         <h3 class="materials-title">
           <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">

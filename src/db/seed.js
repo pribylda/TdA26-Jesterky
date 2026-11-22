@@ -6,21 +6,29 @@ const { hashPassword } = require('../services/password');
 const now = () => new Date().toISOString();
 
 function seed(db) {
+  const lecturerId = crypto.randomUUID();
   db.prepare('INSERT INTO users VALUES (?,?,?,?,?)').run(
-    crypto.randomUUID(), config.LECTURER_USERNAME,
+    lecturerId, config.LECTURER_USERNAME,
     hashPassword(config.LECTURER_PASSWORD), 'lecturer', now());
 
-  const insert = db.prepare('INSERT INTO courses VALUES (?,?,?,?,?)');
+  // Druhý lektor pro možnost testování oddělení kurzů více lektorů
+  const otherLecturerId = crypto.randomUUID();
+  db.prepare('INSERT INTO users VALUES (?,?,?,?,?)').run(
+    otherLecturerId, 'novak',
+    hashPassword('TdA26!'), 'lecturer', now());
+
+  // uuid, name, description, subject, teacher, difficulty, closedAt, authorId, createdAt, updatedAt
+  const insert = db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?)');
   [
-    ['Úvod do HTML',               'Základy webových stránek – tagy, struktura, sémantika.'],
-    ['JavaScript pro začátečníky', 'První kroky v programování – proměnné, funkce, DOM.'],
-    ['CSS a responzivní design',   'Jak udělat web hezký na mobilu i na desktopu.'],
-    ['Úvod do databází',           'Tabulky, dotazy SQL a základy návrhu databáze.'],
-  ].forEach(([name, description], i) => {
+    ['Úvod do HTML',               'Základy webových stránek – tagy, struktura, sémantika.',    'Informatika',  config.LECTURER_USERNAME, 'easy',    '',           lecturerId],
+    ['JavaScript pro začátečníky', 'První kroky v programování – proměnné, funkce, DOM.',       'Informatika',  config.LECTURER_USERNAME, 'medium',  '',           lecturerId],
+    ['CSS a responzivní design',   'Jak udělat web hezký na mobilu i na desktopu.',              'Design',       'novak',                  'easy',    '2025-05-01', otherLecturerId],
+    ['Úvod do databází',           'Tabulky, dotazy SQL a základy návrhu databáze.',             'Matematika',   config.LECTURER_USERNAME, 'hard',    '',           lecturerId],
+  ].forEach(([name, description, subject, teacher, difficulty, closedAt, authorId], i) => {
     // různé časy vytvoření, aby bylo seřazení podle data stabilní
     const t = new Date(Date.now() - (10 - i) * 1000).toISOString();
     const uuid = crypto.randomUUID();
-    insert.run(uuid, name, description, t, t);
+    insert.run(uuid, name, description, subject, teacher, difficulty, closedAt, authorId, t, t);
     if (i === 0) { seedQuiz(db, uuid); seedFeed(db, uuid); }
   });
 }

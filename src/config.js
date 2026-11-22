@@ -50,4 +50,8 @@ module.exports = {
   SSE_HEARTBEAT_MS: 25 * 1000,          // komentář „:ping“ drží spojení otevřené i přes proxy
   COURSE_NAME_MAX: 120,
   COURSE_DESCRIPTION_MAX: 1000,
+  COURSE_SUBJECT_MAX: 80,
+  COURSE_TEACHER_MAX: 80,
+  // Povolené hodnoty obtížnosti (prázdný řetězec = nevyplněno)
+  COURSE_DIFFICULTIES: ['', 'beginner', 'easy', 'medium', 'hard', 'extreme'],
 };

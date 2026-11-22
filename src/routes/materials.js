@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const router = require('express').Router({ mergeParams: true });
 const db = require('../db');
 const config = require('../config');
-const { writeGuard } = require('../middleware/auth');
+const { writeGuard, currentUser } = require('../middleware/auth');
 const { parseMultipart, HttpError } = require('../services/multipart');
 const { extOf, cleanFilename, saveFile, removeFile } = require('../services/files');
 const { fetchFavicon } = require('../services/favicon');
@@ -15,6 +15,18 @@ const now = () => new Date().toISOString();
 const wrap = fn => (req, res, next) => fn(req, res).catch(next);
 const bad = msg => new HttpError(400, msg);
 const notFound = (what = 'Materiál') => new HttpError(404, `${what} nenalezen`);
+
+// Ověří, že kurz existuje a že přihlášený uživatel je jeho autorem
+function ensureCourseAuthor(courseId, req) {
+  const course = db.prepare('SELECT * FROM courses WHERE uuid = ?').get(courseId);
+  if (!course) throw notFound('Kurz');
+  const user = currentUser(req);
+  if (!user) throw new HttpError(401, 'Pro správu materiálů musíte být přihlášen');
+  if (course.authorId && course.authorId !== user.uuid) {
+    throw new HttpError(403, 'Materiály tohoto kurzu může spravovat pouze lektor, který jej vytvořil');
+  }
+  return course;
+}
 
 // Kurz musí existovat (neplatné UUID = neexistuje).
 router.use((req, res, next) => {
@@ -75,7 +87,8 @@ function checkFile(file) {
 
 router.get('/', (req, res) => res.json(listMaterials(req.params.courseId, req)));
 
-router.post('/', writeGuard, wrap(async (req, res) => {
+router.post('/', wrap(async (req, res) => {
+  ensureCourseAuthor(req.params.courseId, req);
   const { fields, file } = await readInput(req);
   const type = fields.type !== undefined ? fields.type : (file ? 'file' : fields.url !== undefined ? 'url' : undefined);
   if (type !== 'file' && type !== 'url') throw bad('Pole type musí být "file" nebo "url"');
@@ -105,7 +118,8 @@ router.post('/', writeGuard, wrap(async (req, res) => {
   res.status(201).json(toMaterial(db.prepare('SELECT * FROM materials WHERE uuid = ?').get(uuid), req));
 }));
 
-router.put('/:materialId', writeGuard, wrap(async (req, res) => {
+router.put('/:materialId', wrap(async (req, res) => {
+  ensureCourseAuthor(req.params.courseId, req);
   const m = findMaterial(req);
   if (!m) throw notFound();
   const { fields, file } = await readInput(req);
@@ -135,7 +149,8 @@ router.put('/:materialId', writeGuard, wrap(async (req, res) => {
   res.json(toMaterial(db.prepare('SELECT * FROM materials WHERE uuid = ?').get(m.uuid), req));
 }));
 
-router.delete('/:materialId', writeGuard, (req, res) => {
+router.delete('/:materialId', (req, res) => {
+  ensureCourseAuthor(req.params.courseId, req);
   const m = findMaterial(req);
   if (!m) throw notFound();
   db.prepare('DELETE FROM materials WHERE uuid = ?').run(m.uuid);

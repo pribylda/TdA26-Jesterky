@@ -26,16 +26,17 @@ async function viewDashboardCourse(uuid) {
     return;
   }
 
-  $('#app').innerHTML = `
-    <div class="section">
-      <a class="back-link" href="/dashboard" data-link>&larr; Zpět na správu kurzů</a>
-      <h2 class="section-title" style="margin-top:1rem">
-        <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
-        ${esc(course.name)} – materiály a kvízy
-      </h2>
-      <p class="section-subtitle">Přidávejte soubory, odkazy a kvízy, upravujte je nebo mažte.
-        Studenti je uvidí v detailu kurzu (nejnovější nahoře).</p>
+  const isAuthor = (course.authorId && course.authorId === me.uuid) || (course.teacher === me.username);
 
+  const authorBanner = isAuthor ? '' : `
+    <div class="card" style="margin-bottom:1.5rem;background:#fff8e1;border:1px solid #ffe082">
+      <p style="margin:0;color:#f57f17">
+        ⚠️ <strong>Tento kurz vytvořil lektor ${esc(course.teacher || 'jiný lektor')}.</strong>
+        Materiály, kvízy a příspěvky může přidávat, upravovat a mazat pouze autor kurzu.
+      </p>
+    </div>`;
+
+  const formHtml = isAuthor ? `
       <form class="card" id="mat-form" style="margin-bottom:1.5rem;gap:.8rem" novalidate>
         <h3 id="mat-title" style="font-size:1rem">Přidat materiál</h3>
 
@@ -63,7 +64,20 @@ async function viewDashboardCourse(uuid) {
           <button class="btn-blue" id="mat-cancel" type="button"
                   style="display:none;background:#777">Zrušit úpravu</button>
         </div>
-      </form>
+      </form>` : '';
+
+  $('#app').innerHTML = `
+    <div class="section">
+      <a class="back-link" href="/dashboard" data-link>&larr; Zpět na správu kurzů</a>
+      <h2 class="section-title" style="margin-top:1rem">
+        <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
+        ${esc(course.name)} – materiály a kvízy
+      </h2>
+      <p class="section-subtitle">${isAuthor ? 'Přidávejte soubory, odkazy a kvízy, upravujte je nebo mažte.' : 'Prohlížení materiálů a kvízů kurzu.'}
+        Studenti je uvidí v detailu kurzu (nejnovější nahoře).</p>
+
+      ${authorBanner}
+      ${formHtml}
 
       <div id="mat-list"><div class="empty">Načítám…</div></div>
 
@@ -80,24 +94,33 @@ async function viewDashboardCourse(uuid) {
   let materials = [];
   let editing = null; // upravovaný materiál
 
-  const typeOf = () => document.querySelector('input[name="mtype"]:checked').value;
-  const showType = t => {
-    $('#row-file').style.display = t === 'file' ? '' : 'none';
-    $('#row-url').style.display  = t === 'url'  ? '' : 'none';
+  const typeOf = () => {
+    const el = document.querySelector('input[name="mtype"]:checked');
+    return el ? el.value : 'file';
   };
-  document.querySelectorAll('input[name="mtype"]').forEach(r => r.onchange = () => showType(typeOf()));
+  const showType = t => {
+    if ($('#row-file')) $('#row-file').style.display = t === 'file' ? '' : 'none';
+    if ($('#row-url')) $('#row-url').style.display = t === 'url' ? '' : 'none';
+  };
+  if (isAuthor) {
+    document.querySelectorAll('input[name="mtype"]').forEach(r => r.onchange = () => showType(typeOf()));
+  }
 
   const resetForm = () => {
     editing = null;
-    $('#m-name').value = $('#m-desc').value = $('#m-file').value = $('#m-url').value = '';
-    document.querySelector('input[name="mtype"][value="file"]').checked = true;
+    if ($('#m-name')) $('#m-name').value = '';
+    if ($('#m-desc')) $('#m-desc').value = '';
+    if ($('#m-file')) $('#m-file').value = '';
+    if ($('#m-url')) $('#m-url').value = '';
+    const defRadio = document.querySelector('input[name="mtype"][value="file"]');
+    if (defRadio) defRadio.checked = true;
     document.querySelectorAll('input[name="mtype"]').forEach(r => r.disabled = false);
     showType('file');
-    $('#mat-title').textContent = 'Přidat materiál';
-    $('#mat-save').textContent = '+ Přidat materiál';
-    $('#mat-cancel').style.display = 'none';
-    $('#file-hint').textContent = 'Povolené: PDF, DOCX, TXT, PNG, JPG, GIF, MP4, MP3 (max. 30 MB).';
-    $('#mat-err').textContent = '';
+    if ($('#mat-title')) $('#mat-title').textContent = 'Přidat materiál';
+    if ($('#mat-save')) $('#mat-save').textContent = '+ Přidat materiál';
+    if ($('#mat-cancel')) $('#mat-cancel').style.display = 'none';
+    if ($('#file-hint')) $('#file-hint').textContent = 'Povolené: PDF, DOCX, TXT, PNG, JPG, GIF, MP4, MP3 (max. 30 MB).';
+    if ($('#mat-err')) $('#mat-err').textContent = '';
   };
 
   const load = async () => {
@@ -114,6 +137,9 @@ async function viewDashboardCourse(uuid) {
       const open = m.type === 'file'
         ? `<a class="btn-blue" href="${esc(localPath(m.fileUrl))}" download>Stáhnout</a>`
         : `<a class="btn-blue" href="${esc(safeHref(m.url))}" target="_blank" rel="noopener noreferrer">Otevřít</a>`;
+      const editButtons = isAuthor ? `
+            <button class="btn-blue" data-edit="${esc(m.uuid)}">Upravit</button>
+            <button class="btn-danger" data-del="${esc(m.uuid)}">Smazat</button>` : '';
       return `
         <li class="material">
           <span class="material-icon">${materialIcon(m)}</span>
@@ -123,8 +149,7 @@ async function viewDashboardCourse(uuid) {
           </div>
           <span class="actions">
             ${open}
-            <button class="btn-blue" data-edit="${esc(m.uuid)}">Upravit</button>
-            <button class="btn-danger" data-del="${esc(m.uuid)}">Smazat</button>
+            ${editButtons}
           </span>
         </li>`;
     }).join('') + '</ul>';
@@ -161,73 +186,76 @@ async function viewDashboardCourse(uuid) {
     }
   });
 
-  $('#mat-cancel').onclick = resetForm;
+  if (isAuthor && $('#mat-cancel')) $('#mat-cancel').onclick = resetForm;
 
   // Přidání / uložení úpravy
-  $('#mat-form').onsubmit = async e => {
-    e.preventDefault();
-    const err = msg => { $('#mat-err').textContent = msg; };
-    err('');
+  if (isAuthor && $('#mat-form')) {
+    $('#mat-form').onsubmit = async e => {
+      e.preventDefault();
+      const err = msg => { $('#mat-err').textContent = msg; };
+      err('');
 
-    const type = editing ? editing.type : typeOf();
-    const name = $('#m-name').value.trim();
-    const description = $('#m-desc').value.trim();
-    const file = $('#m-file').files[0];
-    const url = $('#m-url').value.trim();
+      const type = editing ? editing.type : typeOf();
+      const name = $('#m-name').value.trim();
+      const description = $('#m-desc').value.trim();
+      const file = $('#m-file').files[0];
+      const url = $('#m-url').value.trim();
 
-    if (!name) return err('Název je povinný.');
-    if (!description) return err('Krátký popis je povinný.');
+      if (!name) return err('Název je povinný.');
+      if (!description) return err('Krátký popis je povinný.');
 
-    if (type === 'file') {
-      if (!editing && !file) return err('Vyberte soubor k nahrání.');
-      if (file) {
-        const ext = (file.name.split('.').pop() || '').toLowerCase();
-        if (!UPLOAD_EXT.includes(ext)) return err('Nepodporovaný formát souboru.');
-        if (file.size > UPLOAD_MAX) return err('Soubor je příliš velký (max. 30 MB).');
-        if (!file.size) return err('Soubor je prázdný.');
+      if (type === 'file') {
+        if (!editing && !file) return err('Vyberte soubor k nahrání.');
+        if (file) {
+          const ext = (file.name.split('.').pop() || '').toLowerCase();
+          if (!UPLOAD_EXT.includes(ext)) return err('Nepodporovaný formát souboru.');
+          if (file.size > UPLOAD_MAX) return err('Soubor je příliš velký (max. 30 MB).');
+          if (!file.size) return err('Soubor je prázdný.');
+        }
+      } else {
+        if (!url) return err('Adresa (URL) je povinná.');
+        try { if (!/^https?:$/.test(new URL(url).protocol)) throw 0; }
+        catch { return err('Zadejte platnou adresu začínající http:// nebo https://.'); }
       }
-    } else {
-      if (!url) return err('Adresa (URL) je povinná.');
-      try { if (!/^https?:$/.test(new URL(url).protocol)) throw 0; }
-      catch { return err('Zadejte platnou adresu začínající http:// nebo https://.'); }
-    }
 
-    // Soubor jde jako multipart, odkaz (nebo úprava bez nového souboru) jako JSON
-    let body, method = editing ? 'PUT' : 'POST';
-    const endpoint = editing ? `${base}/materials/${encodeURIComponent(editing.uuid)}` : `${base}/materials`;
-    if (type === 'file' && file) {
-      body = new FormData();
-      if (!editing) body.append('type', 'file');
-      body.append('name', name);
-      body.append('description', description);
-      body.append('file', file);
-    } else if (type === 'file') {
-      body = { name, description };
-    } else {
-      body = editing ? { name, description, url } : { type: 'url', name, description, url };
-    }
-
-    const btn = $('#mat-save'), label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Ukládám…';
-    try {
-      const r = await api(endpoint, { method, body });
-      if (r.status === 401) return go('/login');
-      if (!r.ok) {
-        let msg = 'Uložení se nezdařilo.';
-        try { msg = (await r.json()).message || msg; } catch { /* necháme výchozí */ }
-        return err(msg);
+      // Soubor jde jako multipart, odkaz (nebo úprava bez nového souboru) jako JSON
+      let body, method = editing ? 'PUT' : 'POST';
+      const endpoint = editing ? `${base}/materials/${encodeURIComponent(editing.uuid)}` : `${base}/materials`;
+      if (type === 'file' && file) {
+        body = new FormData();
+        if (!editing) body.append('type', 'file');
+        body.append('name', name);
+        body.append('description', description);
+        body.append('file', file);
+      } else if (type === 'file') {
+        body = { name, description };
+      } else {
+        body = editing ? { name, description, url } : { type: 'url', name, description, url };
       }
-      resetForm();
-      load();
-    } catch {
-      err('Server není dostupný, zkuste to znovu.');
-    } finally {
-      btn.disabled = false;
-      if (btn.textContent === 'Ukládám…') btn.textContent = label;
-    }
-  };
+
+      const btn = $('#mat-save'), label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Ukládám…';
+      try {
+        const r = await api(endpoint, { method, body });
+        if (r.status === 401) return go('/login');
+        if (r.status === 403) return err('Nemáte oprávnění spravovat materiály tohoto kurzu.');
+        if (!r.ok) {
+          let msg = 'Uložení se nezdařilo.';
+          try { msg = (await r.json()).message || msg; } catch { /* necháme výchozí */ }
+          return err(msg);
+        }
+        resetForm();
+        load();
+      } catch {
+        err('Server není dostupný, zkuste to znovu.');
+      } finally {
+        btn.disabled = false;
+        if (btn.textContent === 'Ukládám…') btn.textContent = label;
+      }
+    };
+  }
 
   load();
-  mountQuizAdmin($('#quiz-admin'), uuid);
-  mountFeed($('#feed-admin'), uuid, { admin: true });
+  mountQuizAdmin($('#quiz-admin'), uuid, isAuthor);
+  mountFeed($('#feed-admin'), uuid, { admin: isAuthor });
 }

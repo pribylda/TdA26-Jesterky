@@ -30,7 +30,7 @@ router.post('/logout', (req, res) => {
 
 router.get('/me', (req, res) => {
   const u = currentUser(req);
-  res.json({ loggedIn: !!u, username: u?.username });
+  res.json({ loggedIn: !!u, username: u?.username, uuid: u?.uuid });
 });
 
 module.exports = router;

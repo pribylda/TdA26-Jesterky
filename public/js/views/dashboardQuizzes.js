@@ -120,7 +120,7 @@ function resultsHtml(r) {
 }
 
 /** Vykreslí správu kvízů kurzu courseId do prvku el. */
-function mountQuizAdmin(el, courseId) {
+function mountQuizAdmin(el, courseId, isAuthor = true) {
   const base = `/api/courses/${encodeURIComponent(courseId)}/quizzes`;
   const q = s => el.querySelector(s);
 
@@ -130,7 +130,7 @@ function mountQuizAdmin(el, courseId) {
         <img src="/static/assets/TdA _ Icons/vector/vector-black/t-play-black.svg" alt="">
         Kvízy
       </h3>
-      <button class="btn-blue" data-new>+ Nový kvíz</button>
+      ${isAuthor ? '<button class="btn-blue" data-new>+ Nový kvíz</button>' : ''}
     </div>
     <p class="section-subtitle" style="margin:.4rem 0 1rem">Kvízy se studentům zobrazují v detailu kurzu, nejnovější nahoře.
       Kvíz obsahuje otázky s jednou nebo více správnými odpověďmi.</p>
@@ -237,7 +237,7 @@ function mountQuizAdmin(el, courseId) {
     }
   });
 
-  q('[data-new]').onclick = () => openEditor(null);
+  if (isAuthor && q('[data-new]')) q('[data-new]').onclick = () => openEditor(null);
 
   // ── Seznam kvízů ──
   const load = async () => {
@@ -248,6 +248,12 @@ function mountQuizAdmin(el, courseId) {
     if (!quizzes.length) { box.innerHTML = '<div class="empty">K tomuto kurzu zatím nejsou žádné kvízy.</div>'; return; }
     box.innerHTML = '<ul class="quiz-list">' + quizzes.map(z => {
       const n = z.questions.length;
+      const actions = isAuthor ? `
+            <span class="actions">
+              <button class="btn-blue" data-results="${esc(z.uuid)}">Výsledky</button>
+              <button class="btn-blue" data-edit="${esc(z.uuid)}">Upravit</button>
+              <button class="btn-danger" data-del="${esc(z.uuid)}">Smazat</button>
+            </span>` : '';
       return `
         <li class="quiz" data-quiz="${esc(z.uuid)}">
           <div class="quiz-head">
@@ -256,11 +262,7 @@ function mountQuizAdmin(el, courseId) {
               <span class="tag">${n} ${plural(n, 'otázka', 'otázky', 'otázek')}</span>
               <span class="tag">Vyplněno ${z.attemptsCount}×</span>
             </div>
-            <span class="actions">
-              <button class="btn-blue" data-results="${esc(z.uuid)}">Výsledky</button>
-              <button class="btn-blue" data-edit="${esc(z.uuid)}">Upravit</button>
-              <button class="btn-danger" data-del="${esc(z.uuid)}">Smazat</button>
-            </span>
+            ${actions}
           </div>
           <div class="quiz-results" data-results-box hidden></div>
         </li>`;

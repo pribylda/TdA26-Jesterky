@@ -33,10 +33,10 @@ Port lze změnit proměnnou `PORT`. Přihlášení lektora: uživatel `lecturer`
 
 ## Co aplikace umí
 
-- **Kurzy** – katalog s vyhledáváním, detail kurzu; lektor kurzy vytváří, upravuje a maže (fáze 1).
-- **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem (fáze 2).
-- **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky pro lektora (fáze 3).
-- **Informační kanál** – příspěvky lektora (úprava s označením, mazání), automatické události a okamžité zobrazení přes SSE (fáze 4).
+- **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, stav aktivní/uzavřený, řazení), detail kurzu; lektor kurzy vytváří (jméno lektora se propisuje automaticky z přihlášení), upravuje a maže (pouze své vlastní kurzy).
+- **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem; spravovat smí pouze autor kurzu (fáze 2).
+- **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky; kvízy smí vytvářet a upravovat pouze autor kurzu (fáze 3).
+- **Informační kanál** – příspěvky lektora (úprava s označením, mazání), automatické události a okamžité zobrazení přes SSE; spravuje autor kurzu (fáze 4).
 
 ## Brandmanuál a responzivita
 
@@ -230,10 +230,10 @@ Jediný HTML soubor aplikace (Single Page Application). Neobsahuje žádné zbyt
 #### Složka `public/js/views/`
 Každá „stránka" má svůj vlastní oddělený soubor:
 - **`home.js` (`viewHome`)**: Domovská stránka – uvítací Hero banner, krátký text „O nás“ a výběr až 6 nejnovějších kurzů.
-- **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledávacím polem.
-- **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu, informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
+- **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledáváním a filtry (podle předmětu, lektora, obtížnosti, stavu a řazení).
+- **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu (předmět, lektor, obtížnost, datum uzavření), informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
 - **`login.js` (`viewLogin`)**: Přihlašovací formulář pro lektora s ošetřením chyb.
-- **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu, úprava a mazání existujících kurzů a odkaz **Materiály a kvízy** na správu jednoho kurzu.
+- **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu (jméno lektora se propisuje automaticky z přihlášení), správa pouze vlastních kurzů (cizí kurzy nelze upravovat ani mazat) a odkaz **Materiály a kvízy** na správu materiálů vlastního kurzu.
 - **`dashboardCourse.js` (`viewDashboardCourse`)**: Správa jednoho kurzu: studijní materiály (soubory a odkazy), informační kanál a kvízy.
 - **`dashboardQuizzes.js`**: Editor kvízů a zobrazení jejich výsledků pro lektora (součást `dashboardCourse.js`).
 - **`quiz.js`**: Kvízy na stránce kurzu – spuštění, vyplnění a zobrazení výsledku (součást `courseDetail.js`).
