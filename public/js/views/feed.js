@@ -5,8 +5,65 @@
    ══════════════════════════════════════════ */
 
 const FEED_MAX = 2000;
-const FEED_ICON = '/static/assets/TdA _ Icons/vector/vector-black/';
-const FEED_EVENT_ICON = { material_created: 'files-black.svg', quiz_created: 't-play-black.svg' };
+
+const FEED_EVENT_CONFIG = {
+  course_created: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/activities-blue.svg',
+    label: 'Vytvoření kurzu',
+    typeCls: 'feed-action-created',
+    tagCls: 'tag-event-created',
+    prefix: '✨'
+  },
+  course_updated: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/t-idea-blue.svg',
+    label: 'Úprava kurzu',
+    typeCls: 'feed-action-updated',
+    tagCls: 'tag-event-updated',
+    prefix: '✏️'
+  },
+  material_created: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/upload-blue.svg',
+    label: 'Nový materiál',
+    typeCls: 'feed-action-created',
+    tagCls: 'tag-event-created',
+    prefix: '📁'
+  },
+  material_updated: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/files-blue.svg',
+    label: 'Úprava materiálu',
+    typeCls: 'feed-action-updated',
+    tagCls: 'tag-event-updated',
+    prefix: '✏️'
+  },
+  material_deleted: {
+    icon: '/static/assets/TdA _ Icons/vector/X/X_cervene.svg',
+    label: 'Odebrání materiálu',
+    typeCls: 'feed-action-deleted',
+    tagCls: 'tag-event-deleted',
+    prefix: '🗑️'
+  },
+  quiz_created: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/t-play-blue.svg',
+    label: 'Nový kvíz',
+    typeCls: 'feed-action-created',
+    tagCls: 'tag-event-created',
+    prefix: '🎯'
+  },
+  quiz_updated: {
+    icon: '/static/assets/TdA _ Icons/vector/vector-blue/t-think-blue.svg',
+    label: 'Úprava kvízu',
+    typeCls: 'feed-action-updated',
+    tagCls: 'tag-event-updated',
+    prefix: '✏️'
+  },
+  quiz_deleted: {
+    icon: '/static/assets/TdA _ Icons/vector/X/X_cervene.svg',
+    label: 'Odebrání kvízu',
+    typeCls: 'feed-action-deleted',
+    tagCls: 'tag-event-deleted',
+    prefix: '🗑️'
+  },
+};
 
 let feedStream = null;
 
@@ -18,7 +75,14 @@ function stopFeed() {
 /** Jedna položka kanálu. editing = { uuid, draft, err } právě upravovaného příspěvku. */
 function feedItemHtml(p, admin, editing, isNew) {
   const system = p.type === 'system';
-  const icon = system ? (FEED_EVENT_ICON[p.event] || 'activities-black.svg') : 'duck-black.svg';
+  const cfg = (system && FEED_EVENT_CONFIG[p.event]) || {
+    icon: '/static/assets/TdA _ Icons/vector/vector-black/duck-black.svg',
+    label: system ? 'Automatická událost' : 'Lektor',
+    typeCls: system ? 'feed-action-created' : 'feed-action-manual',
+    tagCls: system ? 'tag-event-created' : 'tag-event-manual',
+    prefix: system ? '🔔' : '👤',
+  };
+
   const edited = p.edited
     ? `<span class="tag feed-edited" title="Příspěvek byl upraven">upraveno ${esc(formatDateTime(p.updatedAt))}</span>` : '';
   const isEditing = editing && editing.uuid === p.uuid;
@@ -40,11 +104,11 @@ function feedItemHtml(p, admin, editing, isNew) {
       </span>` : '';
 
   return `
-    <li class="feed-item feed-${p.type}${isNew ? ' feed-new' : ''}" data-id="${esc(p.uuid)}">
-      <span class="feed-icon"><img src="${FEED_ICON}${icon}" alt="" width="22" height="22"></span>
+    <li class="feed-item ${cfg.typeCls}${isNew ? ' feed-new' : ''}" data-id="${esc(p.uuid)}">
+      <span class="feed-icon"><img src="${cfg.icon}" alt="" width="22" height="22"></span>
       <div class="feed-body">
         <div class="feed-meta">
-          <strong>${system ? 'Automatická událost' : 'Lektor'}</strong>
+          <span class="tag-event ${cfg.tagCls}">${cfg.prefix} ${esc(cfg.label)}</span>
           <time datetime="${esc(p.createdAt)}">${esc(formatDateTime(p.createdAt))}</time>
           ${edited}
         </div>

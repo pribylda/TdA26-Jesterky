@@ -8,7 +8,7 @@ const { listMaterials } = require('../services/materials');
 const { listQuizzes } = require('../services/quizzes');
 const { removeFile, extOf, saveCoverImage, removeCoverImage } = require('../services/files');
 const { parseMultipart, HttpError } = require('../services/multipart');
-const { listFeed } = require('../services/feedEvents');
+const { listFeed, createEvent } = require('../services/feedEvents');
 const sse = require('../services/sse');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -147,6 +147,7 @@ router.post('/', async (req, res) => {
 
   db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?)')
     .run(uuid, p.name, p.description, p.subject, teacher, p.difficulty, p.closedAt, authorId, p.imageUrl, t, t);
+  createEvent(uuid, 'course_created', `Byl vytvořen nový kurz: ${p.name}`);
   res.status(201).json(getCourse(uuid));
 });
 
@@ -198,6 +199,28 @@ router.put('/:uuid', async (req, res) => {
 
   db.prepare('UPDATE courses SET name = ?, description = ?, subject = ?, difficulty = ?, closedAt = ?, imageUrl = ?, updatedAt = ? WHERE uuid = ?')
     .run(p.name, p.description, p.subject, p.difficulty, p.closedAt, p.imageUrl, now(), req.params.uuid);
+
+  // Záznam změn v kurzu do novinek (feed)
+  const diffLabel = { beginner: 'Začátečník', easy: 'Lehká', medium: 'Střední', hard: 'Těžká', extreme: 'Extrémní' };
+  if (p.name !== existing.name) {
+    createEvent(req.params.uuid, 'course_updated', `Byl změněn název kurzu: "${existing.name}" ➔ "${p.name}"`);
+  }
+  if (p.description !== existing.description) {
+    createEvent(req.params.uuid, 'course_updated', `Byl upraven popisek kurzu.`);
+  }
+  if (p.subject !== existing.subject) {
+    createEvent(req.params.uuid, 'course_updated', `Byl změněn předmět kurzu: "${existing.subject || 'neuveden'}" ➔ "${p.subject}"`);
+  }
+  if (p.difficulty !== existing.difficulty) {
+    createEvent(req.params.uuid, 'course_updated', `Byla změněna obtížnost kurzu: ${diffLabel[existing.difficulty] || existing.difficulty || 'neuvedena'} ➔ ${diffLabel[p.difficulty] || p.difficulty}`);
+  }
+  if (p.closedAt !== existing.closedAt) {
+    createEvent(req.params.uuid, 'course_updated', `Byl změněn termín uzavření kurzu: ${existing.closedAt || 'neuveden'} ➔ ${p.closedAt}`);
+  }
+  if (p.imageUrl !== existing.imageUrl) {
+    createEvent(req.params.uuid, 'course_updated', `Byl aktualizován náhledový obrázek kurzu.`);
+  }
+
   res.json(getCourse(req.params.uuid));
 });
 

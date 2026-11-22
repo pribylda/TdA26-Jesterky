@@ -146,6 +146,7 @@ router.put('/:materialId', wrap(async (req, res) => {
     db.prepare('UPDATE materials SET name = ?, description = ?, updatedAt = ?, url = ?, faviconName = ? WHERE uuid = ?')
       .run(name, description, now(), url, faviconName, m.uuid);
   }
+  createEvent(req.params.courseId, 'material_updated', `Byl upraven studijní materiál: ${name}`);
   res.json(toMaterial(db.prepare('SELECT * FROM materials WHERE uuid = ?').get(m.uuid), req));
 }));
 
@@ -155,6 +156,7 @@ router.delete('/:materialId', (req, res) => {
   if (!m) throw notFound();
   db.prepare('DELETE FROM materials WHERE uuid = ?').run(m.uuid);
   removeFile(m.storedName);
+  createEvent(req.params.courseId, 'material_deleted', `Byl odebrán studijní materiál: ${m.name}`);
   res.status(204).end();
 });
 

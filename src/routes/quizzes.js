@@ -50,11 +50,15 @@ const handlers = {
   get:     (req, res) => res.json(Q.toQuiz(req.quiz)),
   put:     (req, res) => {
     ensureCourseAuthor(req.quiz.courseId, req);
-    res.json(Q.updateQuiz(req.quiz, req.body));
+    const updated = Q.updateQuiz(req.quiz, req.body);
+    createEvent(req.quiz.courseId, 'quiz_updated', `Byl upraven kvíz: ${updated.title}`);
+    res.json(updated);
   },
   delete:  (req, res) => {
     ensureCourseAuthor(req.quiz.courseId, req);
+    const title = req.quiz.title;
     Q.deleteQuiz(req.quiz.uuid);
+    createEvent(req.quiz.courseId, 'quiz_deleted', `Byl odebrán kvíz: ${title}`);
     res.status(204).end();
   },
   // Odevzdání: veřejné a anonymní – neukládá se IP, cookie ani žádný identifikátor uživatele.
