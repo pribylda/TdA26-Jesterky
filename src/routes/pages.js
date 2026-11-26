@@ -9,7 +9,7 @@ const page = (req, res) => res.sendFile(path.join(PUBLIC, 'index.html'));
 
 router.use('/static', express.static(PUBLIC, { dotfiles: 'ignore', index: false }));
 
-['/', '/courses', '/courses/:uuid', '/login'].forEach(p => router.get(p, page));
+['/', '/courses', '/courses/:uuid', '/login', '/register', '/faq'].forEach(p => router.get(p, page));
 
 // Administrace: nepřihlášený je přesměrován na /login
 const adminOnly = (req, res) => isAuth(req) ? page(req, res) : res.redirect('/login');

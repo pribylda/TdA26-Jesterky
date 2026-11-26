@@ -42,6 +42,7 @@ function viewCourses() {
             <option value="active">Aktivní</option>
             <option value="closed">Uzavřené</option>
           </select>
+          <button type="button" class="filter-select fav-filter" id="f-fav" aria-pressed="false">♡ Jen oblíbené</button>
           <select id="f-sort" class="filter-select">
             <option value="">Nejnovější</option>
             <option value="oldest">Nejstarší</option>
@@ -107,9 +108,22 @@ function viewCourses() {
       list = cs.filter(c => isCourseClosed(c.closedAt));
     }
 
+    /* Filtr oblíbených (uložené v tomto prohlížeči) */
+    const onlyFav = $('#f-fav')?.getAttribute('aria-pressed') === 'true';
+    if (onlyFav) list = list.filter(c => favHas(c.uuid));
+
     const el = $('#course-list');
     if (!el) return;
 
+    if (!list.length && onlyFav) {
+      el.innerHTML = `
+        <div class="empty">
+          <img src="/static/assets/TdA _ Icons/vector/vector-black/duck-black.svg" alt="">
+          ${favList().length ? 'Žádný z oblíbených kurzů nevyhovuje zvoleným filtrům.'
+                             : 'Zatím nemáte žádné oblíbené kurzy. Klikněte na ♡ u kurzu a najdete ho tady.'}
+        </div>`;
+      return;
+    }
     if (!list.length) {
       el.innerHTML = `
         <div class="empty">
@@ -131,6 +145,7 @@ function viewCourses() {
           ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
           ${c.teacher  ? `<span class="tag-teacher">👤 ${esc(c.teacher)}</span>` : ''}
           ${courseStatusBadge(c.closedAt)}
+          ${ratingBadge(c)}
         </div>
         <div class="card-footer">
           <span>🕐 ${formatDate(c.createdAt)}</span>
@@ -144,6 +159,20 @@ function viewCourses() {
     const el = $('#' + id);
     if (el) el.addEventListener(id === 'q' ? 'input' : 'change', load);
   });
+
+  /* Přepínač oblíbených + reakce na změnu srdíčka (když je filtr zapnutý, odebraný kurz zmizí) */
+  const favBtn = $('#f-fav');
+  favBtn.addEventListener('click', () => {
+    const on = favBtn.getAttribute('aria-pressed') !== 'true';
+    favBtn.setAttribute('aria-pressed', on);
+    favBtn.textContent = on ? '♥ Jen oblíbené' : '♡ Jen oblíbené';
+    load();
+  });
+  const onFavChange = () => {
+    if (!document.body.contains(favBtn)) { document.removeEventListener('favchange', onFavChange); return; }
+    if (favBtn.getAttribute('aria-pressed') === 'true') load();
+  };
+  document.addEventListener('favchange', onFavChange);
 
   /* Nejdřív načti kurzy a naplň dropdowny */
   load();

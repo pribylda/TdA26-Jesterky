@@ -54,6 +54,8 @@ async function render() {
   else if (p === '/courses')        viewCourses();
   else if (p.startsWith('/courses/')) viewCourseDetail(p.split('/')[2]);
   else if (p === '/login')          viewLogin();
+  else if (p === '/register')       viewRegister();
+  else if (p === '/faq')            viewFaq();
   else if (p === '/dashboard')      viewDashboard();
   else if (p.startsWith('/dashboard/courses/')) viewDashboardCourse(p.split('/')[3]);
   else                              view404();
@@ -73,6 +75,9 @@ function view404() {
       </a>
     </div>`;
 }
+
+/* Změna jazyka → stránka se vykreslí znovu (formát dat, čísel, FAQ) */
+document.addEventListener('i18n:change', render);
 
 /* Spuštění při načtení stránky */
 render();

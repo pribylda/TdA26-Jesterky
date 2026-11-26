@@ -1,4 +1,4 @@
-// SQL schéma databáze. Tabulka users je připravená na pozdější registrace.
+// SQL schéma databáze. Tabulka users obsahuje lektory (výchozí účet i zaregistrovaní).
 function createSchema(db) {
   db.exec(`
     CREATE TABLE users (
@@ -82,6 +82,17 @@ function createSchema(db) {
       updatedAt TEXT NOT NULL
     );
     CREATE INDEX idx_feed_course ON feed_posts(courseId, createdAt);
+
+    -- Recenze kurzů: veřejné a anonymní (portál nemá účty studentů), hodnocení 1–5 hvězd
+    CREATE TABLE reviews (
+      uuid      TEXT PRIMARY KEY,
+      courseId  TEXT NOT NULL REFERENCES courses(uuid) ON DELETE CASCADE,
+      author    TEXT NOT NULL DEFAULT '',
+      rating    INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+      text      TEXT NOT NULL DEFAULT '',
+      createdAt TEXT NOT NULL
+    );
+    CREATE INDEX idx_reviews_course ON reviews(courseId, createdAt);
   `);
 }
 

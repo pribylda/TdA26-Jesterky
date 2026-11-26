@@ -36,6 +36,9 @@ Port lze změnit proměnnou `PORT`. Přihlášení lektora: uživatel `lecturer`
 - **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, stav aktivní/uzavřený, řazení), detail kurzu; lektor kurzy vytváří s povinnými poli (název, popisek, předmět, obtížnost, datum uzavření; jméno lektora se propisuje automaticky z přihlášení), může nahrát volitelný náhledový obrázek (nebo se použije výchozí motiv s logem z `public/assets/`), upravuje a maže (pouze své vlastní kurzy). U uzavřených kurzů je obrázek černobílý a běžní uživatelé nemohou stahovat soubory ani vypracovávat kvízy.
 - **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem; spravovat smí pouze autor kurzu (fáze 2).
 - **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky; kvízy smí vytvářet a upravovat pouze autor kurzu (fáze 3).
+- **Registrace lektorů** – stránka `/register` (jméno 3–30 znaků `a-z A-Z 0-9 . _ -`, heslo 8–128 znaků, kontrola hesla, orientační ukazatel síly). Jména jsou jedinečná bez ohledu na velikost písmen, po registraci je uživatel rovnou přihlášen; limit 10 pokusů za hodinu z jedné adresy. `REGISTRATION_ENABLED=0` registraci vypne.
+- **Oblíbené kurzy** – srdíčko ♡ u každého kurzu (karta i detail) a filtr „Jen oblíbené“ v katalogu. Portál nemá účty studentů, proto se oblíbené ukládají v prohlížeči (`localStorage`, klíč `tda_favorites`) a na server se neposílají.
+- **Recenze kurzů** – kdokoli může kurz ohodnotit 1–5 hvězdami a volitelně napsat jméno a text (max. 40 / 1000 znaků). Recenze jsou veřejné a anonymní, kurz zobrazuje průměr a rozpis hvězdiček, na kartách je odznak s průměrem. Mazat je smí jen přihlášený autor kurzu; proti spamu platí limit 5 recenzí za minutu z jedné adresy.
 - **Informační kanál** – příspěvky lektora (úprava s označením, mazání), automatické systémové události (vytvoření a jakákoli změna názvu, popisku, předmětu, obtížnosti, termínu či náhledu kurzu; přidání, úprava i odebrání materiálů a kvízů) a okamžité zobrazení v reálném čase přes SSE (fáze 4).
 
 ## Brandmanuál a responzivita
@@ -448,3 +451,57 @@ Postup je vždy stejný: akce → uložení do databáze → okamžité rozeslá
 **Frontend:** studenti vidí sekci **Novinky v kurzu** nad materiály v detailu kurzu a nové položky se objeví samy (indikátor „Živě“). Lektor kanál spravuje v `/dashboard/courses/:uuid` (formulář pro nový příspěvek, **Upravit**, **Smazat**); přidá-li tam materiál nebo kvíz, událost se v kanálu objeví automaticky. Text se vždy escapuje (XSS) a spojení se zavírá při opuštění stránky.
 
 > Poznámka: databáze je v paměti, takže se kanál po restartu serveru vrací k výchozím datům (viz `src/db/seed.js`).
+
+---
+
+## Oblíbené kurzy a recenze
+
+**Oblíbené** jsou čistě klientská funkce (`public/js/api.js`: `favList`, `favToggle`, `favButtonHtml`); uložené UUID kurzů zůstanou jen v prohlížeči daného uživatele.
+
+**Recenze** (tabulka `reviews`, `src/routes/reviews.js`, frontend `public/js/views/reviews.js`):
+
+| Metoda | Adresa | Popis |
+|---|---|---|
+| GET | `/api/courses/:courseId/reviews` | `{ count, average, distribution, reviews[] }`, recenze od nejnovější |
+| POST | `/api/courses/:courseId/reviews` | tělo `{ rating: 1–5, author?, text? }` → `201` s recenzí; bez přihlášení |
+| DELETE | `/api/courses/:courseId/reviews/:reviewId` | `204`; pouze přihlášený autor kurzu (`401` / `403` / `404`) |
+
+Chyby validace vrací `400` s polem `message`, překročení limitu `429`. Seznam i detail kurzu (`GET /api/courses`, `GET /api/courses/:uuid`) navíc obsahují pole `reviewsCount` a `ratingAverage` (`null`, když kurz nemá recenze). Smazáním kurzu se smažou i jeho recenze.
+
+---
+
+## Registrace lektorů
+
+| Metoda | Adresa | Popis |
+|---|---|---|
+| GET | `/api/register` | `{ enabled, usernameMin, usernameMax, passwordMin, passwordMax }` |
+| POST | `/api/register` | tělo `{ username, password }` → `201 { ok, username }` a nastaví přihlašovací cookie; `400` neplatný vstup, `403` registrace vypnutá, `409` jméno obsazené, `429` příliš mnoho pokusů |
+
+Proměnná prostředí `REGISTRATION_ENABLED=0` registraci vypne (výchozí účet a už zaregistrovaní lektoři zůstávají funkční). Hesla se ukládají jako scrypt hash, požadavek musí přijít z naší stránky (kontrola `Origin`). Registrovaný lektor spravuje jen své vlastní kurzy. Jako všechna data i účty jsou v paměti a po restartu serveru zmizí.
+
+
+## Vícejazyčnost (CZ / EN / DE / SK / PL)
+
+Web má v navigaci přepínač jazyka (CZ, EN, DE, SK, PL). Volba se ukládá v prohlížeči
+(`localStorage`, klíč `tda_lang`); při první návštěvě se použije jazyk prohlížeče, jinak čeština.
+Po přepnutí se stránka vykreslí znovu, takže se změní i formát dat a čísel.
+
+Soubory jsou v `public/js/i18n/`:
+
+| Soubor | Obsah |
+| --- | --- |
+| `i18n.js` | jádro: překlad textů, atributů (`placeholder`, `title`, `aria-label`, `alt`), `alert`/`confirm`, přepínač |
+| `strings.ui.js`, `strings.admin.js` | slovníky rozhraní, hlášek ze serveru, automatických událostí kanálu a ukázkových dat |
+| `faq.en.js`, `faq.de.js`, `faq.sk.js`, `faq.pl.js` | kompletní překlady FAQ (stejné pořadí jako `FAQ` ve `views/faq.js`) |
+| `init.js` | spuštění překladu po načtení všech slovníků |
+
+**Jak to funguje:** zdrojovým jazykem zůstává čeština (views se nemění). Překlad se provádí na klientovi
+podle slovníku „český text → překlad“, proto se **neměnilo API ani databáze**. Hlášky serveru
+a automatické události v kanálu se tak zobrazují přeložené, ale v API zůstávají česky.
+
+**Přidání nebo oprava textu:** řádek ve `strings.ui.js` / `strings.admin.js` ve tvaru
+`česky ¦ English ¦ Deutsch ¦ Slovenčina ¦ Polski`. Proměnné se zapisují `{0}`, `{1}`
+(např. `Vyplněno {0}× ¦ Completed {0}× ¦ …`). Text, který ve slovníku není, zůstane česky.
+Do kódu views lze psát dál česky; v JS lze přeložený text získat přes `I18N.t('Český text')`.
+
+**Co se nepřekládá:** obsah zadaný lektory (názvy a popisy kurzů, materiály, příspěvky, jména).

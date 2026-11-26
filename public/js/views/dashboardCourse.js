@@ -250,7 +250,7 @@ async function viewDashboardCourse(uuid) {
         err('Server není dostupný, zkuste to znovu.');
       } finally {
         btn.disabled = false;
-        if (btn.textContent === 'Ukládám…') btn.textContent = label;
+        if (btn.textContent === I18N.t('Ukládám…')) btn.textContent = label;
       }
     };
   }

@@ -89,6 +89,12 @@ async function viewCourseDetail(uuid) {
         <h2 class="section-title" style="margin-top:1rem">
           ${esc(c.name)} ${diffBadge(c.difficulty)}
         </h2>
+        <div class="detail-actions">
+          ${favButtonHtml(c.uuid, true)}
+          <a class="rating-link" href="#reviews-section" id="rating-link">${c.reviewsCount
+            ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
+            : 'Zatím bez recenzí – buďte první'}</a>
+        </div>
         <p class="section-subtitle">${esc(c.description) || 'Bez popisu.'}</p>
         ${metaRows ? `<div class="course-meta-grid">${metaRows}</div>` : ''}
 
@@ -109,9 +115,20 @@ async function viewCourseDetail(uuid) {
           Kvízy
         </h3>
         <div id="quiz-section">${renderQuizzes(c.quizzes || [], isClosed)}</div>
+
+        <h3 class="materials-title" id="reviews-section">
+          <span class="reviews-title-icon" aria-hidden="true">★</span>
+          Recenze kurzu
+        </h3>
+        <div id="review-section"></div>
       </div>`;
     if (!isClosed) bindQuizzes($('#quiz-section'), c.quizzes || []);
     mountFeed($('#feed-section'), c.uuid);
+    mountReviews($('#review-section'), c);
+    $('#rating-link').addEventListener('click', e => {
+      e.preventDefault();
+      $('#reviews-section').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   } catch {
     $('#app').innerHTML = `<div class="section"><h2>Chyba při načítání kurzu.</h2></div>`;
   }

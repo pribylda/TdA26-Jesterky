@@ -14,7 +14,13 @@ function viewLogin() {
         </button>
         <p id="login-err" style="color:#c0392b;font-size:.9rem;min-height:1.2em"></p>
       </div>
+      <p class="auth-switch" id="register-hint" hidden>Ještě nemáte účet lektora? <a href="/register" data-link>Zaregistrujte se</a></p>
     </div>`;
+
+  // Odkaz na registraci ukážeme jen když je registrace zapnutá
+  api('/api/register').then(r => r.json()).then(d => {
+    const el = $('#register-hint'); if (el && d.enabled) el.hidden = false;
+  }).catch(() => {});
 
   const err = msg => { $('#login-err').textContent = msg; };
 

@@ -89,6 +89,7 @@ function courseThumbHtml(c) {
            src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
            alt="Think different Academy">
       ${closed ? '<span class="thumb-closed-badge">🔒 Uzavřeno</span>' : ''}
+      ${c && c.uuid ? favButtonHtml(c.uuid) : ''}
     </div>`;
 }
 
@@ -97,7 +98,7 @@ function courseThumbHtml(c) {
  * @param {string} iso
  */
 function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('cs');
+  return new Date(iso).toLocaleDateString(I18N.locale);
 }
 
 
@@ -107,7 +108,7 @@ function formatDate(iso) {
 function formatSize(bytes) {
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' kB';
-  return (bytes / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+  return I18N.decimal((bytes / 1024 / 1024).toFixed(1)) + ' MB';
 }
 
 /** Absolutní adresu ze serveru převede na cestu na stejném webu (funguje i za proxy s HTTPS). */
@@ -148,10 +149,88 @@ function plural(n, one, few, many) {
 
 /** Datum a čas v českém formátu */
 function formatDateTime(iso) {
-  return new Date(iso).toLocaleString('cs');
+  return new Date(iso).toLocaleString(I18N.locale);
 }
 
 /** Text z chybové odpovědi API (pole message), jinak výchozí hláška */
 async function apiError(r, fallback) {
   try { return (await r.json()).message || fallback; } catch { return fallback; }
+}
+
+
+/* ── Oblíbené kurzy ──
+   Portál nemá účty studentů, proto se oblíbené ukládají jen v tomto prohlížeči (localStorage).
+   Když je úložiště zakázané, drží se v paměti do zavření stránky. */
+const FAV_KEY = 'tda_favorites';
+let _favMem = null;
+
+function favList() {
+  if (_favMem) return _favMem;
+  try {
+    const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+  } catch { return []; }
+}
+function favSave(list) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); _favMem = null; }
+  catch { _favMem = list; }
+}
+const favHas = uuid => favList().includes(uuid);
+
+/** Přidá/odebere kurz z oblíbených; vrací nový stav (true = je v oblíbených). */
+function favToggle(uuid) {
+  const list = favList();
+  const i = list.indexOf(uuid);
+  if (i >= 0) list.splice(i, 1); else list.push(uuid);
+  favSave(list);
+  return i < 0;
+}
+
+/** Tlačítko se srdíčkem; stav i popisek hlídá favSync. */
+function favButtonHtml(uuid, label = false) {
+  const on = favHas(uuid);
+  return `<button type="button" class="fav-btn${label ? ' fav-btn-label' : ''}${on ? ' is-fav' : ''}" data-fav="${esc(uuid)}"
+            aria-pressed="${on}" title="${on ? 'Odebrat z oblíbených' : 'Přidat do oblíbených'}">
+            <span class="fav-heart" aria-hidden="true">${on ? '♥' : '♡'}</span>${label ? `<span class="fav-text">${on ? 'V oblíbených' : 'Přidat do oblíbených'}</span>` : ''}
+          </button>`;
+}
+
+/** Sjednotí vzhled všech tlačítek téhož kurzu na stránce. */
+function favSync(uuid) {
+  const on = favHas(uuid);
+  document.querySelectorAll('[data-fav]').forEach(b => {
+    if (b.dataset.fav !== uuid) return;
+    b.classList.toggle('is-fav', on);
+    b.setAttribute('aria-pressed', on);
+    b.title = on ? 'Odebrat z oblíbených' : 'Přidat do oblíbených';
+    b.querySelector('.fav-heart').textContent = on ? '♥' : '♡';
+    const t = b.querySelector('.fav-text');
+    if (t) t.textContent = on ? 'V oblíbených' : 'Přidat do oblíbených';
+  });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fav]');
+  if (!b) return;
+  e.preventDefault();
+  const uuid = b.dataset.fav;
+  favToggle(uuid);
+  favSync(uuid);
+  document.dispatchEvent(new CustomEvent('favchange', { detail: { uuid } }));
+});
+
+
+/* ── Hodnocení hvězdičkami ── */
+
+/** Hvězdičky pro zobrazení (value 0–5, může být desetinné); text pro čtečky obsahuje číselnou hodnotu. */
+function starsHtml(value) {
+  const full = Math.round(Number(value) || 0);
+  return `<span class="stars" role="img" aria-label="Hodnocení ${value} z 5">`
+    + '★'.repeat(full) + '<span class="stars-off">' + '★'.repeat(5 - full) + '</span></span>';
+}
+
+/** Malý odznak průměrného hodnocení pro kartu kurzu (prázdný, když kurz nemá recenze). */
+function ratingBadge(c) {
+  if (!c || !c.reviewsCount) return '';
+  return `<span class="tag-rating" title="${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}">★ ${I18N.decimal(c.ratingAverage)} <small>(${c.reviewsCount})</small></span>`;
 }

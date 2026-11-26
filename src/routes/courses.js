@@ -15,6 +15,11 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const ALLOWED_IMG_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'];
 const now = () => new Date().toISOString();
 const getCourse = uuid => db.prepare('SELECT * FROM courses WHERE uuid = ?').get(uuid);
+// Souhrn recenzí (počet a průměr na 1 desetinné místo; bez recenzí je průměr null)
+const REVIEW_STATS = `
+  (SELECT COUNT(*) FROM reviews r WHERE r.courseId = courses.uuid) AS reviewsCount,
+  (SELECT ROUND(AVG(r.rating), 1) FROM reviews r WHERE r.courseId = courses.uuid) AS ratingAverage`;
+const getCourseWithStats = uuid => db.prepare(`SELECT *, ${REVIEW_STATS} FROM courses WHERE uuid = ?`).get(uuid);
 const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 // Pomocná funkce pro čtení vstupu kurzu (JSON nebo multipart se souborem náhledu)
@@ -88,7 +93,7 @@ router.get('/', (req, res) => {
   const { q, subject, teacher, difficulty, sort } = req.query;
   const qn = typeof q === 'string' ? normalize(q.trim()) : '';
 
-  let sql = 'SELECT * FROM courses WHERE 1=1';
+  let sql = `SELECT *, ${REVIEW_STATS} FROM courses WHERE 1=1`;
   const params = [];
   if (subject)    { sql += ' AND subject = ?';    params.push(subject); }
   if (teacher)    { sql += ' AND teacher = ?';    params.push(teacher); }
@@ -106,7 +111,7 @@ router.get('/', (req, res) => {
 });
 
 router.get('/:uuid', (req, res) => {
-  const c = getCourse(req.params.uuid);
+  const c = getCourseWithStats(req.params.uuid);
   c ? res.json({ ...c, materials: listMaterials(c.uuid, req), quizzes: listQuizzes(c.uuid), feed: listFeed(c.uuid) }) : res.status(404).json({ message: 'Kurz nenalezen' });
 });
 

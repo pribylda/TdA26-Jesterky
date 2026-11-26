@@ -26,4 +26,26 @@ setInterval(() => {
   for (const [ip, f] of failures) if (f.resetAt <= t) failures.delete(ip);
 }, 60 * 1000).unref();
 
-module.exports = { loginLimiter, recordFailure, clearFailures };
+// Registrace: drahé hašování hesla a zakládání účtů, proto omezení počtu pokusů za hodinu.
+const registrations = new Map(); // ip -> { count, resetAt }
+
+function registerLimiter(req, res, next) {
+  const f = registrations.get(ipOf(req));
+  if (f && f.resetAt > Date.now() && f.count >= config.REGISTER_MAX_PER_HOUR)
+    return res.status(429).json({ message: 'Příliš mnoho pokusů o registraci, zkuste to později' });
+  next();
+}
+
+function recordRegistration(req) {
+  const ip = ipOf(req), t = Date.now();
+  const f = registrations.get(ip);
+  if (!f || f.resetAt <= t) registrations.set(ip, { count: 1, resetAt: t + 60 * 60 * 1000 });
+  else f.count++;
+}
+
+setInterval(() => {
+  const t = Date.now();
+  for (const [ip, f] of registrations) if (f.resetAt <= t) registrations.delete(ip);
+}, 60 * 1000).unref();
+
+module.exports = { loginLimiter, recordFailure, clearFailures, registerLimiter, recordRegistration };

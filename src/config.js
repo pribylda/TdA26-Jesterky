@@ -2,7 +2,7 @@
 module.exports = {
   PORT: Number(process.env.PORT) || 3000,
 
-  // Pevně daný lektorský účet (registrace se zatím neřeší).
+  // Výchozí lektorský účet (další lektoři se mohou zaregistrovat, viz níže).
   // Hodnoty lze přepsat proměnnými prostředí, ve výchozím stavu platí zadání.
   LECTURER_USERNAME: process.env.LECTURER_USERNAME || 'lecturer',
   LECTURER_PASSWORD: process.env.LECTURER_PASSWORD || 'TdA26!',
@@ -11,6 +11,14 @@ module.exports = {
   // ve výchozím stavu otevřený; přihlášení chrání jen administraci ve webu.
   // API_WRITE_AUTH=1 vyžaduje přihlášení i pro POST/PUT/DELETE.
   API_WRITE_AUTH: process.env.API_WRITE_AUTH === '1',
+
+  // Registrace lektorů (REGISTRATION_ENABLED=0 ji vypne, nový lektor pak nevznikne)
+  REGISTRATION_ENABLED: process.env.REGISTRATION_ENABLED !== '0',
+  USERNAME_MIN: 3,
+  USERNAME_MAX: 30,
+  PASSWORD_MIN: 8,
+  PASSWORD_MAX: 128,
+  REGISTER_MAX_PER_HOUR: 10,            // pokusů o registraci z jedné adresy za hodinu
 
   SESSION_TTL_MS: 8 * 60 * 60 * 1000,   // platnost přihlášení: 8 hodin
   LOGIN_MAX_ATTEMPTS: 10,               // max. pokusů o přihlášení …
@@ -48,6 +56,10 @@ module.exports = {
   // Fáze 4: informační kanál
   FEED_MESSAGE_MAX: 2000,
   SSE_HEARTBEAT_MS: 25 * 1000,          // komentář „:ping“ drží spojení otevřené i přes proxy
+  // Recenze kurzů
+  REVIEW_AUTHOR_MAX: 40,
+  REVIEW_TEXT_MAX: 1000,
+  REVIEW_MAX_PER_MINUTE: 5,             // ochrana proti spamu z jedné adresy
   COURSE_NAME_MAX: 120,
   COURSE_DESCRIPTION_MAX: 1000,
   COURSE_SUBJECT_MAX: 80,

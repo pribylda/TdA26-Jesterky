@@ -23,6 +23,16 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="/" data-link>Domů</a></li>
       <li><a href="/courses" data-link>Kurzy</a></li>
+      <li><a href="/faq" data-link aria-label="Často kladené dotazy"><span class="nav-long">Časté dotazy</span><span class="nav-short">Dotazy</span></a></li>
+      <li class="nav-lang" translate="no">
+        <select id="lang-select" class="lang-select" aria-label="Jazyk / Language" title="Jazyk / Language">
+          <option value="cs">CZ</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="sk">SK</option>
+          <option value="pl">PL</option>
+        </select>
+      </li>
       <li id="nav-auth">
         <a class="btn-login" href="/login" data-link>Přihlásit se</a>
       </li>
@@ -39,6 +49,15 @@
   </footer>
 
   <!-- JavaScript: pořadí načítání je důležité! -->
+  <!-- 0) Jazyky: jádro, slovníky, FAQ překlady, spuštění -->
+  <script src="/static/js/i18n/i18n.js"></script>
+  <script src="/static/js/i18n/strings.ui.js"></script>
+  <script src="/static/js/i18n/strings.admin.js"></script>
+  <script src="/static/js/i18n/faq.en.js"></script>
+  <script src="/static/js/i18n/faq.de.js"></script>
+  <script src="/static/js/i18n/faq.sk.js"></script>
+  <script src="/static/js/i18n/faq.pl.js"></script>
+  <script src="/static/js/i18n/init.js"></script>
   <!-- 1) Helpers (api, diffBadge, formatDate) -->
   <script src="/static/js/api.js"></script>
 
@@ -48,7 +67,10 @@
   <script src="/static/js/views/courseDetail.js"></script>
   <script src="/static/js/views/quiz.js"></script>
   <script src="/static/js/views/feed.js"></script>
+  <script src="/static/js/views/reviews.js"></script>
   <script src="/static/js/views/login.js"></script>
+  <script src="/static/js/views/register.js"></script>
+  <script src="/static/js/views/faq.js"></script>
   <script src="/static/js/views/dashboard.js"></script>
   <script src="/static/js/views/dashboardQuizzes.js"></script>
   <script src="/static/js/views/dashboardCourse.js"></script>
