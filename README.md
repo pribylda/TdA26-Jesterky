@@ -33,7 +33,7 @@ Port lze změnit proměnnou `PORT`. Přihlášení lektora: uživatel `lecturer`
 
 ## Co aplikace umí
 
-- **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, stav aktivní/uzavřený, řazení), detail kurzu; lektor kurzy vytváří s povinnými poli (název, popisek, předmět, obtížnost, datum uzavření; jméno lektora se propisuje automaticky z přihlášení), může nahrát volitelný náhledový obrázek (nebo se použije výchozí motiv s logem z `public/assets/`), upravuje a maže (pouze své vlastní kurzy). U uzavřených kurzů je obrázek černobílý a běžní uživatelé nemohou stahovat soubory ani vypracovávat kvízy.
+- **Kurzy** – katalog s vyhledáváním a filtry (předmět, lektor, obtížnost, jazyk, přepínač jen otevřené kurzy, řazení včetně nejlépe hodnoceného), detail kurzu; lektor kurzy vytváří s povinnými poli (název, popisek, předmět, obtížnost, jazyk z nabídky stránky, datum uzavření; jméno lektora se propisuje automaticky z přihlášení), může nahrát volitelný náhledový obrázek (nebo se použije výchozí motiv s logem z `public/assets/`), upravuje a maže (pouze své vlastní kurzy). U uzavřených kurzů je obrázek černobílý a běžní uživatelé nemohou stahovat soubory ani vypracovávat kvízy; po 30 dnech od uzavření se kurzy automaticky mažou z databáze (včetně souborů a souvisejících záznamů).
 - **Studijní materiály** – soubory (až 30 MB) a odkazy s faviconem; spravovat smí pouze autor kurzu (fáze 2).
 - **Kvízy** – jednoduchá i vícenásobná volba, okamžité vyhodnocení, anonymní statistiky; kvízy smí vytvářet a upravovat pouze autor kurzu (fáze 3).
 - **Registrace lektorů** – stránka `/register` (jméno 3–30 znaků `a-z A-Z 0-9 . _ -`, heslo 8–128 znaků, kontrola hesla, orientační ukazatel síly). Jména jsou jedinečná bez ohledu na velikost písmen, po registraci je uživatel rovnou přihlášen; limit 10 pokusů za hodinu z jedné adresy. `REGISTRATION_ENABLED=0` registraci vypne.
@@ -233,8 +233,8 @@ Jediný HTML soubor aplikace (Single Page Application). Neobsahuje žádné zbyt
 #### Složka `public/js/views/`
 Každá „stránka" má svůj vlastní oddělený soubor:
 - **`home.js` (`viewHome`)**: Domovská stránka – uvítací Hero banner, krátký text „O nás“ a výběr až 6 nejnovějších kurzů.
-- **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledáváním a filtry (podle předmětu, lektora, obtížnosti, stavu a řazení).
-- **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu (předmět, lektor, obtížnost, datum uzavření), informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
+- **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledáváním a filtry (podle předmětu, lektora, obtížnosti, jazyka, přepínače jen otevřené kurzy a řazení).
+- **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu (předmět, lektor, obtížnost, jazyk, datum uzavření), informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
 - **`login.js` (`viewLogin`)**: Přihlašovací formulář pro lektora s ošetřením chyb.
 - **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu (jméno lektora se propisuje automaticky z přihlášení), správa pouze vlastních kurzů (cizí kurzy nelze upravovat ani mazat) a odkaz **Materiály a kvízy** na správu materiálů vlastního kurzu.
 - **`dashboardCourse.js` (`viewDashboardCourse`)**: Správa jednoho kurzu: studijní materiály (soubory a odkazy), informační kanál a kvízy.
@@ -408,11 +408,11 @@ Limity: 2–10 možností, název kvízu max. 120 znaků, text otázky 500, mož
 
 **Úprava otázek:** `PUT` s polem `questions` posílá celý nový seznam. Otázka s existujícím `uuid` se upraví (UUID zůstane), otázka bez `uuid` se přidá, otázky, které v seznamu chybí, se smažou. Pořadí otázek určuje pořadí v poli. Úprava je atomická (transakce).
 
-**Odevzdání:** `POST …/submit` s tělem `{ "answers": [{ "uuid": "…", "selectedIndices": [0, 2] }] }`, kde `uuid` je UUID otázky (u `singleChoice` lze poslat i `selectedIndex`; přijímá se také `questionUuid` a nepovinný `comment`). Za každou otázku je 1 bod; u `multipleChoice` se bod dá jen když jsou vybrány přesně všechny správné možnosti a žádná špatná. Nezodpovězená otázka = 0 bodů. Odpověď (`200`) obsahuje `quizUuid`, `score`, `maxScore`, `submittedAt`, `correctPerQuestion` (pole `true`/`false` v pořadí otázek), `attemptsCount` a u každé otázky v poli `results` také `selectedIndices`, `correctIndices`, `isCorrect`.
+**Odevzdání:** `POST …/submit` s tělem `{ "author"?: "…", "answers": [{ "uuid": "…", "selectedIndices": [0, 2] }] }`, kde `author` je nepovinné jméno (max. 40 znaků) a `uuid` je UUID otázky (u `singleChoice` lze poslat i `selectedIndex`; přijímá se také `questionUuid` a nepovinný `comment`). Za každou otázku je 1 bod; u `multipleChoice` se bod dá jen když jsou vybrány přesně všechny správné možnosti a žádná špatná. Nezodpovězená otázka = 0 bodů. Odpověď (`200`) obsahuje `quizUuid`, `author`, `score`, `maxScore`, `submittedAt`, `correctPerQuestion` (pole `true`/`false` v pořadí otázek), `attemptsCount` a u každé otázky v poli `results` také `selectedIndices`, `correctIndices`, `isCorrect`.
 
 **Správné odpovědi** jsou podle OpenAPI součástí každé otázky v `GET` (`correctIndex` u `singleChoice`, `correctIndices` u `multipleChoice`). Webová aplikace je studentovi ukáže až po odevzdání kvízu.
 
-**Anonymita:** tabulka `submissions` obsahuje jen skóre, odpovědi a čas odevzdání – žádné ID uživatele, IP adresu ani cookie. Veřejně je vidět pouze počet vyplnění (`attemptsCount`, na stránce kurzu „Vyplněno 3×“).
+**Anonymita:** tabulka `submissions` obsahuje jen nepovinné jméno (`author`, prázdné při nevyplnění), skóre, odpovědi a čas odevzdání – žádné ID uživatele, IP adresu ani cookie. Veřejně je vidět pouze počet vyplnění (`attemptsCount`, na stránce kurzu „Vyplněno 3×“), zatímco lektor ve výsledcích vidí u jednotlivých odevzdání buď zadané jméno, nebo pomlčku.
 
 **Frontend:** studenti vidí kvízy v detailu kurzu pod materiály a spouští je tlačítkem **Spustit kvíz** přímo na stránce; po odeslání vidí skóre, svoje odpovědi a správné odpovědi. Lektor kvízy spravuje v `/dashboard` → **Materiály a kvízy** (`/dashboard/courses/:uuid`): přidání, úprava jednotlivých otázek a možností, mazání a tlačítko **Výsledky** (počet vyplnění, průměrná úspěšnost, úspěšnost jednotlivých otázek, seznam odevzdání).
 

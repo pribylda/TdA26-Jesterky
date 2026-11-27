@@ -157,11 +157,17 @@ const deleteQuiz = uuid => db.prepare('DELETE FROM quizzes WHERE uuid = ?').run(
 
 /**
  * Přijme odpovědi, spočítá skóre (1 bod za otázku; u multipleChoice musí být vybrány přesně
- * všechny správné možnosti a žádná špatná) a uloží anonymní výsledek.
- * Tělo: { answers: [{ questionUuid, selectedIndex | selectedIndices }] }; nezodpovězená otázka = 0 bodů.
+ * všechny správné možnosti a žádná špatná) a uloží výsledek (s volitelným jménem).
+ * Tělo: { author?, answers: [{ questionUuid, selectedIndex | selectedIndices }] }; nezodpovězená otázka = 0 bodů.
  */
 function submitQuiz(quiz, body) {
   if (!isObj(body) || !Array.isArray(body.answers)) throw bad('Pole answers musí být pole');
+  const rawAuthor = body.author === undefined || body.author === null ? '' : body.author;
+  if (typeof rawAuthor !== 'string') throw bad('Jméno musí být text');
+  const author = rawAuthor.trim();
+  if (author.length > config.QUIZ_AUTHOR_MAX)
+    throw bad(`Jméno může mít nejvýše ${config.QUIZ_AUTHOR_MAX} znaků`);
+
   const questions = db.prepare('SELECT * FROM questions WHERE quizId = ? ORDER BY position').all(quiz.uuid);
   if (!questions.length) throw bad('Kvíz nemá žádné otázky');
   const byId = new Map(questions.map(q => [q.uuid, q]));
@@ -193,13 +199,13 @@ function submitQuiz(quiz, body) {
   const score = results.filter(r => r.isCorrect).length;
   const uuid = crypto.randomUUID(), submittedAt = now();
 
-  db.prepare('INSERT INTO submissions (uuid, quizId, score, maxScore, answers, submittedAt) VALUES (?,?,?,?,?,?)')
-    .run(uuid, quiz.uuid, score, results.length, JSON.stringify(
+  db.prepare('INSERT INTO submissions (uuid, quizId, author, score, maxScore, answers, submittedAt) VALUES (?,?,?,?,?,?,?)')
+    .run(uuid, quiz.uuid, author, score, results.length, JSON.stringify(
       results.map(({ questionUuid, selectedIndices, isCorrect }) => ({ questionUuid, selectedIndices, isCorrect }))),
       submittedAt);
   const { n } = db.prepare('SELECT COUNT(*) AS n FROM submissions WHERE quizId = ?').get(quiz.uuid);
   return {
-    uuid, quizUuid: quiz.uuid, score, maxScore: results.length, submittedAt,
+    uuid, quizUuid: quiz.uuid, author, score, maxScore: results.length, submittedAt,
     correctPerQuestion: results.map(r => r.isCorrect),
     attemptsCount: Number(n), results,
   };
@@ -210,7 +216,8 @@ function submitQuiz(quiz, body) {
 function quizResults(quiz) {
   const subs = db.prepare('SELECT * FROM submissions WHERE quizId = ? ORDER BY submittedAt DESC, rowid DESC')
     .all(quiz.uuid).map(s => ({
-      uuid: s.uuid, score: s.score, maxScore: s.maxScore, submittedAt: s.submittedAt, answers: JSON.parse(s.answers),
+      uuid: s.uuid, author: s.author || '', score: s.score, maxScore: s.maxScore,
+      submittedAt: s.submittedAt, answers: JSON.parse(s.answers),
     }));
   const withMax = subs.filter(s => s.maxScore > 0);
   const averagePercent = withMax.length

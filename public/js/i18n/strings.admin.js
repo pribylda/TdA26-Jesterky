@@ -15,7 +15,10 @@ Název kurzu * ¦ Course name * ¦ Kursname * ¦ Názov kurzu * ¦ Nazwa kursu *
 Krátký popisek kurzu * ¦ Short course description * ¦ Kurze Kursbeschreibung * ¦ Krátky popis kurzu * ¦ Krótki opis kursu *
 Předmět (Informatika, Matematika…) * ¦ Subject (Computer science, Mathematics…) * ¦ Fach (Informatik, Mathematik …) * ¦ Predmet (Informatika, Matematika…) * ¦ Przedmiot (Informatyka, Matematyka…) *
 Zvolte obtížnost kurzu * ¦ Choose the course difficulty * ¦ Schwierigkeitsgrad des Kurses wählen * ¦ Zvoľte obtiažnosť kurzu * ¦ Wybierz poziom trudności kursu *
+Jazyk kurzu * ¦ Course language * ¦ Kurssprache * ¦ Jazyk kurzu * ¦ Język kursu *
+Zvolte jazyk kurzu * ¦ Choose the course language * ¦ Kurssprache wählen * ¦ Zvoľte jazyk kurzu * ¦ Wybierz język kursu *
 Datum uzavření kurzu * ¦ Course closing date * ¦ Abschlussdatum des Kurses * ¦ Dátum uzavretia kurzu * ¦ Data zamknięcia kursu *
+Po 30 dnech od uzavření bude kurz automaticky smazán z databáze. ¦ The course will be automatically deleted from the database 30 days after closing. ¦ 30 Tage nach dem Abschluss wird der Kurs automatisch aus der Datenbank gelöscht. ¦ Po 30 dňoch od uzavretia bude kurz automaticky zmazaný z databázy. ¦ Po 30 dniach od zamknięcia kurs zostanie automatycznie usunięty z bazy danych.
 Náhledový obrázek kurzu (nepovinné) ¦ Course preview image (optional) ¦ Vorschaubild des Kurses (optional) ¦ Náhľadový obrázok kurzu (nepovinné) ¦ Obraz podglądu kursu (opcjonalnie)
 Nebo vložte URL adresu obrázku ¦ Or paste the image URL ¦ Oder fügen Sie die URL des Bildes ein ¦ Alebo vložte URL adresu obrázka ¦ Lub wklej adres URL obrazu
 Náhled ¦ Preview ¦ Vorschau ¦ Náhľad ¦ Podgląd
@@ -36,7 +39,7 @@ Upravit kurz ¦ Edit course ¦ Kurs bearbeiten ¦ Upraviť kurz ¦ Edytuj kurs
 Opravdu smazat kurz "{0}"? ¦ Really delete the course "{0}"? ¦ Den Kurs „{0}“ wirklich löschen? ¦ Naozaj zmazať kurz „{0}“? ¦ Na pewno usunąć kurs „{0}”?
 Nemáte oprávnění smazat tento kurz. ¦ You do not have permission to delete this course. ¦ Sie haben keine Berechtigung, diesen Kurs zu löschen. ¦ Nemáte oprávnenie zmazať tento kurz. ¦ Nie masz uprawnień do usunięcia tego kursu.
 Nemáte oprávnění upravovat tento kurz. ¦ You do not have permission to edit this course. ¦ Sie haben keine Berechtigung, diesen Kurs zu bearbeiten. ¦ Nemáte oprávnenie upravovať tento kurz. ¦ Nie masz uprawnień do edycji tego kursu.
-Vyplňte prosím všechna povinná pole: název, popisek, předmět, obtížnost a datum uzavření. ¦ Please fill in all required fields: name, description, subject, difficulty and closing date. ¦ Bitte füllen Sie alle Pflichtfelder aus: Name, Beschreibung, Fach, Schwierigkeitsgrad und Abschlussdatum. ¦ Vyplňte, prosím, všetky povinné polia: názov, popis, predmet, obtiažnosť a dátum uzavretia. ¦ Wypełnij proszę wszystkie wymagane pola: nazwę, opis, przedmiot, poziom trudności i datę zamknięcia.
+Vyplňte prosím všechna povinná pole: název, popisek, předmět, obtížnost, jazyk a datum uzavření. ¦ Please fill in all required fields: name, description, subject, difficulty, language and closing date. ¦ Bitte füllen Sie alle Pflichtfelder aus: Name, Beschreibung, Fach, Schwierigkeitsgrad, Sprache und Abschlussdatum. ¦ Vyplňte, prosím, všetky povinné polia: názov, popis, predmet, obtiažnosť, jazyk a dátum uzavretia. ¦ Wypełnij proszę wszystkie wymagane pola: nazwę, opis, przedmiot, poziom trudności, język i datę zamknięcia.
 Ukládám… ¦ Saving… ¦ Wird gespeichert… ¦ Ukladám… ¦ Zapisywanie…
 Uložení se nezdařilo. ¦ Saving failed. ¦ Das Speichern ist fehlgeschlagen. ¦ Uloženie sa nepodarilo. ¦ Zapis się nie powiódł.
 Chyba spojení se serverem. ¦ Connection error with the server. ¦ Verbindungsfehler zum Server. ¦ Chyba spojenia so serverom. ¦ Błąd połączenia z serwerem.
@@ -104,7 +107,7 @@ Načítám výsledky… ¦ Loading results… ¦ Ergebnisse werden geladen… ¦
 Výsledky se nepodařilo načíst. ¦ The results could not be loaded. ¦ Die Ergebnisse konnten nicht geladen werden. ¦ Výsledky sa nepodarilo načítať. ¦ Nie udało się wczytać wyników.
 Kvíz zatím nikdo nevyplnil. ¦ Nobody has completed this quiz yet. ¦ Dieses Quiz hat noch niemand ausgefüllt. ¦ Kvíz zatiaľ nikto nevyplnil. ¦ Nikt jeszcze nie wypełnił tego quizu.
 · průměrná úspěšnost {0} % ¦ · average success rate {0}% ¦ · durchschnittliche Erfolgsquote {0} % ¦ · priemerná úspešnosť {0} % ¦ · średnia skuteczność {0}%
-Výsledky jsou anonymní, u odevzdání se neukládá žádná informace o uživateli. ¦ Results are anonymous; no information about the user is stored with a submission. ¦ Die Ergebnisse sind anonym, zu einer Abgabe werden keine Nutzerdaten gespeichert. ¦ Výsledky sú anonymné, pri odovzdaní sa neukladá žiadna informácia o používateľovi. ¦ Wyniki są anonimowe, przy przesłaniu nie są zapisywane żadne informacje o użytkowniku.
+Jméno se zobrazuje jen tehdy, pokud jej uživatel při odevzdání vyplnil. ¦ The name is shown only if the user entered it on submission. ¦ Der Name wird nur angezeigt, wenn die Person ihn bei der Abgabe angegeben hat. ¦ Meno sa zobrazuje len vtedy, ak ho používateľ pri odovzdaní vyplnil. ¦ Imię jest wyświetlane tylko wtedy, gdy użytkownik podał je przy przesyłaniu.
 Úspěšnost otázek ¦ Success rate per question ¦ Erfolgsquote pro Frage ¦ Úspešnosť otázok ¦ Skuteczność pytań
 Otázka ¦ Question ¦ Frage ¦ Otázka ¦ Pytanie
 Jednotlivá odevzdání (od nejnovějšího) ¦ Individual submissions (newest first) ¦ Einzelne Abgaben (neueste zuerst) ¦ Jednotlivé odovzdania (od najnovšieho) ¦ Poszczególne przesłania (od najnowszego)
@@ -150,6 +153,7 @@ Popisek může mít nejvýše {0} znaků ¦ The description can have at most {0}
 Předmět kurzu je povinný ¦ The course subject is required ¦ Das Fach des Kurses ist erforderlich ¦ Predmet kurzu je povinný ¦ Przedmiot kursu jest wymagany
 Předmět může mít nejvýše {0} znaků ¦ The subject can have at most {0} characters ¦ Das Fach darf höchstens {0} Zeichen lang sein ¦ Predmet môže mať najviac {0} znakov ¦ Przedmiot może mieć co najwyżej {0} znaków
 Obtížnost je povinná (povolené: {0}) ¦ The difficulty is required (allowed: {0}) ¦ Der Schwierigkeitsgrad ist erforderlich (erlaubt: {0}) ¦ Obtiažnosť je povinná (povolené: {0}) ¦ Poziom trudności jest wymagany (dozwolone: {0})
+Jazyk kurzu musí být jeden z povolených: {0} ¦ Course language must be one of the allowed ones: {0} ¦ Kurssprache muss eine der erlaubten sein: {0} ¦ Jazyk kurzu musí byť jeden z povolených: {0} ¦ Język kursu musi być jednym z dozwolonych: {0}
 Datum uzavření je povinné ve formátu RRRR-MM-DD ¦ The closing date is required in the format YYYY-MM-DD ¦ Das Abschlussdatum ist im Format JJJJ-MM-TT erforderlich ¦ Dátum uzavretia je povinný vo formáte RRRR-MM-DD ¦ Data zamknięcia jest wymagana w formacie RRRR-MM-DD
 Pole imageUrl musí být text ¦ The imageUrl field must be text ¦ Das Feld imageUrl muss Text sein ¦ Pole imageUrl musí byť text ¦ Pole imageUrl musi być tekstem
 Cesta k obrázku je příliš dlouhá ¦ The image path is too long ¦ Der Bildpfad ist zu lang ¦ Cesta k obrázku je príliš dlhá ¦ Ścieżka do obrazu jest zbyt długa
@@ -206,6 +210,7 @@ správné odpovědi se opakují ¦ the correct answers are repeated ¦ die richt
 singleChoice musí mít právě jednu správnou odpověď ¦ singleChoice must have exactly one correct answer ¦ singleChoice muss genau eine richtige Antwort haben ¦ singleChoice musí mať práve jednu správnu odpoveď ¦ singleChoice musi mieć dokładnie jedną poprawną odpowiedź
 Hodnocení musí být celé číslo od 1 do 5 ¦ The rating must be a whole number from 1 to 5 ¦ Die Bewertung muss eine ganze Zahl von 1 bis 5 sein ¦ Hodnotenie musí byť celé číslo od 1 do 5 ¦ Ocena musi być liczbą całkowitą od 1 do 5
 Jméno a text recenze musí být text ¦ The name and the review text must be text ¦ Name und Bewertungstext müssen Text sein ¦ Meno a text recenzie musia byť text ¦ Imię i treść recenzji muszą być tekstem
+Jméno musí být text ¦ The name must be text ¦ Der Name muss Text sein ¦ Meno musí byť text ¦ Imię musi być tekstem
 Jméno může mít nejvýše {0} znaků ¦ The name can have at most {0} characters ¦ Der Name darf höchstens {0} Zeichen lang sein ¦ Meno môže mať najviac {0} znakov ¦ Imię może mieć co najwyżej {0} znaków
 Text recenze může mít nejvýše {0} znaků ¦ The review text can have at most {0} characters ¦ Der Bewertungstext darf höchstens {0} Zeichen lang sein ¦ Text recenzie môže mať najviac {0} znakov ¦ Treść recenzji może mieć co najwyżej {0} znaków
 Recenze v tomto kurzu může mazat pouze autor kurzu ¦ Only the author of the course can delete reviews in this course ¦ Bewertungen in diesem Kurs kann nur der Autor des Kurses löschen ¦ Recenzie v tomto kurze môže mazať iba autor kurzu ¦ Recenzje w tym kursie może usuwać tylko autor kursu
@@ -220,6 +225,7 @@ Byl změněn název kurzu: "{0}" ➔ "{1}" ¦ The course name was changed: "{0}"
 Byl upraven popisek kurzu. ¦ The course description was edited. ¦ Die Kursbeschreibung wurde bearbeitet. ¦ Bol upravený popis kurzu. ¦ Zmieniono opis kursu.
 Byl změněn předmět kurzu: "{0}" ➔ "{1}" ¦ The course subject was changed: "{0}" ➔ "{1}" ¦ Das Fach des Kurses wurde geändert: „{0}“ ➔ „{1}“ ¦ Bol zmenený predmet kurzu: „{0}“ ➔ „{1}“ ¦ Zmieniono przedmiot kursu: „{0}” ➔ „{1}”
 Byla změněna obtížnost kurzu: {0} ➔ {1} ¦ The course difficulty was changed: {0} ➔ {1} ¦ Der Schwierigkeitsgrad des Kurses wurde geändert: {0} ➔ {1} ¦ Bola zmenená obtiažnosť kurzu: {0} ➔ {1} ¦ Zmieniono poziom trudności kursu: {0} ➔ {1}
+Byl změněn jazyk kurzu: {0} ➔ {1} ¦ The course language was changed: {0} ➔ {1} ¦ Die Kurssprache wurde geändert: {0} ➔ {1} ¦ Bol zmenený jazyk kurzu: {0} ➔ {1} ¦ Zmieniono język kursu: {0} ➔ {1}
 Byl změněn termín uzavření kurzu: {0} ➔ {1} ¦ The course closing date was changed: {0} ➔ {1} ¦ Das Abschlussdatum des Kurses wurde geändert: {0} ➔ {1} ¦ Bol zmenený termín uzavretia kurzu: {0} ➔ {1} ¦ Zmieniono termin zamknięcia kursu: {0} ➔ {1}
 Byl aktualizován náhledový obrázek kurzu. ¦ The course preview image was updated. ¦ Das Vorschaubild des Kurses wurde aktualisiert. ¦ Bol aktualizovaný náhľadový obrázok kurzu. ¦ Zaktualizowano obraz podglądu kursu.
 Byl přidán nový studijní materiál: {0} ¦ A new study material was added: {0} ¦ Ein neues Lernmaterial wurde hinzugefügt: {0} ¦ Bol pridaný nový študijný materiál: {0} ¦ Dodano nowy materiał do nauki: {0}

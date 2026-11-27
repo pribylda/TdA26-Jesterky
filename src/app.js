@@ -3,6 +3,7 @@ const express = require('express');
 const config = require('./config');
 const { securityHeaders, sameOriginOnly } = require('./middleware/security');
 const { apiNotFound, errorHandler } = require('./middleware/errors');
+const { purgeExpiredCourses } = require('./services/courses');
 
 const app = express();
 app.disable('x-powered-by');
@@ -15,6 +16,10 @@ app.use(express.json({ limit: config.BODY_LIMIT }));
 
 app.use('/api', require('./routes/api'));
 app.use('/api', require('./routes/auth'));
+app.use(['/api/courses', '/api/quizzes', '/uploads'], (req, res, next) => {
+  purgeExpiredCourses();
+  next();
+});
 app.use('/api/courses/:courseId/materials', require('./routes/materials'));
 app.use('/api/courses/:courseId/feed', require('./routes/feed'));
 app.use('/api/courses/:courseId/reviews', require('./routes/reviews'));

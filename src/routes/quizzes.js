@@ -61,7 +61,7 @@ const handlers = {
     createEvent(req.quiz.courseId, 'quiz_deleted', `Byl odebrán kvíz: ${title}`);
     res.status(204).end();
   },
-  // Odevzdání: veřejné a anonymní – neukládá se IP, cookie ani žádný identifikátor uživatele.
+  // Odevzdání: veřejné, s volitelným jménem (jinak anonymní) – neukládá se IP, cookie ani jiný identifikátor.
   // Pokud je kurz uzavřen, studenti kvízy odevzdávat nesmí.
   submit:  (req, res) => {
     const course = db.prepare('SELECT closedAt FROM courses WHERE uuid = ?').get(req.quiz.courseId);

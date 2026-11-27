@@ -60,11 +60,11 @@ async function viewCourseDetail(uuid) {
 
     const isClosed = isCourseClosed(c.closedAt);
 
-    const diffLabel = { beginner:'Začátečník', easy:'Lehká', medium:'Střední', hard:'Těžká', extreme:'Extrémní' };
     const metaRows = [
       metaItem('Předmět', c.subject),
       metaItem('Kantor', c.teacher),
-      c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)} ${esc(diffLabel[c.difficulty] || c.difficulty)}</span></div>` : '',
+      c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)}</span></div>` : '',
+      c.language ? `<div class="course-meta-item"><span class="meta-label">Jazyk</span><span class="meta-value">${courseLangBadge(c.language)}</span></div>` : '',
       metaItem(isClosed ? 'Uzavřen dne' : 'Datum uzavření', formatDate(c.closedAt)),
       `<div class="course-meta-item"><span class="meta-label">Stav</span><span class="meta-value">${courseStatusBadge(c.closedAt)}</span></div>`,
     ].join('');
@@ -87,7 +87,7 @@ async function viewCourseDetail(uuid) {
         <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
         ${bannerHtml}
         <h2 class="section-title" style="margin-top:1rem">
-          ${esc(c.name)} ${diffBadge(c.difficulty)}
+          ${esc(c.name)}
         </h2>
         <div class="detail-actions">
           ${favButtonHtml(c.uuid, true)}

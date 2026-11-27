@@ -6,10 +6,10 @@ const config = require('../config');
 const { writeGuard, currentUser, requireAuth } = require('../middleware/auth');
 const { listMaterials } = require('../services/materials');
 const { listQuizzes } = require('../services/quizzes');
-const { removeFile, extOf, saveCoverImage, removeCoverImage } = require('../services/files');
+const { extOf, saveCoverImage, removeCoverImage } = require('../services/files');
 const { parseMultipart, HttpError } = require('../services/multipart');
 const { listFeed, createEvent } = require('../services/feedEvents');
-const sse = require('../services/sse');
+const { deleteCourse } = require('../services/courses');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ALLOWED_IMG_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'];
@@ -34,7 +34,7 @@ async function readCourseInput(req) {
 // Při vytváření jsou pole name, description, subject, difficulty a closedAt povinná.
 // Při aktualizaci (existing) jsou pole nepovinná a chybějící se ponechají.
 function parseCourse(body, existing) {
-  const { name, description, subject, difficulty, closedAt, imageUrl } = body || {};
+  const { name, description, subject, difficulty, language, closedAt, imageUrl } = body || {};
 
   // Název
   if (name === undefined && existing) { /* ponechat */ }
@@ -63,6 +63,11 @@ function parseCourse(body, existing) {
   else if (!difficulty || !validDiffs.includes(difficulty))
     return { error: `Obtížnost je povinná (povolené: ${validDiffs.join(', ')})` };
 
+  // Jazyk kurzu (pouze z nabídky jazyků stránky)
+  if (language === undefined) { /* ponechat existing nebo výchozí 'cs' při vytvoření */ }
+  else if (typeof language !== 'string' || !config.COURSE_LANGUAGES.includes(language))
+    return { error: `Jazyk kurzu musí být jeden z povolených: ${config.COURSE_LANGUAGES.join(', ')}` };
+
   // Datum uzavření
   const dateRe = /^\d{4}-\d{2}-\d{2}$/;
   if (closedAt === undefined && existing) { /* ponechat */ }
@@ -80,6 +85,7 @@ function parseCourse(body, existing) {
     description: description === undefined ? existing.description : description.trim(),
     subject:     subject     === undefined ? existing.subject     : subject.trim(),
     difficulty:  difficulty  === undefined ? existing.difficulty  : difficulty,
+    language:    language    === undefined ? (existing ? existing.language : 'cs') : language,
     closedAt:    closedAt    === undefined ? existing.closedAt    : closedAt,
     imageUrl:    imageUrl    === undefined && existing ? existing.imageUrl : (imageUrl || '').trim(),
   };
@@ -90,7 +96,7 @@ router.param('uuid', (req, res, next, uuid) =>
   UUID_RE.test(uuid) ? next() : res.status(404).json({ message: 'Kurz nenalezen' }));
 
 router.get('/', (req, res) => {
-  const { q, subject, teacher, difficulty, sort } = req.query;
+  const { q, subject, teacher, difficulty, language, sort } = req.query;
   const qn = typeof q === 'string' ? normalize(q.trim()) : '';
 
   let sql = `SELECT *, ${REVIEW_STATS} FROM courses WHERE 1=1`;
@@ -98,10 +104,12 @@ router.get('/', (req, res) => {
   if (subject)    { sql += ' AND subject = ?';    params.push(subject); }
   if (teacher)    { sql += ' AND teacher = ?';    params.push(teacher); }
   if (difficulty) { sql += ' AND difficulty = ?'; params.push(difficulty); }
+  if (language)   { sql += ' AND language = ?';   params.push(language); }
 
   const orderMap = {
     oldest:   'createdAt ASC',
     closedAt: "CASE WHEN closedAt = '' THEN 1 ELSE 0 END, closedAt ASC",
+    rating:   'CASE WHEN ratingAverage IS NULL THEN 1 ELSE 0 END ASC, ratingAverage DESC, reviewsCount DESC, createdAt DESC',
   };
   sql += ' ORDER BY ' + (orderMap[sort] || 'createdAt DESC');
 
@@ -150,8 +158,8 @@ router.post('/', async (req, res) => {
   const authorId = user.uuid;
   const teacher = user.username;
 
-  db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-    .run(uuid, p.name, p.description, p.subject, teacher, p.difficulty, p.closedAt, authorId, p.imageUrl, t, t);
+  db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+    .run(uuid, p.name, p.description, p.subject, teacher, p.difficulty, p.language, p.closedAt, authorId, p.imageUrl, t, t);
   createEvent(uuid, 'course_created', `Byl vytvořen nový kurz: ${p.name}`);
   res.status(201).json(getCourse(uuid));
 });
@@ -202,11 +210,12 @@ router.put('/:uuid', async (req, res) => {
     removeCoverImage(existing.imageUrl);
   }
 
-  db.prepare('UPDATE courses SET name = ?, description = ?, subject = ?, difficulty = ?, closedAt = ?, imageUrl = ?, updatedAt = ? WHERE uuid = ?')
-    .run(p.name, p.description, p.subject, p.difficulty, p.closedAt, p.imageUrl, now(), req.params.uuid);
+  db.prepare('UPDATE courses SET name = ?, description = ?, subject = ?, difficulty = ?, language = ?, closedAt = ?, imageUrl = ?, updatedAt = ? WHERE uuid = ?')
+    .run(p.name, p.description, p.subject, p.difficulty, p.language, p.closedAt, p.imageUrl, now(), req.params.uuid);
 
   // Záznam změn v kurzu do novinek (feed)
   const diffLabel = { beginner: 'Začátečník', easy: 'Lehká', medium: 'Střední', hard: 'Těžká', extreme: 'Extrémní' };
+  const langLabel = { cs: 'Čeština', en: 'English', de: 'Deutsch', sk: 'Slovenčina', pl: 'Polski' };
   if (p.name !== existing.name) {
     createEvent(req.params.uuid, 'course_updated', `Byl změněn název kurzu: "${existing.name}" ➔ "${p.name}"`);
   }
@@ -218,6 +227,9 @@ router.put('/:uuid', async (req, res) => {
   }
   if (p.difficulty !== existing.difficulty) {
     createEvent(req.params.uuid, 'course_updated', `Byla změněna obtížnost kurzu: ${diffLabel[existing.difficulty] || existing.difficulty || 'neuvedena'} ➔ ${diffLabel[p.difficulty] || p.difficulty}`);
+  }
+  if (p.language !== existing.language) {
+    createEvent(req.params.uuid, 'course_updated', `Byl změněn jazyk kurzu: ${langLabel[existing.language] || existing.language || 'neuveden'} ➔ ${langLabel[p.language] || p.language}`);
   }
   if (p.closedAt !== existing.closedAt) {
     createEvent(req.params.uuid, 'course_updated', `Byl změněn termín uzavření kurzu: ${existing.closedAt || 'neuveden'} ➔ ${p.closedAt}`);
@@ -241,15 +253,7 @@ router.delete('/:uuid', (req, res) => {
     return res.status(403).json({ message: 'Tento kurz může smazat pouze lektor, který jej vytvořil' });
   }
 
-  // soubory materiálů smažeme z disku (řádky v databázi zmizí kaskádně)
-  const files = db.prepare("SELECT storedName FROM materials WHERE courseId = ? AND type = 'file'").all(req.params.uuid);
-  const r = db.prepare('DELETE FROM courses WHERE uuid = ?').run(req.params.uuid);
-  if (r.changes) {
-    files.forEach(f => removeFile(f.storedName));
-    if (existing.imageUrl) removeCoverImage(existing.imageUrl);
-    sse.closeCourse(req.params.uuid);
-  }
-  r.changes ? res.status(204).end() : res.status(404).json({ message: 'Kurz nenalezen' });
+  deleteCourse(existing) ? res.status(204).end() : res.status(404).json({ message: 'Kurz nenalezen' });
 });
 
 module.exports = router;

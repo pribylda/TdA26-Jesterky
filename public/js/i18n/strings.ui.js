@@ -42,6 +42,7 @@ Hledat podle názvu… ¦ Search by name… ¦ Nach Namen suchen… ¦ Hľadať 
 Všechny předměty ¦ All subjects ¦ Alle Fächer ¦ Všetky predmety ¦ Wszystkie przedmioty
 Všichni kantoři ¦ All teachers ¦ Alle Lehrkräfte ¦ Všetci učitelia ¦ Wszyscy nauczyciele
 Jakákoliv obtížnost ¦ Any difficulty ¦ Jede Schwierigkeit ¦ Akákoľvek obtiažnosť ¦ Dowolny poziom trudności
+Všechny jazyky ¦ All languages ¦ Alle Sprachen ¦ Všetky jazyky ¦ Wszystkie języki
 Jakýkoli stav ¦ Any status ¦ Beliebiger Status ¦ Akýkoľvek stav ¦ Dowolny status
 Začátečník ¦ Beginner ¦ Anfänger ¦ Začiatočník ¦ Początkujący
 Lehká ¦ Easy ¦ Leicht ¦ Ľahká ¦ Łatwa
@@ -51,9 +52,11 @@ Extrémní ¦ Extreme ¦ Extrem ¦ Extrémna ¦ Ekstremalna
 Aktivní ¦ Active ¦ Aktiv ¦ Aktívny ¦ Aktywny
 Uzavřené ¦ Closed ¦ Geschlossen ¦ Uzavreté ¦ Zamknięte
 Uzavřený ¦ Closed ¦ Geschlossen ¦ Uzavretý ¦ Zamknięty
+Jen otevřené kurzy ¦ Open courses only ¦ Nur offene Kurse ¦ Len otvorené kurzy ¦ Tylko otwarte kursy
 Jen oblíbené ¦ Favourites only ¦ Nur Favoriten ¦ Len obľúbené ¦ Tylko ulubione
 Nejnovější ¦ Newest ¦ Neueste ¦ Najnovšie ¦ Najnowsze
 Nejstarší ¦ Oldest ¦ Älteste ¦ Najstaršie ¦ Najstarsze
+Od nejlépe hodnoceného ¦ Best rated ¦ Bestbewertet ¦ Od najlepšie hodnoteného ¦ Najlepiej oceniane
 Datum uzavření ¦ Closing date ¦ Abschlussdatum ¦ Dátum uzavretia ¦ Data zamknięcia
 Načítám… ¦ Loading… ¦ Wird geladen… ¦ Načítavam… ¦ Wczytywanie…
 Zatím nemáte žádné oblíbené kurzy. Klikněte na ♡ u kurzu a najdete ho tady. ¦ You have no favourite courses yet. Click ♡ on a course and you will find it here. ¦ Sie haben noch keine Lieblingskurse. Klicken Sie bei einem Kurs auf ♡, dann finden Sie ihn hier. ¦ Zatiaľ nemáte žiadne obľúbené kurzy. Kliknite pri kurze na ♡ a nájdete ho tu. ¦ Nie masz jeszcze ulubionych kursów. Kliknij ♡ przy kursie, a znajdziesz go tutaj.
@@ -68,6 +71,7 @@ Uzavřen ({0}) ¦ Closed ({0}) ¦ Geschlossen ({0}) ¦ Uzavretý ({0}) ¦ Zamkni
 Uzavře se: {0} ¦ Closes on: {0} ¦ Schließt am: {0} ¦ Uzavrie sa: {0} ¦ Zamknie się: {0}
 Uzavřeno ¦ Closed ¦ Geschlossen ¦ Uzavreté ¦ Zamknięte
 Hodnocení {0} z 5 ¦ Rating {0} out of 5 ¦ Bewertung {0} von 5 ¦ Hodnotenie {0} z 5 ¦ Ocena {0} na 5
+Bez hodnocení ¦ No rating ¦ Keine Bewertung ¦ Bez hodnotenia ¦ Brak ocen
 Můj kurz ¦ My course ¦ Mein Kurs ¦ Môj kurz ¦ Mój kurs
 Neznámý lektor ¦ Unknown lecturer ¦ Unbekannte Kursleitung ¦ Neznámy lektor ¦ Nieznany prowadzący
 
@@ -79,6 +83,8 @@ Chyba při načítání kurzu. ¦ Error while loading the course. ¦ Fehler beim
 Předmět ¦ Subject ¦ Fach ¦ Predmet ¦ Przedmiot
 Kantor ¦ Teacher ¦ Lehrkraft ¦ Učiteľ ¦ Nauczyciel
 Obtížnost ¦ Difficulty ¦ Schwierigkeitsgrad ¦ Obtiažnosť ¦ Poziom trudności
+Jazyk ¦ Language ¦ Sprache ¦ Jazyk ¦ Język
+Jazyk kurzu: {0} ¦ Course language: {0} ¦ Kurssprache: {0} ¦ Jazyk kurzu: {0} ¦ Język kursu: {0}
 Uzavřen dne ¦ Closed on ¦ Geschlossen am ¦ Uzavretý dňa ¦ Zamknięty dnia
 Stav ¦ Status ¦ Status ¦ Stav ¦ Status
 Zatím bez recenzí – buďte první ¦ No reviews yet – be the first ¦ Noch keine Bewertungen – seien Sie der Erste ¦ Zatiaľ bez recenzií – buďte prvý ¦ Na razie brak recenzji – bądź pierwszy
@@ -104,6 +110,8 @@ Vyberte všechny správné odpovědi. ¦ Select all correct answers. ¦ Wählen 
 Vyberte jednu správnou odpověď. ¦ Select one correct answer. ¦ Wählen Sie eine richtige Antwort aus. ¦ Vyberte jednu správnu odpoveď. ¦ Zaznacz jedną poprawną odpowiedź.
 Odeslat kvíz ¦ Submit quiz ¦ Quiz abschicken ¦ Odoslať kvíz ¦ Wyślij quiz
 Zavřít ¦ Close ¦ Schließen ¦ Zavrieť ¦ Zamknij
+Pokud nevyplníte, kvíz se uloží anonymně ¦ Leave blank to submit anonymously ¦ Leer lassen für anonyme Abgabe ¦ Ak nevyplníte, kvíz sa uloží anonymne ¦ Pozostaw puste, aby zapisać anonimowo
+Váš výsledek byl uložen pod jménem: ¦ Your result was saved under the name: ¦ Ihr Ergebnis wurde unter dem Namen gespeichert: ¦ Váš výsledok bol uložený pod menom: ¦ Twój wynik został zapisany pod nazwą:
 Váš výsledek byl uložen anonymně. ¦ Your result was saved anonymously. ¦ Ihr Ergebnis wurde anonym gespeichert. ¦ Váš výsledok bol uložený anonymne. ¦ Twój wynik został zapisany anonimowo.
 Správně ¦ Correct ¦ Richtig ¦ Správne ¦ Poprawnie
 Špatně ¦ Wrong ¦ Falsch ¦ Nesprávne ¦ Błędnie

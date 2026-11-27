@@ -15,6 +15,7 @@ function createSchema(db) {
       subject     TEXT NOT NULL DEFAULT '',   -- předmět (Informatika, Matematika, …)
       teacher     TEXT NOT NULL DEFAULT '',   -- jméno kantora (z přihlášení)
       difficulty  TEXT NOT NULL DEFAULT '',   -- beginner | easy | medium | hard | extreme
+      language    TEXT NOT NULL DEFAULT 'cs', -- jazyk kurzu (cs | en | de | sk | pl)
       closedAt    TEXT NOT NULL DEFAULT '',   -- datum uzavření kurzu (ISO date)
       authorId    TEXT NOT NULL DEFAULT '',   -- uuid lektora z tabulky users
       imageUrl    TEXT NOT NULL DEFAULT '',   -- cesta k nahranému obrázku nebo URL
@@ -59,10 +60,11 @@ function createSchema(db) {
       correct  TEXT NOT NULL    -- JSON pole indexů správných možností
     );
     CREATE INDEX idx_questions_quiz ON questions(quizId, position);
-    -- Odevzdané kvízy: záměrně bez jakékoli informace o uživateli (anonymní výsledky)
+    -- Odevzdané kvízy: s volitelným jménem účastníka (prázdné = anonymní)
     CREATE TABLE submissions (
       uuid        TEXT PRIMARY KEY,
       quizId      TEXT NOT NULL REFERENCES quizzes(uuid) ON DELETE CASCADE,
+      author      TEXT NOT NULL DEFAULT '',
       score       INTEGER NOT NULL,
       maxScore    INTEGER NOT NULL,
       answers     TEXT NOT NULL,   -- JSON: [{ questionUuid, selectedIndices, isCorrect }]

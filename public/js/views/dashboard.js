@@ -36,11 +36,23 @@ async function viewDashboard() {
             <option value="extreme">Extrémní</option>
           </select>
         </div>
-        <div>
-          <label style="font-size:.9rem;font-weight:600;display:flex;flex-direction:column;gap:.2rem">
-            Datum uzavření kurzu *
-            <input id="f-closedAt" class="form-input" type="date" required>
-          </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:start">
+          <div>
+            <label style="font-size:.9rem;font-weight:600;display:flex;flex-direction:column;gap:.2rem">
+              Jazyk kurzu *
+              <select id="f-language" class="form-input" required>
+                <option value="" disabled selected>Zvolte jazyk kurzu *</option>
+                ${((typeof I18N !== 'undefined' && I18N.LANGS) || []).map(l => `<option value="${esc(l.code)}" translate="no">${esc(l.label)} – ${esc(l.name)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div>
+            <label style="font-size:.9rem;font-weight:600;display:flex;flex-direction:column;gap:.2rem">
+              Datum uzavření kurzu *
+              <input id="f-closedAt" class="form-input" type="date" required>
+            </label>
+            <p class="form-hint" style="margin:.25rem 0 0">Po 30 dnech od uzavření bude kurz automaticky smazán z databáze.</p>
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:.3rem">
           <label style="font-size:.9rem;font-weight:600">Náhledový obrázek kurzu (nepovinné)</label>
@@ -94,6 +106,7 @@ async function viewDashboard() {
     $('#f-name').value = $('#f-desc').value = '';
     $('#f-subject').value = '';
     $('#f-difficulty').value = '';
+    $('#f-language').value = '';
     $('#f-closedAt').value = '';
     $('#f-image-file').value = '';
     $('#f-image-url').value = '';
@@ -163,7 +176,9 @@ async function viewDashboard() {
           <div class="meta-tags">
             ${mine ? '<span class="tag-active">⭐ Můj kurz</span>' : `<span class="tag-teacher">👤 ${esc(c.teacher || 'Neznámý lektor')}</span>`}
             ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
+            ${courseLangBadge(c.language)}
             ${courseStatusBadge(c.closedAt)}
+            ${ratingBadge(c)}
           </div>
           <div class="card-footer">
             <span>🕐 ${formatDate(c.updatedAt)}</span>
@@ -186,6 +201,7 @@ async function viewDashboard() {
       $('#f-desc').value = c.description || '';
       $('#f-subject').value = c.subject || '';
       $('#f-difficulty').value = c.difficulty || '';
+      $('#f-language').value = c.language || 'cs';
       $('#f-closedAt').value = c.closedAt || '';
       $('#f-image-file').value = '';
       $('#f-image-url').value = currentImageUrl.startsWith('http') ? currentImageUrl : '';
@@ -221,10 +237,11 @@ async function viewDashboard() {
     const description = $('#f-desc').value.trim();
     const subject = $('#f-subject').value.trim();
     const difficulty = $('#f-difficulty').value;
+    const language = $('#f-language').value;
     const closedAt = $('#f-closedAt').value;
 
-    if (!name || !description || !subject || !difficulty || !closedAt) {
-      $('#form-err').textContent = 'Vyplňte prosím všechna povinná pole: název, popisek, předmět, obtížnost a datum uzavření.';
+    if (!name || !description || !subject || !difficulty || !language || !closedAt) {
+      $('#form-err').textContent = 'Vyplňte prosím všechna povinná pole: název, popisek, předmět, obtížnost, jazyk a datum uzavření.';
       return;
     }
 
@@ -239,6 +256,7 @@ async function viewDashboard() {
       body.append('description', description);
       body.append('subject', subject);
       body.append('difficulty', difficulty);
+      body.append('language', language);
       body.append('closedAt', closedAt);
       body.append('file', file);
     } else {
@@ -247,6 +265,7 @@ async function viewDashboard() {
         description,
         subject,
         difficulty,
+        language,
         closedAt,
         imageUrl: finalImageUrl,
       };

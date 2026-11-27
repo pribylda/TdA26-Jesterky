@@ -52,6 +52,19 @@ function diffBadge(level) {
     : `<span class="badge">${label}</span>`;
 }
 
+/** Vrátí metadata jazyka z nabídky stránky (I18N.LANGS). */
+function getCourseLang(code) {
+  const langs = (typeof I18N !== 'undefined' && I18N.LANGS) || [];
+  return langs.find(l => l.code === code) || null;
+}
+
+/** Odznak jazyka kurzu podle nabídky jazyků stránky. */
+function courseLangBadge(code) {
+  const lang = getCourseLang(code);
+  if (!lang) return '';
+  return `<span class="tag-lang" title="Jazyk kurzu: ${esc(lang.name)}">🌐 <span translate="no">${esc(lang.name)}</span></span>`;
+}
+
 /**
  * Zjistí, zda je kurz již uzavřený podle data closedAt.
  */
@@ -229,8 +242,11 @@ function starsHtml(value) {
     + '★'.repeat(full) + '<span class="stars-off">' + '★'.repeat(5 - full) + '</span></span>';
 }
 
-/** Malý odznak průměrného hodnocení pro kartu kurzu (prázdný, když kurz nemá recenze). */
+/** Malý odznak průměrného hodnocení pro kartu kurzu (nebo značka, že kurz zatím nemá hodnocení). */
 function ratingBadge(c) {
-  if (!c || !c.reviewsCount) return '';
+  if (!c) return '';
+  if (!c.reviewsCount) {
+    return `<span class="tag-rating tag-rating-empty"><span aria-hidden="true">☆</span> Bez hodnocení</span>`;
+  }
   return `<span class="tag-rating" title="${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}">★ ${I18N.decimal(c.ratingAverage)} <small>(${c.reviewsCount})</small></span>`;
 }

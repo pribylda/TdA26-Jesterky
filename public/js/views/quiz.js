@@ -4,6 +4,8 @@
    po odeslání se zobrazí skóre a správné odpovědi.
    ══════════════════════════════════════════ */
 
+const QUIZ_AUTHOR_MAX = 40;
+
 /** Seznam kvízů (API je vrací od nejnovějšího). */
 function renderQuizzes(list, isClosed = false) {
   if (!list.length) return '<div class="quiz-empty">K tomuto kurzu zatím nejsou žádné kvízy.</div>';
@@ -27,10 +29,15 @@ function renderQuizzes(list, isClosed = false) {
   }).join('') + '</ul>';
 }
 
-/** Formulář s otázkami (radio = jedna správná, checkbox = více správných). */
+/** Formulář s otázkami (radio = jedna správná, checkbox = více správných) a volitelným jménem. */
 function quizFormHtml(quiz) {
   return `
     <form class="quiz-form" novalidate>
+      <label class="review-field" style="margin-bottom:1.2rem">
+        <span>Jméno <span class="form-hint">(nepovinné)</span></span>
+        <input class="form-input" name="author" maxlength="${QUIZ_AUTHOR_MAX}"
+               placeholder="Pokud nevyplníte, kvíz se uloží anonymně" autocomplete="name">
+      </label>
       ${quiz.questions.map((q, i) => {
         const multi = q.type === 'multipleChoice';
         return `
@@ -56,10 +63,13 @@ function quizFormHtml(quiz) {
 function quizResultHtml(quiz, res) {
   const pct = res.maxScore ? Math.round(res.score / res.maxScore * 100) : 0;
   const byId = new Map(res.results.map(r => [r.questionUuid, r]));
+  const savedNote = res.author
+    ? `<p class="form-hint">Váš výsledek byl uložen pod jménem: <strong>${esc(res.author)}</strong></p>`
+    : `<p class="form-hint">Váš výsledek byl uložen anonymně.</p>`;
   return `
     <div class="quiz-result" role="status">
       <div class="quiz-score"><strong>${res.score} / ${res.maxScore}</strong><span>${pct} %</span></div>
-      <p class="form-hint">Váš výsledek byl uložen anonymně.</p>
+      ${savedNote}
       ${quiz.questions.map((q, i) => {
         const r = byId.get(q.uuid);
         if (!r) return '';
@@ -121,10 +131,11 @@ function bindQuizzes(root, quizzes) {
       answers.push({ questionUuid: fs.dataset.q, selectedIndices });
     }
 
+    const author = (li.querySelector('input[name="author"]')?.value || '').trim();
     const btn = li.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Odesílám…';
     try {
-      const r = await api(`/api/quizzes/${encodeURIComponent(quiz.uuid)}/submit`, { method: 'POST', body: { answers } });
+      const r = await api(`/api/quizzes/${encodeURIComponent(quiz.uuid)}/submit`, { method: 'POST', body: { author, answers } });
       if (!r.ok) { err(await apiError(r, 'Odeslání se nezdařilo.')); return; }
       const res = await r.json();
       li.querySelector('[data-attempts]').textContent = `Vyplněno ${res.attemptsCount}×`;

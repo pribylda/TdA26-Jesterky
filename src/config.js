@@ -48,6 +48,7 @@ module.exports = {
   FAVICON_ALLOW_PRIVATE: process.env.FAVICON_ALLOW_PRIVATE === '1', // jen pro testy!
   // Fáze 3: kvízy
   QUIZ_TITLE_MAX: 120,
+  QUIZ_AUTHOR_MAX: 40,
   QUIZ_QUESTION_MAX: 500,
   QUIZ_OPTION_MAX: 200,
   QUIZ_OPTIONS_MIN: 2,
@@ -66,4 +67,9 @@ module.exports = {
   COURSE_TEACHER_MAX: 80,
   // Povolené hodnoty obtížnosti (prázdný řetězec = nevyplněno)
   COURSE_DIFFICULTIES: ['', 'beginner', 'easy', 'medium', 'hard', 'extreme'],
+  // Povolené jazyky kurzu (shodné s nabídkou jazyků stránky)
+  COURSE_LANGUAGES: ['cs', 'en', 'de', 'sk', 'pl'],
+  // Automatické mazání kurzů po uplynutí počtu dnů od data uzavření (closedAt)
+  COURSE_RETENTION_DAYS: Number(process.env.COURSE_RETENTION_DAYS) || 30,
+  COURSE_CLEANUP_INTERVAL_MS: Number(process.env.COURSE_CLEANUP_INTERVAL_MS) || 60 * 60 * 1000,
 };

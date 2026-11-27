@@ -2,14 +2,6 @@
    views/courses.js – seznam kurzů s filtry
    ══════════════════════════════════════════ */
 
-/* Vrátí badge se stavem kurzu (Aktivní / Uzavřený). */
-function statusBadge(closedAt) {
-  if (!closedAt) return '<span class="tag-active">✅ Aktivní</span>';
-  return isCourseClosed(closedAt)
-    ? '<span class="tag-closed">🔒 Uzavřený</span>'
-    : '<span class="tag-active">✅ Aktivní</span>';
-}
-
 function viewCourses() {
   $('#app').innerHTML = `
     <div class="section">
@@ -37,15 +29,16 @@ function viewCourses() {
             <option value="hard">Těžká</option>
             <option value="extreme">Extrémní</option>
           </select>
-          <select id="f-status" class="filter-select">
-            <option value="">Jakýkoli stav</option>
-            <option value="active">Aktivní</option>
-            <option value="closed">Uzavřené</option>
+          <select id="f-language" class="filter-select">
+            <option value="">Všechny jazyky</option>
+            ${((typeof I18N !== 'undefined' && I18N.LANGS) || []).map(l => `<option value="${esc(l.code)}" translate="no">${esc(l.label)} – ${esc(l.name)}</option>`).join('')}
           </select>
+          <button type="button" class="filter-select open-filter" id="f-open" aria-pressed="false">Jen otevřené kurzy</button>
           <button type="button" class="filter-select fav-filter" id="f-fav" aria-pressed="false">♡ Jen oblíbené</button>
           <select id="f-sort" class="filter-select">
             <option value="">Nejnovější</option>
             <option value="oldest">Nejstarší</option>
+            <option value="rating">Od nejlépe hodnoceného</option>
             <option value="closedAt">Datum uzavření</option>
           </select>
         </div>
@@ -76,7 +69,7 @@ function viewCourses() {
     const subject    = $('#f-subject')?.value  || '';
     const teacher    = $('#f-teacher')?.value  || '';
     const difficulty = $('#f-difficulty')?.value || '';
-    const status     = $('#f-status')?.value   || '';
+    const language   = $('#f-language')?.value   || '';
     const sort       = $('#f-sort')?.value     || '';
 
     const params = new URLSearchParams();
@@ -84,6 +77,7 @@ function viewCourses() {
     if (subject)    params.set('subject', subject);
     if (teacher)    params.set('teacher', teacher);
     if (difficulty) params.set('difficulty', difficulty);
+    if (language)   params.set('language', language);
     if (sort)       params.set('sort', sort);
 
     let cs;
@@ -95,18 +89,15 @@ function viewCourses() {
     }
 
     /* Po prvním načtení naplníme dropdowny unikátními hodnotami */
-    if (!subject && !teacher && !difficulty && !q && !sort) {
+    if (!subject && !teacher && !difficulty && !language && !q && !sort) {
       fillDropdown('f-subject', cs.map(c => c.subject));
       fillDropdown('f-teacher', cs.map(c => c.teacher));
     }
 
-    /* Filtr stavu (aktivní/uzavřený) se dělá na klientovi */
+    /* Filtr jen otevřených (neuzavřených) kurzů */
     let list = cs;
-    if (status === 'active') {
-      list = cs.filter(c => !isCourseClosed(c.closedAt));
-    } else if (status === 'closed') {
-      list = cs.filter(c => isCourseClosed(c.closedAt));
-    }
+    const onlyOpen = $('#f-open')?.getAttribute('aria-pressed') === 'true';
+    if (onlyOpen) list = list.filter(c => !isCourseClosed(c.closedAt));
 
     /* Filtr oblíbených (uložené v tomto prohlížeči) */
     const onlyFav = $('#f-fav')?.getAttribute('aria-pressed') === 'true';
@@ -144,6 +135,7 @@ function viewCourses() {
         <div class="meta-tags">
           ${c.subject  ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
           ${c.teacher  ? `<span class="tag-teacher">👤 ${esc(c.teacher)}</span>` : ''}
+          ${courseLangBadge(c.language)}
           ${courseStatusBadge(c.closedAt)}
           ${ratingBadge(c)}
         </div>
@@ -155,9 +147,17 @@ function viewCourses() {
   };
 
   /* Reaguj na změnu všech filtrů */
-  ['q','f-subject','f-teacher','f-difficulty','f-status','f-sort'].forEach(id => {
+  ['q','f-subject','f-teacher','f-difficulty','f-language','f-sort'].forEach(id => {
     const el = $('#' + id);
     if (el) el.addEventListener(id === 'q' ? 'input' : 'change', load);
+  });
+
+  /* Přepínač jen otevřených kurzů */
+  const openBtn = $('#f-open');
+  openBtn.addEventListener('click', () => {
+    const on = openBtn.getAttribute('aria-pressed') !== 'true';
+    openBtn.setAttribute('aria-pressed', on);
+    load();
   });
 
   /* Přepínač oblíbených + reakce na změnu srdíčka (když je filtr zapnutý, odebraný kurz zmizí) */

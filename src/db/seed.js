@@ -17,18 +17,18 @@ function seed(db) {
     otherLecturerId, 'novak',
     hashPassword('TdA26!'), 'lecturer', now());
 
-  // uuid, name, description, subject, teacher, difficulty, closedAt, authorId, imageUrl, createdAt, updatedAt
-  const insert = db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+  // uuid, name, description, subject, teacher, difficulty, language, closedAt, authorId, imageUrl, createdAt, updatedAt
+  const insert = db.prepare('INSERT INTO courses VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
   [
-    ['Úvod do HTML',               'Základy webových stránek – tagy, struktura, sémantika.',    'Informatika',  config.LECTURER_USERNAME, 'easy',    '2026-12-31', lecturerId,      ''],
-    ['JavaScript pro začátečníky', 'První kroky v programování – proměnné, funkce, DOM.',       'Informatika',  config.LECTURER_USERNAME, 'medium',  '2026-11-30', lecturerId,      ''],
-    ['CSS a responzivní design',   'Jak udělat web hezký na mobilu i na desktopu.',              'Design',       'novak',                  'easy',    '2025-05-01', otherLecturerId, ''],
-    ['Úvod do databází',           'Tabulky, dotazy SQL a základy návrhu databáze.',             'Matematika',   config.LECTURER_USERNAME, 'hard',    '2026-10-15', lecturerId,      ''],
-  ].forEach(([name, description, subject, teacher, difficulty, closedAt, authorId, imageUrl], i) => {
+    ['Úvod do HTML',               'Základy webových stránek – tagy, struktura, sémantika.',    'Informatika',  config.LECTURER_USERNAME, 'easy',    'cs', '2026-12-31', lecturerId,      ''],
+    ['JavaScript pro začátečníky', 'První kroky v programování – proměnné, funkce, DOM.',       'Informatika',  config.LECTURER_USERNAME, 'medium',  'cs', '2026-11-30', lecturerId,      ''],
+    ['CSS a responzivní design',   'Jak udělat web hezký na mobilu i na desktopu.',              'Design',       'novak',                  'easy',    'cs', '2025-05-01', otherLecturerId, ''],
+    ['Úvod do databází',           'Tabulky, dotazy SQL a základy návrhu databáze.',             'Matematika',   config.LECTURER_USERNAME, 'hard',    'cs', '2026-10-15', lecturerId,      ''],
+  ].forEach(([name, description, subject, teacher, difficulty, language, closedAt, authorId, imageUrl], i) => {
     // různé časy vytvoření, aby bylo seřazení podle data stabilní
     const t = new Date(Date.now() - (10 - i) * 1000).toISOString();
     const uuid = crypto.randomUUID();
-    insert.run(uuid, name, description, subject, teacher, difficulty, closedAt, authorId, imageUrl, t, t);
+    insert.run(uuid, name, description, subject, teacher, difficulty, language, closedAt, authorId, imageUrl, t, t);
     if (i === 0) { seedQuiz(db, uuid); seedFeed(db, uuid); }
   });
 }

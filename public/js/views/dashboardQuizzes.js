@@ -98,7 +98,7 @@ function resultsHtml(r) {
   if (!r.attemptsCount) return '<p class="form-hint">Kvíz zatím nikdo nevyplnil.</p>';
   return `
     <p><strong>Vyplněno ${r.attemptsCount}×</strong>${r.averagePercent == null ? '' : ` · průměrná úspěšnost ${r.averagePercent} %`}</p>
-    <p class="form-hint">Výsledky jsou anonymní, u odevzdání se neukládá žádná informace o uživateli.</p>
+    <p class="form-hint">Jméno se zobrazuje jen tehdy, pokud jej uživatel při odevzdání vyplnil.</p>
 
     <h4 class="quiz-subtitle">Úspěšnost otázek</h4>
     <div class="quiz-scroll"><table class="quiz-table">
@@ -111,9 +111,10 @@ function resultsHtml(r) {
 
     <h4 class="quiz-subtitle">Jednotlivá odevzdání (od nejnovějšího)</h4>
     <div class="quiz-scroll"><table class="quiz-table">
-      <thead><tr><th>Odevzdáno</th><th>Skóre</th></tr></thead>
+      <thead><tr><th>Jméno</th><th>Odevzdáno</th><th>Skóre</th></tr></thead>
       <tbody>${r.submissions.map(s => `
-        <tr><td>${esc(formatDateTime(s.submittedAt))}</td>
+        <tr><td>${s.author ? `<strong>${esc(s.author)}</strong>` : '<span class="form-hint">—</span>'}</td>
+            <td>${esc(formatDateTime(s.submittedAt))}</td>
             <td>${s.score} / ${s.maxScore}${s.maxScore ? ` (${Math.round(s.score / s.maxScore * 100)} %)` : ''}</td></tr>`).join('')}
       </tbody>
     </table></div>`;
