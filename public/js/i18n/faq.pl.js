@@ -17,21 +17,22 @@ I18N.addFaq('pl', {
       </ol>
       <p>Jeśli nie jesteś pewien swojego poziomu, zacznij od kursu z etykietą <em>Początkujący</em> lub <em>Łatwa</em>.</p>`],
     ['Na jakich urządzeniach i w jakich przeglądarkach działa strona?',
-     `<p>Strona jest responsywna i sprawdzona w Chrome na telefonie (szerokość 375 px), tablecie (768 px) i komputerze (1366 px). Na małych ekranach nawigacja się zmniejsza, a przyciski przenoszą się pod tekst, więc nie musisz przewijać na boki.</p>
-      <p>Używany jest nowoczesny JavaScript bez dodatków, dlatego zalecamy aktualną wersję Chrome, Edge, Firefoxa lub Safari.</p>`],
+     `<p>Strona jest responsywna i sprawdzona w Chrome na telefonie (szerokość 375 px), tablecie (768 px) i komputerze (1366 px). Na wąskich ekranach (do 768 px) nawigacja zmienia się w przycisk <strong>menu (☰)</strong>, który rozwija linki pod paskiem, a filtry na stronie Kursy pojawiają się nad listą, więc nie trzeba przewijać na boki.</p>
+      <p>Używany jest nowoczesny JavaScript bez dodatków, dlatego zalecamy aktualną wersję Chrome, Edge, Firefoksa lub Safari.</p>`],
   ]},
   kurzy: { title: 'Kursy i wyszukiwanie', items: [
     ['Jak znajdę konkretny kurs?',
-     `<p>Na stronie <a href="/courses" data-link>Kursy</a> możesz wyszukiwać i zawężać kursy:</p>
+     `<p>Na stronie <a href="/courses" data-link>Kursy</a> po lewej znajduje się panel <strong>Filtry</strong> (na telefonie nad listą):</p>
       <ul>
-        <li><strong>Wyszukiwanie</strong> według nazwy kursu.</li>
-        <li><strong>Przedmiot</strong> – np. Informatyka, Design lub Matematyka.</li>
-        <li><strong>Nauczyciel</strong> – pokazuje tylko kursy wybranego nauczyciela.</li>
-        <li><strong>Poziom trudności</strong> – od Początkującego po Ekstremalny.</li>
-        <li><strong>Status</strong> – kursy aktywne lub zamknięte.</li>
-        <li><strong>Sortowanie</strong> – na przykład według terminu zamknięcia.</li>
+        <li><strong>Tylko otwarte kursy</strong> i <strong>Tylko ulubione</strong> – dwa szybkie pola wyboru na samej górze.</li>
+        <li><strong>Wyszukiwanie</strong> po nazwie kursu.</li>
+        <li><strong>Przedmiot</strong> – Informatyka, Matematyka, Fizyka, Chemia, Biologia, Design, Języki, Historia, Geografia, Ekonomia lub Inne. Lista jest stała, więc jest taka sama we wszystkich językach strony.</li>
+        <li><strong>Poziom trudności</strong> – od Początkującego do Ekstremalnego.</li>
+        <li><strong>Język</strong> kursu.</li>
+        <li><strong>Nauczyciel</strong> – pokazuje tylko kursy wybranego prowadzącego.</li>
       </ul>
-      <p>Filtry możesz dowolnie łączyć, a wyniki aktualizują się od razu.</p>`],
+      <p>W każdej grupie można zaznaczyć <strong>kilka opcji naraz</strong> (na przykład Informatyka i Design). Opcje z tej samej grupy się sumują („lub”), różne grupy się łączy („i jednocześnie”). Liczba przy opcji pokazuje, ile kursów zawiera.</p>
+      <p>Nad listą znajdziesz liczbę znalezionych kursów, <strong>sortowanie</strong> (na przykład według terminu zamknięcia) i przełącznik siatki oraz listy. Włączone filtry widać jako etykiety <em>Aktywne filtry</em>; każdą można usunąć jednym kliknięciem, a <strong>Wyczyść wszystko</strong> usuwa wszystkie. Wyniki odświeżają się od razu.</p>`],
     ['Co oznaczają etykiety poziomu trudności?',
      `<p>Każdy kurs może mieć jeden z pięciu poziomów trudności oznaczonych ikoną i nazwą:</p>
       <ul>
@@ -56,7 +57,7 @@ I18N.addFaq('pl', {
     ['Dlaczego na stronie głównej widzę tylko kilka kursów?',
      `<p>Strona główna pokazuje tylko sześć najnowszych kursów jako przedsmak. Pełną ofertę wraz z filtrami znajdziesz w sekcji <a href="/courses" data-link>Kursy</a>.</p>`],
     ['Co zrobić, jeśli nie widzę kursu, którego szukam?',
-     `<p>Sprawdź, czy nie masz włączonego któregoś z filtrów (przedmiot, nauczyciel, poziom trudności, status). Spróbuj je wyczyścić lub zmienić szukane wyrażenie. Jeśli kursu nadal brakuje, prowadzący mógł go jeszcze nie opublikować albo został usunięty.</p>`],
+     `<p>Spójrz na wiersz <strong>Aktywne filtry</strong> nad listą – być może włączony jest któryś z filtrów (przedmiot, język, poziom trudności, nauczyciel, „Tylko otwarte kursy” lub „Tylko ulubione”). Usuń go kliknięciem w etykietę albo użyj <strong>Wyczyść wszystko</strong> u góry panelu filtrów. Jeśli kursu nadal brakuje, prowadzący mógł go jeszcze nie opublikować albo został usunięty.</p>`],
   ]},
   materialy: { title: 'Materiały do nauki', items: [
     ['Jakie rodzaje materiałów do nauki znajdę w kursach?',
@@ -136,8 +137,8 @@ I18N.addFaq('pl', {
      `<p>Kliknij serduszko <strong>♡</strong>. Znajdziesz je w lewym górnym rogu podglądu każdego kursu (na stronie głównej i w katalogu), a także na stronie kursu pod nazwą, gdzie ma podpis „Dodaj do ulubionych”. Po kliknięciu serduszko się wypełnia (<strong>♥</strong>) i kurs jest zapisany. Kolejnym kliknięciem usuniesz go z ulubionych.</p>
       <p>Do ulubionych możesz dodać także zamknięty kurs i nie musisz się w tym celu logować.</p>`],
     ['Gdzie znajdę swoje ulubione kursy?',
-     `<p>Na stronie <a href="/courses" data-link>Kursy</a> kliknij przycisk <strong>♡ Tylko ulubione</strong> w pasku filtrów. Wyświetlą się tylko kursy, które oznaczyłeś. Przycisk można łączyć z innymi filtrami, na przykład możesz szukać tylko wśród ulubionych kursów o poziomie trudności Łatwa. Kolejnym kliknięciem wrócisz do wszystkich kursów.</p>
-      <p>Gdy w tym trybie usuniesz kurs z ulubionych, od razu zniknie z listy.</p>`],
+     `<p>Na stronie <a href="/courses" data-link>Kursy</a> zaznacz <strong>Tylko ulubione</strong> na samej górze panelu filtrów. Wyświetlą się tylko kursy, które oznaczyłeś. Opcję można łączyć z innymi filtrami, na przykład możesz szukać tylko wśród ulubionych kursów o łatwym poziomie. Kolejne kliknięcie przywraca wszystkie kursy.</p>
+      <p>Gdy w tym trybie usuniesz kurs z ulubionych, zniknie z listy od razu.</p>`],
     ['Dlaczego moje ulubione nie wyświetlają się na innym urządzeniu lub w innej przeglądarce?',
      `<p>Portal nie ma kont użytkowników, dlatego ulubione kursy są zapisywane <strong>bezpośrednio w twojej przeglądarce</strong> (w pamięci localStorage) i nie są wysyłane na serwer. Konsekwencje:</p>
       <ul>
@@ -176,8 +177,16 @@ I18N.addFaq('pl', {
   ]},
   lektori: { title: 'Dla prowadzących', items: [
     ['Jak zalogować się jako prowadzący?',
-     `<p>Kliknij w górnym pasku <a href="/login" data-link>Zaloguj się</a> i podaj nazwę użytkownika oraz hasło konta prowadzącego. Po zalogowaniu w pasku pojawi się link <strong>Panel</strong> i przycisk <strong>Wyloguj</strong>.</p>
+     `<p>Kliknij na górnym pasku <a href="/login" data-link>Zaloguj się</a> i wpisz nazwę użytkownika oraz hasło konta prowadzącego. Po zalogowaniu na pasku pojawi się link <strong>Dashboard</strong>, przycisk <strong>Wyloguj</strong> oraz po prawej stronie okrągłe <strong>zdjęcie profilowe</strong>, które prowadzi do Twojego profilu.</p>
       <p>Nie masz konta? <a href="/register" data-link>Zarejestruj się</a>. Domyślne konto prowadzącego instalacji testowej znajdziesz w pliku <code>README.md</code> projektu.</p>`],
+    ['Jak edytować swój profil?',
+     `<p>Kliknij po prawej stronie paska swoje okrągłe <strong>zdjęcie profilowe</strong> (jeśli go nie masz, zobaczysz litery). Otworzy się strona <a href="/profile" data-link>Mój profil</a>, a przyciskiem <strong>Edytuj profil</strong> możesz zmienić:</p>
+      <ul>
+        <li><strong>wyświetlaną nazwę</strong> (najwyżej 80 znaków),</li>
+        <li>krótki opis <strong>„o mnie”</strong> (najwyżej 1000 znaków),</li>
+        <li><strong>zdjęcie profilowe</strong> (PNG, JPG, GIF lub WebP, najwyżej 5 MB); zdjęcie można też usunąć.</li>
+      </ul>
+      <p>Zdjęcie, nazwa i opis są publicznie widoczne w ramce <em>O prowadzącym</em> na stronie Twoich kursów. Nazwa użytkownika do logowania się nie zmienia.</p>`],
     ['Jak zarejestrować się jako prowadzący?',
      `<ol>
         <li>Na stronie <a href="/login" data-link>Logowanie</a> kliknij <strong>Zarejestruj się</strong> (albo otwórz od razu <a href="/register" data-link>Rejestrację</a>).</li>
@@ -202,12 +211,12 @@ I18N.addFaq('pl', {
      `<p>Tak, rejestracja jest otwarta dla każdego, kto chce tworzyć kursy, o ile administrator portalu jej nie wyłączył. Nowy prowadzący może zakładać <strong>własne kursy</strong> i zarządzać ich materiałami, quizami, wpisami i recenzjami. Nie może ingerować w cudze kursy.</p>`],
     ['Jak utworzyć nowy kurs?',
      `<ol>
-        <li>Zaloguj się i otwórz <strong>Panel</strong>.</li>
-        <li>Załóż nowy kurs i wypełnij wszystkie wymagane pola: <strong>nazwa</strong> (maks. 120 znaków), <strong>opis</strong> (maks. 1000 znaków), <strong>przedmiot</strong> (maks. 80 znaków), <strong>poziom trudności</strong> i <strong>data zamknięcia</strong>.</li>
-        <li>Opcjonalnie prześlij <strong>obraz podglądu</strong>. Jeśli żadnego nie wybierzesz, użyty zostanie domyślny motyw z logo Think different Academy.</li>
+        <li>Zaloguj się i otwórz <strong>Dashboard</strong>.</li>
+        <li>Utwórz nowy kurs i wypełnij wszystkie wymagane pola: <strong>nazwę</strong> (maks. 120 znaków), <strong>opis</strong> (maks. 1000 znaków), <strong>przedmiot</strong> (wybierasz ze stałej listy: Informatyka, Matematyka, Fizyka, Chemia, Biologia, Design, Języki, Historia, Geografia, Ekonomia lub Inne), <strong>poziom trudności</strong> i <strong>datę zamknięcia</strong>.</li>
+        <li>Opcjonalnie dodaj <strong>obrazek podglądu</strong>. Jeśli żadnego nie wybierzesz, użyty zostanie domyślny motyw z logo Think different Academy.</li>
         <li>Zapisz. Kurs pojawi się w katalogu, a w jego kanale informacyjnym powstanie pierwsze zdarzenie.</li>
       </ol>
-      <p>Imię prowadzącego zostanie do kursu uzupełnione automatycznie z logowania, nie musisz go wpisywać.</p>`],
+      <p>Imię i nazwisko prowadzącego uzupełnia się w kursie automatycznie na podstawie logowania, nie musisz go wpisywać.</p>`],
     ['Czy mogę edytować lub usuwać kursy innych prowadzących?',
      `<p>Nie. Każdy prowadzący zarządza <strong>tylko swoimi własnymi kursami</strong>, łącznie z ich materiałami, quizami i wpisami. Cudzy kurs może przeglądać jak każdy odwiedzający.</p>`],
     ['Co się stanie z materiałami i quizami, jeśli usunę kurs?',

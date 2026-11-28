@@ -11,6 +11,7 @@
   <!-- Styly -->
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/redesign.css">
 </head>
 <body>
 
@@ -20,6 +21,9 @@
       <img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1.svg"
            alt="Think different Academy">
     </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
     <ul class="nav-links" id="nav-links">
       <li><a href="/" data-link>Domů</a></li>
       <li><a href="/courses" data-link>Kurzy</a></li>
@@ -53,6 +57,9 @@
   <script src="/static/js/i18n/i18n.js"></script>
   <script src="/static/js/i18n/strings.ui.js"></script>
   <script src="/static/js/i18n/strings.admin.js"></script>
+  <script src="/static/js/i18n/strings.redesign.js"></script>
+  <script src="/static/js/i18n/strings.subjects.js"></script>
+  <script src="/static/js/i18n/strings.filters.js"></script>
   <script src="/static/js/i18n/faq.en.js"></script>
   <script src="/static/js/i18n/faq.de.js"></script>
   <script src="/static/js/i18n/faq.sk.js"></script>
@@ -71,6 +78,8 @@
   <script src="/static/js/views/login.js"></script>
   <script src="/static/js/views/register.js"></script>
   <script src="/static/js/views/faq.js"></script>
+  <script src="/static/js/views/profile.js"></script>
+  <script src="/static/js/views/courseForm.js"></script>
   <script src="/static/js/views/dashboard.js"></script>
   <script src="/static/js/views/dashboardQuizzes.js"></script>
   <script src="/static/js/views/dashboardCourse.js"></script>

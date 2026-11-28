@@ -8,7 +8,14 @@ const $ = s => document.querySelector(s);
 /** Navigace na zadanou cestu bez přenačtení stránky */
 function go(path) {
   history.pushState({}, '', path);
+  scrollTopNow();
   render();
+  scrollTopNow();   // po vykreslení znovu (html má smooth scroll, proto „instant“)
+}
+
+/** Okamžitě skočí na začátek stránky (bez animace) */
+function scrollTopNow() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 /* SPA navigace: kliknutí na [data-link] odkaz nebo na kartu s [data-href] */
@@ -19,8 +26,25 @@ document.addEventListener('click', e => {
   if (card && !e.target.closest('a, button')) go(card.dataset.href);
 });
 
+/* ── Mobilní menu (hamburger) ───────────────────────────────── */
+function setNavOpen(open) {
+  const nav = document.querySelector('nav'), btn = $('#nav-toggle');
+  if (!nav || !btn) return;
+  nav.classList.toggle('nav-open', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', e => {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  if (e.target.closest('#nav-toggle')) { setNavOpen(!nav.classList.contains('nav-open')); return; }
+  // kliknutí na odkaz / tlačítko v menu nebo mimo menu ho zavře
+  if (!nav.contains(e.target) || e.target.closest('.nav-links a, .nav-links button')) setNavOpen(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNavOpen(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 768) setNavOpen(false); });
+
 /* Tlačítko Zpět/Vpřed v prohlížeči */
-window.onpopstate = render;
+window.onpopstate = () => { scrollTopNow(); render(); };
 
 /* ── Navigační lišta ────────────────────────────────────────── */
 async function updateNav() {
@@ -32,7 +56,10 @@ async function updateNav() {
     if (me.loggedIn) {
       authEl.innerHTML = `
         <a href="/dashboard" data-link class="nav-dashboard">Dashboard</a>
-        <button class="btn-login" id="btn-logout" style="margin-left:.5rem">Odhlásit</button>`;
+        <button class="btn-login" id="btn-logout" style="margin-left:.5rem">Odhlásit</button>
+        <a href="/profile" data-link class="nav-profile" title="Můj profil" aria-label="Můj profil">
+          ${avatarHtml(me, 'sm')}<span class="nav-profile-name" translate="no">${esc(me.displayName || me.username)}</span>
+        </a>`;
       $('#btn-logout').onclick = async () => {
         await api('/api/logout', { method: 'POST' });
         go('/');
@@ -47,8 +74,15 @@ async function updateNav() {
 /* ── Hlavní render funkce ───────────────────────────────────── */
 async function render() {
   stopFeed();          // zavře SSE spojení předchozí stránky
+  setNavOpen(false);   // zavře mobilní menu
+  removeCourseModal(); // zavře okno úprav kurzu (pokud je otevřené)
   updateNav();
   const p = location.pathname;
+  document.querySelectorAll('.nav-links a[data-link]').forEach(a => {
+    const h = a.getAttribute('href');
+    const on = h === '/' ? p === '/' : p === h || p.startsWith(h + '/');
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
 
   if      (p === '/')               viewHome();
   else if (p === '/courses')        viewCourses();
@@ -57,6 +91,8 @@ async function render() {
   else if (p === '/register')       viewRegister();
   else if (p === '/faq')            viewFaq();
   else if (p === '/dashboard')      viewDashboard();
+  else if (p === '/dashboard/new')  viewDashboardNew();
+  else if (p === '/profile')        viewProfile();
   else if (p.startsWith('/dashboard/courses/')) viewDashboardCourse(p.split('/')[3]);
   else                              view404();
 }

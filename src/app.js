@@ -11,11 +11,12 @@ app.disable('x-powered-by');
 app.use(securityHeaders);
 // Kontrola Origin (CSRF) platí vždy pro přihlášení; pro zápis do kurzů jen když je vyžadováno přihlášení.
 if (config.API_WRITE_AUTH) app.use(sameOriginOnly);
-else app.use(['/api/login', '/api/logout', '/api/register'], sameOriginOnly);
+else app.use(['/api/login', '/api/logout', '/api/register', '/api/me'], sameOriginOnly);
 app.use(express.json({ limit: config.BODY_LIMIT }));
 
 app.use('/api', require('./routes/api'));
 app.use('/api', require('./routes/auth'));
+app.use('/api', require('./routes/profile'));
 app.use(['/api/courses', '/api/quizzes', '/uploads'], (req, res, next) => {
   purgeExpiredCourses();
   next();

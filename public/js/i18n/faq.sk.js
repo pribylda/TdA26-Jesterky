@@ -17,21 +17,22 @@ I18N.addFaq('sk', {
       </ol>
       <p>Ak si nie ste istí úrovňou, začnite kurzom so štítkom <em>Začiatočník</em> alebo <em>Ľahká</em>.</p>`],
     ['Na akých zariadeniach a v akých prehliadačoch web funguje?',
-     `<p>Web je responzívny a overený v Chrome na telefóne (šírka 375 px), tablete (768 px) aj počítači (1366 px). Na malých displejoch sa navigácia zmenšuje a tlačidlá sa zalamujú pod text, takže sa nemusíte posúvať do strán.</p>
+     `<p>Web je responzívny a overený v Chrome na telefóne (šírka 375 px), tablete (768 px) aj počítači (1366 px). Na úzkych displejoch (do 768 px) sa navigácia zmení na tlačidlo <strong>menu (☰)</strong>, ktoré rozbalí odkazy pod lištou, a filtre na stránke Kurzy sa zobrazia nad zoznamom, takže sa nemusíte posúvať do strán.</p>
       <p>Používa sa moderný JavaScript bez doplnkov, preto odporúčame aktuálnu verziu Chrome, Edge, Firefoxu alebo Safari.</p>`],
   ]},
   kurzy: { title: 'Kurzy a vyhľadávanie', items: [
     ['Ako nájdem konkrétny kurz?',
-     `<p>Na stránke <a href="/courses" data-link>Kurzy</a> môžete kurzy hľadať a spresňovať:</p>
+     `<p>Na stránke <a href="/courses" data-link>Kurzy</a> je vľavo panel <strong>Filtre</strong> (na telefóne nad zoznamom):</p>
       <ul>
+        <li><strong>Len otvorené kurzy</strong> a <strong>Len obľúbené</strong> – dve rýchle zaškrtávacie polia úplne hore.</li>
         <li><strong>Hľadanie</strong> podľa názvu kurzu.</li>
-        <li><strong>Predmet</strong> – napr. Informatika, Design alebo Matematika.</li>
-        <li><strong>Učiteľ</strong> – zobrazí len kurzy vybraného učiteľa.</li>
+        <li><strong>Predmet</strong> – Informatika, Matematika, Fyzika, Chémia, Biológia, Dizajn, Jazyky, Dejepis, Geografia, Ekonómia alebo Iné. Ponuka je pevne daná, takže je rovnaká vo všetkých jazykoch webu.</li>
         <li><strong>Obtiažnosť</strong> – od úrovne Začiatočník po Extrémna.</li>
-        <li><strong>Stav</strong> – aktívne alebo uzavreté kurzy.</li>
-        <li><strong>Radenie</strong> – napríklad podľa termínu uzavretia.</li>
+        <li><strong>Jazyk</strong> kurzu.</li>
+        <li><strong>Učiteľ</strong> – zobrazí len kurzy vybraného lektora.</li>
       </ul>
-      <p>Filtre môžete ľubovoľne kombinovať a výsledky sa aktualizujú hneď.</p>`],
+      <p>V každej skupine môžete zaškrtnúť <strong>viac možností naraz</strong> (napríklad Informatika aj Dizajn). Možnosti z rovnakej skupiny sa sčítavajú („alebo“), rôzne skupiny sa kombinujú („a zároveň“). Číslo pri možnosti hovorí, koľko kurzov obsahuje.</p>
+      <p>Nad zoznamom nájdete počet nájdených kurzov, <strong>radenie</strong> (napríklad podľa termínu uzavretia) a prepínač mriežky a zoznamu. Zapnuté filtre sa zobrazujú ako štítky <em>Aktívne filtre</em>; každý možno odobrať jedným kliknutím a <strong>Vymazať všetko</strong> zruší všetky. Výsledky sa aktualizujú hneď.</p>`],
     ['Čo znamenajú štítky obtiažnosti?',
      `<p>Každý kurz môže mať jednu z piatich úrovní obtiažnosti označených ikonou a názvom:</p>
       <ul>
@@ -56,7 +57,7 @@ I18N.addFaq('sk', {
     ['Prečo na úvodnej stránke vidím len niekoľko kurzov?',
      `<p>Úvodná stránka ukazuje iba šesť najnovších kurzov ako ochutnávku. Kompletnú ponuku vrátane filtrov nájdete v sekcii <a href="/courses" data-link>Kurzy</a>.</p>`],
     ['Čo ak kurz, ktorý hľadám, nevidím?',
-     `<p>Skontrolujte, či nemáte zapnutý niektorý z filtrov (predmet, učiteľ, obtiažnosť, stav). Skúste ich vymazať alebo zmeniť hľadaný výraz. Ak kurz stále chýba, lektor ho možno ešte nezverejnil, alebo bol zmazaný.</p>`],
+     `<p>Pozrite sa na riadok <strong>Aktívne filtre</strong> nad zoznamom – možno máte zapnutý niektorý z filtrov (predmet, jazyk, obtiažnosť, učiteľ, „Len otvorené kurzy“ alebo „Len obľúbené“). Odoberte ho kliknutím na štítok alebo použite <strong>Vymazať všetko</strong> v hornej časti panelu filtrov. Ak kurz stále chýba, lektor ho možno ešte nezverejnil, alebo bol zmazaný.</p>`],
   ]},
   materialy: { title: 'Študijné materiály', items: [
     ['Aké typy študijných materiálov nájdem v kurzoch?',
@@ -136,8 +137,8 @@ I18N.addFaq('sk', {
      `<p>Kliknite na srdiečko <strong>♡</strong>. Nájdete ho v ľavom hornom rohu náhľadu každého kurzu (na úvodnej stránke aj v katalógu) a tiež v detaile kurzu pod názvom, kde je pri ňom popis „Pridať do obľúbených“. Po kliknutí sa srdiečko vyplní (<strong>♥</strong>) a kurz je uložený. Ďalším kliknutím ho z obľúbených odstránite.</p>
       <p>Pridať kurz do obľúbených môžete aj pri uzavretom kurze a nemusíte sa na to prihlasovať.</p>`],
     ['Kde nájdem svoje obľúbené kurzy?',
-     `<p>Na stránke <a href="/courses" data-link>Kurzy</a> kliknite na tlačidlo <strong>♡ Len obľúbené</strong> v paneli filtrov. Zobrazia sa iba kurzy, ktoré ste si označili. Tlačidlo sa dá kombinovať s ostatnými filtrami, napríklad môžete hľadať len medzi obľúbenými kurzami s obtiažnosťou Ľahká. Ďalším kliknutím sa vrátite ku všetkým kurzom.</p>
-      <p>Keď kurz v tomto režime odstránite z obľúbených, zo zoznamu zmizne hneď.</p>`],
+     `<p>Na stránke <a href="/courses" data-link>Kurzy</a> zaškrtnite <strong>Len obľúbené</strong> úplne hore v paneli filtrov. Zobrazia sa len kurzy, ktoré ste si označili. Voľbu možno kombinovať s ostatnými filtrami, napríklad môžete hľadať len medzi obľúbenými kurzami s obtiažnosťou Ľahká. Ďalším kliknutím sa vrátite ku všetkým kurzom.</p>
+      <p>Keď kurz v tomto režime odoberiete z obľúbených, zo zoznamu zmizne hneď.</p>`],
     ['Prečo sa moje obľúbené nezobrazujú na inom zariadení alebo v inom prehliadači?',
      `<p>Portál nemá používateľské účty, preto sa obľúbené kurzy ukladajú <strong>priamo vo vašom prehliadači</strong> (v úložisku localStorage) a na server sa neposielajú. Dôsledky:</p>
       <ul>
@@ -176,8 +177,16 @@ I18N.addFaq('sk', {
   ]},
   lektori: { title: 'Pre lektorov', items: [
     ['Ako sa ako lektor prihlásim?',
-     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa</a> a zadajte používateľské meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong> a tlačidlo <strong>Odhlásiť</strong>.</p>
+     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa</a> a zadajte používateľské meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong>, tlačidlo <strong>Odhlásiť</strong> a úplne vpravo okrúhla <strong>profilová fotka</strong>, ktorá vedie na váš profil.</p>
       <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte sa</a>. Predvolený lektorský účet testovacej inštalácie nájdete v súbore <code>README.md</code> projektu.</p>`],
+    ['Ako si upravím svoj profil?',
+     `<p>Kliknite v lište vpravo na svoju okrúhlu <strong>profilovú fotku</strong> (ak žiadnu nemáte, zobrazia sa namiesto nej písmená). Otvorí sa stránka <a href="/profile" data-link>Môj profil</a> a tlačidlom <strong>Upraviť profil</strong> môžete zmeniť:</p>
+      <ul>
+        <li><strong>zobrazované meno</strong> (najviac 80 znakov),</li>
+        <li><strong>krátke predstavenie</strong> „o mne“ (najviac 1000 znakov),</li>
+        <li><strong>profilovú fotku</strong> (PNG, JPG, GIF alebo WebP, najviac 5 MB); fotku možno aj odstrániť.</li>
+      </ul>
+      <p>Fotka, meno a predstavenie sa zobrazujú verejne v okienku <em>O lektorovi</em> v detaile vašich kurzov. Prihlasovacie používateľské meno sa tým nemení.</p>`],
     ['Ako sa zaregistrujem ako lektor?',
      `<ol>
         <li>Na stránke <a href="/login" data-link>Prihlásenie</a> kliknite na <strong>Zaregistrujte sa</strong> (alebo otvorte rovno <a href="/register" data-link>Registráciu</a>).</li>
@@ -203,11 +212,11 @@ I18N.addFaq('sk', {
     ['Ako vytvorím nový kurz?',
      `<ol>
         <li>Prihláste sa a otvorte <strong>Dashboard</strong>.</li>
-        <li>Založte nový kurz a vyplňte všetky povinné polia: <strong>názov</strong> (max. 120 znakov), <strong>popis</strong> (max. 1000 znakov), <strong>predmet</strong> (max. 80 znakov), <strong>obtiažnosť</strong> a <strong>dátum uzavretia</strong>.</li>
+        <li>Založte nový kurz a vyplňte všetky povinné polia: <strong>názov</strong> (max. 120 znakov), <strong>popis</strong> (max. 1000 znakov), <strong>predmet</strong> (vyberáte z pevnej ponuky: Informatika, Matematika, Fyzika, Chémia, Biológia, Dizajn, Jazyky, Dejepis, Geografia, Ekonómia alebo Iné), <strong>obtiažnosť</strong> a <strong>dátum uzavretia</strong>.</li>
         <li>Voliteľne nahrajte <strong>náhľadový obrázok</strong>. Ak žiadny nezvolíte, použije sa predvolený motív s logom Think different Academy.</li>
         <li>Uložte. Kurz sa objaví v katalógu a v jeho informačnom kanáli vznikne prvá udalosť.</li>
       </ol>
-      <p>Meno lektora sa do kurzu doplní automaticky z prihlásenia, nemusíte ho vypĺňať.</p>`],
+      <p>Meno lektora sa do kurzu doplní automaticky z prihlásenia, nemusíte ho vyplňovať.</p>`],
     ['Môžem upravovať alebo mazať kurzy iných lektorov?',
      `<p>Nie. Každý lektor spravuje <strong>iba svoje vlastné kurzy</strong> vrátane ich materiálov, kvízov a príspevkov. Cudzí kurz si môže prehliadať ako ktorýkoľvek návštevník.</p>`],
     ['Čo sa stane s materiálmi a kvízmi, keď zmažem kurz?',

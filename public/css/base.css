@@ -26,6 +26,15 @@
   --text-muted: #5b6b7a;
   --radius:     12px;
   --shadow:     0 2px 12px rgba(2, 87, 165, .10);
+
+  /* odvozené tóny pouze z brandových barev */
+  --blue-tint:   rgba(0, 112, 187, .08);
+  --blue-line:   rgba(0, 112, 187, .25);
+  --green-tint:  rgba(145, 245, 173, .30);
+  /* jediná sémantická výjimka: chyby, uzavřené kurzy, mazání */
+  --danger:      #c0392b;
+  --danger-tint: rgba(192, 57, 43, .08);
+  --danger-line: rgba(192, 57, 43, .35);
 }
 
 /* ── Reset ── */
@@ -54,3 +63,6 @@ main {
   flex: 1;
 }
 
+
+/* Formulářové prvky vždy v písmu Dosis */
+button, input, select, textarea { font-family: inherit; }

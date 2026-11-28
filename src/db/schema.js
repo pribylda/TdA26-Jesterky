@@ -6,7 +6,10 @@ function createSchema(db) {
       username     TEXT NOT NULL UNIQUE,
       passwordHash TEXT NOT NULL,
       role         TEXT NOT NULL DEFAULT 'lecturer',
-      createdAt    TEXT NOT NULL
+      createdAt    TEXT NOT NULL,
+      displayName  TEXT NOT NULL DEFAULT '',   -- jméno zobrazené v profilu (prázdné = uživatelské jméno)
+      bio          TEXT NOT NULL DEFAULT '',   -- krátké představení lektora („o mně“)
+      avatarUrl    TEXT NOT NULL DEFAULT ''    -- cesta k profilové fotce (/uploads/avatars/…)
     );
     CREATE TABLE courses (
       uuid        TEXT PRIMARY KEY,

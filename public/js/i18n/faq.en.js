@@ -17,21 +17,22 @@ I18N.addFaq('en', {
       </ol>
       <p>If you are not sure about your level, start with a course labelled <em>Beginner</em> or <em>Easy</em>.</p>`],
     ['On which devices and in which browsers does the website work?',
-     `<p>The website is responsive and has been tested in Chrome on a phone (375 px wide), a tablet (768 px) and a computer (1366 px). On small screens the navigation shrinks and buttons wrap below the text, so you do not need to scroll sideways.</p>
+     `<p>The website is responsive and has been tested in Chrome on a phone (375 px wide), a tablet (768 px) and a computer (1366 px). On narrow screens (up to 768 px) the navigation turns into a <strong>menu button (☰)</strong> that unfolds the links under the bar, and the filters on the Courses page appear above the list, so you do not need to scroll sideways.</p>
       <p>It uses modern JavaScript without add-ons, so we recommend a current version of Chrome, Edge, Firefox or Safari.</p>`],
   ]},
   kurzy: { title: 'Courses and search', items: [
     ['How do I find a specific course?',
-     `<p>On the <a href="/courses" data-link>Courses</a> page you can search and narrow down courses:</p>
+     `<p>On the <a href="/courses" data-link>Courses</a> page there is a <strong>Filters</strong> panel on the left (above the list on a phone):</p>
       <ul>
+        <li><strong>Open courses only</strong> and <strong>Favourites only</strong> – two quick checkboxes right at the top.</li>
         <li><strong>Search</strong> by course name.</li>
-        <li><strong>Subject</strong> – e.g. Computer science, Design or Mathematics.</li>
-        <li><strong>Teacher</strong> – shows only the courses of the selected teacher.</li>
+        <li><strong>Subject</strong> – Computer science, Mathematics, Physics, Chemistry, Biology, Design, Languages, History, Geography, Economics or Other. The list is fixed, so it is the same in every language of the website.</li>
         <li><strong>Difficulty</strong> – from Beginner to Extreme.</li>
-        <li><strong>Status</strong> – active or closed courses.</li>
-        <li><strong>Sorting</strong> – for example by closing date.</li>
+        <li><strong>Language</strong> of the course.</li>
+        <li><strong>Teacher</strong> – shows only the courses of the selected lecturer.</li>
       </ul>
-      <p>You can combine the filters freely and the results update immediately.</p>`],
+      <p>In each group you can tick <strong>several options at once</strong> (for example Computer science and Design). Options from the same group are added together (“or”), different groups are combined (“and at the same time”). The number next to an option tells you how many courses it contains.</p>
+      <p>Above the list you will find the number of courses found, the <strong>sorting</strong> (for example by closing date) and the grid/list switch. Active filters are shown as <em>Active filters</em> tags; each can be removed with one click and <strong>Clear all</strong> removes them all. The results update immediately.</p>`],
     ['What do the difficulty labels mean?',
      `<p>Each course can have one of five difficulty levels, shown with an icon and a name:</p>
       <ul>
@@ -56,7 +57,7 @@ I18N.addFaq('en', {
     ['Why do I see only a few courses on the home page?',
      `<p>The home page shows only the six newest courses as a taster. You will find the complete offer, including filters, in the <a href="/courses" data-link>Courses</a> section.</p>`],
     ['What if I cannot see the course I am looking for?',
-     `<p>Check whether one of the filters (subject, teacher, difficulty, status) is switched on. Try clearing them or changing the search term. If the course is still missing, the lecturer may not have published it yet, or it was deleted.</p>`],
+     `<p>Look at the <strong>Active filters</strong> row above the list – one of the filters may be switched on (subject, language, difficulty, teacher, “Open courses only” or “Favourites only”). Remove it by clicking its tag or use <strong>Clear all</strong> at the top of the filter panel. If the course is still missing, the lecturer may not have published it yet, or it was deleted.</p>`],
   ]},
   materialy: { title: 'Study materials', items: [
     ['What types of study materials will I find in courses?',
@@ -136,7 +137,7 @@ I18N.addFaq('en', {
      `<p>Click the heart <strong>♡</strong>. You will find it in the top left corner of each course preview (on the home page and in the catalogue) and also on the course page below the title, where it has the label “Add to favourites”. After you click, the heart fills in (<strong>♥</strong>) and the course is saved. Click again to remove it from your favourites.</p>
       <p>You can add a closed course to your favourites too, and you do not have to log in.</p>`],
     ['Where do I find my favourite courses?',
-     `<p>On the <a href="/courses" data-link>Courses</a> page click the <strong>♡ Favourites only</strong> button in the filter bar. Only the courses you have marked are shown. The button can be combined with other filters, for example you can search only among favourite courses with Easy difficulty. Click again to return to all courses.</p>
+     `<p>On the <a href="/courses" data-link>Courses</a> page tick <strong>Favourites only</strong> right at the top of the filter panel. Only the courses you have marked are shown. The option can be combined with other filters, for example you can search only among favourite courses with Easy difficulty. Click again to return to all courses.</p>
       <p>When you remove a course from favourites in this mode, it disappears from the list immediately.</p>`],
     ['Why are my favourites not shown on another device or in another browser?',
      `<p>The portal has no user accounts, so favourite courses are stored <strong>directly in your browser</strong> (in localStorage) and are not sent to the server. The consequences:</p>
@@ -176,8 +177,16 @@ I18N.addFaq('en', {
   ]},
   lektori: { title: 'For lecturers', items: [
     ['How do I log in as a lecturer?',
-     `<p>Click <a href="/login" data-link>Log in</a> in the top bar and enter the username and password of a lecturer account. After logging in, a <strong>Dashboard</strong> link and a <strong>Log out</strong> button appear in the bar.</p>
+     `<p>Click <a href="/login" data-link>Log in</a> in the top bar and enter the username and password of a lecturer account. After logging in, a <strong>Dashboard</strong> link, a <strong>Log out</strong> button and, at the far right, a round <strong>profile picture</strong> leading to your profile appear in the bar.</p>
       <p>No account? <a href="/register" data-link>Register</a>. The default lecturer account of the test installation can be found in the project's <code>README.md</code> file.</p>`],
+    ['How do I edit my profile?',
+     `<p>Click your round <strong>profile picture</strong> on the right of the bar (if you have none, letters are shown instead). The <a href="/profile" data-link>My profile</a> page opens and with the <strong>Edit profile</strong> button you can change:</p>
+      <ul>
+        <li>your <strong>display name</strong> (at most 80 characters),</li>
+        <li>a short <strong>“about me”</strong> text (at most 1000 characters),</li>
+        <li>your <strong>profile picture</strong> (PNG, JPG, GIF or WebP, at most 5 MB); the picture can also be removed.</li>
+      </ul>
+      <p>The picture, name and introduction are shown publicly in the <em>About the lecturer</em> box on the page of your courses. Your login username does not change.</p>`],
     ['How do I register as a lecturer?',
      `<ol>
         <li>On the <a href="/login" data-link>Login</a> page click <strong>Register</strong> (or open the <a href="/register" data-link>Registration</a> page directly).</li>
@@ -203,7 +212,7 @@ I18N.addFaq('en', {
     ['How do I create a new course?',
      `<ol>
         <li>Log in and open the <strong>Dashboard</strong>.</li>
-        <li>Create a new course and fill in all required fields: <strong>name</strong> (max. 120 characters), <strong>description</strong> (max. 1000 characters), <strong>subject</strong> (max. 80 characters), <strong>difficulty</strong> and <strong>closing date</strong>.</li>
+        <li>Create a new course and fill in all required fields: <strong>name</strong> (max. 120 characters), <strong>description</strong> (max. 1000 characters), <strong>subject</strong> (chosen from a fixed list: Computer science, Mathematics, Physics, Chemistry, Biology, Design, Languages, History, Geography, Economics or Other), <strong>difficulty</strong> and <strong>closing date</strong>.</li>
         <li>Optionally upload a <strong>preview image</strong>. If you choose none, the default design with the Think different Academy logo is used.</li>
         <li>Save. The course appears in the catalogue and the first event appears in its news feed.</li>
       </ol>

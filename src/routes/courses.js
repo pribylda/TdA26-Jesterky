@@ -54,8 +54,8 @@ function parseCourse(body, existing) {
   if (subject === undefined && existing) { /* ponechat */ }
   else if (typeof subject !== 'string' || !subject.trim())
     return { error: 'Předmět kurzu je povinný' };
-  else if (subject.trim().length > config.COURSE_SUBJECT_MAX)
-    return { error: `Předmět může mít nejvýše ${config.COURSE_SUBJECT_MAX} znaků` };
+  else if (!config.COURSE_SUBJECTS.includes(subject.trim()))
+    return { error: 'Zvolte předmět z nabídky' };
 
   // Obtížnost
   const validDiffs = config.COURSE_DIFFICULTIES.filter(Boolean);
@@ -101,10 +101,13 @@ router.get('/', (req, res) => {
 
   let sql = `SELECT *, ${REVIEW_STATS} FROM courses WHERE 1=1`;
   const params = [];
-  if (subject)    { sql += ' AND subject = ?';    params.push(subject); }
-  if (teacher)    { sql += ' AND teacher = ?';    params.push(teacher); }
-  if (difficulty) { sql += ' AND difficulty = ?'; params.push(difficulty); }
-  if (language)   { sql += ' AND language = ?';   params.push(language); }
+  // Každý filtr může mít víc hodnot oddělených čárkou (např. subject=Informatika,Design) → SQL IN (…)
+  const addIn = (col, val) => {
+    const vals = typeof val === 'string' ? val.split(',').map(v => v.trim()).filter(Boolean).slice(0, 20) : [];
+    if (!vals.length) return;
+    sql += ` AND ${col} IN (${vals.map(() => '?').join(',')})`; params.push(...vals);
+  };
+  addIn('subject', subject); addIn('teacher', teacher); addIn('difficulty', difficulty); addIn('language', language);
 
   const orderMap = {
     oldest:   'createdAt ASC',

@@ -55,13 +55,13 @@ async function viewCourseDetail(uuid) {
     const metaItem = (label, value) => value ? `
       <div class="course-meta-item">
         <span class="meta-label">${label}</span>
-        <span class="meta-value">${esc(value)}</span>
+        <span class="meta-value" translate="no">${esc(value)}</span>
       </div>` : '';
 
     const isClosed = isCourseClosed(c.closedAt);
 
     const metaRows = [
-      metaItem('Předmět', c.subject),
+      c.subject ? `<div class="course-meta-item"><span class="meta-label">Předmět</span><span class="meta-value">${esc(c.subject)}</span></div>` : '',
       metaItem('Kantor', c.teacher),
       c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)}</span></div>` : '',
       c.language ? `<div class="course-meta-item"><span class="meta-label">Jazyk</span><span class="meta-value">${courseLangBadge(c.language)}</span></div>` : '',
@@ -86,7 +86,7 @@ async function viewCourseDetail(uuid) {
       <div class="section">
         <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
         ${bannerHtml}
-        <h2 class="section-title" style="margin-top:1rem">
+        <h2 class="section-title" style="margin-top:1rem" translate="no">
           ${esc(c.name)}
         </h2>
         <div class="detail-actions">
@@ -95,8 +95,10 @@ async function viewCourseDetail(uuid) {
             ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
             : 'Zatím bez recenzí – buďte první'}</a>
         </div>
-        <p class="section-subtitle">${esc(c.description) || 'Bez popisu.'}</p>
+        <p class="section-subtitle"${c.description ? ' translate="no"' : ''}>${esc(c.description) || 'Bez popisu.'}</p>
         ${metaRows ? `<div class="course-meta-grid">${metaRows}</div>` : ''}
+
+        <div id="lecturer-section"></div>
 
         <h3 class="materials-title">
           <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">
@@ -123,6 +125,7 @@ async function viewCourseDetail(uuid) {
         <div id="review-section"></div>
       </div>`;
     if (!isClosed) bindQuizzes($('#quiz-section'), c.quizzes || []);
+    mountLecturer($('#lecturer-section'), c.uuid);
     mountFeed($('#feed-section'), c.uuid);
     mountReviews($('#review-section'), c);
     $('#rating-link').addEventListener('click', e => {

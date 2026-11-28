@@ -137,11 +137,12 @@ projekt jesterky/
 │   │       ├── courses.js     ← Seznam všech kurzů s vyhledáváním
 │   │       ├── courseDetail.js← Detail kurzu včetně studijních materiálů
 │   │       ├── login.js       ← Přihlašovací formulář pro lektora
-│   │       ├── dashboard.js   ← Administrace kurzů (přidání, úprava, smazání)
+│   │       ├── dashboard.js   ← Dashboard: přehled kurzů (Upravit / Smazat) a stránka Přidat kurz
+│   │       ├── courseForm.js  ← Sdílený formulář kurzu (nový kurz i úprava)
 │   │       ├── quiz.js        ← Kvízy na stránce kurzu: spuštění, vyplnění, výsledek (fáze 3)
 │   │       ├── feed.js        ← Informační kanál kurzu: živé zobrazení (SSE), správa příspěvků pro lektora (fáze 4)
 │   │       ├── dashboardQuizzes.js ← Správa kvízů a jejich výsledků pro lektora (fáze 3)
-│   │       └── dashboardCourse.js ← Správa materiálů a kvízů jednoho kurzu (fáze 2 + 3)
+│   │       └── dashboardCourse.js ← Stránka kurzu: úprava údajů, materiály, kvízy a novinky (fáze 2 + 3)
 │   └── assets/                ← Statické soubory podle brandmanuálu
 │       ├── TdA _ Fonts/       ← Oficiální písmo Dosis (TTF soubory)
 │       ├── TdA _ Icons/       ← Ikony v SVG a PNG (úrovně, akce, zvířátka)
@@ -236,8 +237,9 @@ Každá „stránka" má svůj vlastní oddělený soubor:
 - **`courses.js` (`viewCourses`)**: Kompletní přehled všech kurzů s interaktivním vyhledáváním a filtry (podle předmětu, lektora, obtížnosti, jazyka, přepínače jen otevřené kurzy a řazení).
 - **`courseDetail.js` (`viewCourseDetail`)**: Detail kurzu – informace o kurzu (předmět, lektor, obtížnost, jazyk, datum uzavření), informační kanál (Novinky v kurzu), studijní materiály ke stažení a kvízy.
 - **`login.js` (`viewLogin`)**: Přihlašovací formulář pro lektora s ošetřením chyb.
-- **`dashboard.js` (`viewDashboard`)**: Administrátorské rozhraní pro přihlášeného lektora – formulář pro přidání kurzu (jméno lektora se propisuje automaticky z přihlášení), správa pouze vlastních kurzů (cizí kurzy nelze upravovat ani mazat) a odkaz **Materiály a kvízy** na správu materiálů vlastního kurzu.
-- **`dashboardCourse.js` (`viewDashboardCourse`)**: Správa jednoho kurzu: studijní materiály (soubory a odkazy), informační kanál a kvízy.
+- **`dashboard.js` (`viewDashboard`, `viewDashboardNew`)**: Dashboard přihlášeného lektora je přehled kurzů; u vlastního kurzu je **Upravit** (otevře stránku kurzu) a **Smazat**, u cizího **Zobrazit detail**. Tlačítko **+ Přidat kurz** vede na `/dashboard/new`, po uložení se otevře stránka nového kurzu, kde lektor přidává materiály a kvízy.
+- **`courseForm.js`**: Sdílený formulář kurzu (název, popisek, předmět, obtížnost, jazyk, datum uzavření, náhledový obrázek) pro vytvoření i úpravu.
+- **`dashboardCourse.js` (`viewDashboardCourse`)**: Stránka `/dashboard/courses/:uuid` – nahoře formulář pro úpravu údajů kurzu, dále studijní materiály (soubory a odkazy), informační kanál a kvízy.
 - **`dashboardQuizzes.js`**: Editor kvízů a zobrazení jejich výsledků pro lektora (součást `dashboardCourse.js`).
 - **`quiz.js`**: Kvízy na stránce kurzu – spuštění, vyplnění a zobrazení výsledku (součást `courseDetail.js`).
 - **`feed.js`**: Informační kanál kurzu – živé zobrazení přes SSE a správa příspěvků pro lektora (součást `courseDetail.js` a `dashboardCourse.js`).
@@ -479,6 +481,32 @@ Chyby validace vrací `400` s polem `message`, překročení limitu `429`. Sezna
 
 Proměnná prostředí `REGISTRATION_ENABLED=0` registraci vypne (výchozí účet a už zaregistrovaní lektoři zůstávají funkční). Hesla se ukládají jako scrypt hash, požadavek musí přijít z naší stránky (kontrola `Origin`). Registrovaný lektor spravuje jen své vlastní kurzy. Jako všechna data i účty jsou v paměti a po restartu serveru zmizí.
 
+
+## Profil lektora
+
+Přihlášený lektor má v navigaci odkaz s avatarem a jménem, který vede na stránku `/profile`
+(nepřihlášený je přesměrován na `/login`). Profil obsahuje **profilovou fotku**, **jméno** a krátké
+představení **o mně**; tlačítkem **Upravit profil** se vše změní, fotku lze vyměnit nebo odebrat.
+Bez fotky se zobrazí kruh s iniciálami, bez vyplněného jména se použije uživatelské jméno.
+
+| Metoda | Adresa | Popis |
+|---|---|---|
+| GET | `/api/me/profile` | `{ uuid, username, displayName, bio, avatarUrl }` přihlášeného lektora (`401` bez přihlášení) |
+| PUT | `/api/me/profile` | JSON `{ displayName?, bio?, removeAvatar? }` nebo `multipart/form-data` s polem `avatar` (soubor) → upravený profil; `400` neplatný vstup |
+| GET | `/api/courses/{courseId}/lecturer` | **Veřejné.** Lektor kurzu (`displayName`, `bio`, `avatarUrl`) – zobrazuje se v okénku **O lektorovi** v detailu kurzu; `404` neexistující kurz |
+| GET | `/uploads/avatars/{název}` | Profilová fotka (veřejně, zobrazuje se inline) |
+
+Limity: jméno max. 80 znaků, popis max. 1000 znaků, fotka PNG / JPG / GIF / WebP do 5 MB (server kontroluje
+příponu i začátek souboru, SVG se nepřijímá). Při výměně nebo odebrání se stará fotka smaže z disku.
+Požadavek `PUT` musí přijít z naší stránky (kontrola `Origin`). Data jsou jako ostatní v paměti
+(po restartu se vrátí výchozí profily ze seedu).
+
+## Zalamování dlouhých textů
+
+Texty zadané lektory a studenty (názvy a popisy kurzů, předmět, jména, příspěvky, recenze, kvízy, materiály)
+se zalomí i uprostřed slova, takže extrémně dlouhé slovo bez mezer nerozbije vzhled ani nezpůsobí vodorovné
+posouvání stránky. Řeší to jediné pravidlo `overflow-wrap: anywhere` na `#app` a navigaci v
+`public/css/components.css` (dědí se na veškerý obsah); štítky předmětu a lektora smí zalomit.
 
 ## Vícejazyčnost (CZ / EN / DE / SK / PL)
 

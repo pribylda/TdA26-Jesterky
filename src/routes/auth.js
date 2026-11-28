@@ -78,7 +78,10 @@ router.post('/logout', (req, res) => {
 
 router.get('/me', (req, res) => {
   const u = currentUser(req);
-  res.json({ loggedIn: !!u, username: u?.username, uuid: u?.uuid });
+  // Jméno a fotku čteme z databáze (session je drží jen ze začátku přihlášení).
+  const p = u && db.prepare('SELECT displayName, avatarUrl FROM users WHERE uuid = ?').get(u.uuid);
+  res.json({ loggedIn: !!u, username: u?.username, uuid: u?.uuid,
+             displayName: p?.displayName || u?.username, avatarUrl: p?.avatarUrl || '' });
 });
 
 module.exports = router;

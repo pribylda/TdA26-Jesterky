@@ -59,7 +59,7 @@ async function viewRegister() {
     const score = !v ? 0 : Math.min(4, (v.length >= rules.passwordMin ? 1 : 0) + (v.length >= 12 ? 1 : 0) + (kinds >= 3 ? 1 : 0) + (kinds >= 2 ? 1 : 0));
     const meter = $('#r-meter');
     meter.style.width = (score * 25) + '%';
-    meter.style.background = ['#e74c3c', '#e74c3c', '#f5a623', '#2e9e5b', '#2e9e5b'][score];
+    meter.style.background = ['var(--danger)', 'var(--danger)', 'var(--blue)', 'var(--blue-dark)', 'var(--blue-dark)'][score];
     $('#r-strength').textContent = v ? ['', 'Slabé heslo', 'Přijatelné heslo', 'Dobré heslo', 'Silné heslo'][score] : '';
   });
 

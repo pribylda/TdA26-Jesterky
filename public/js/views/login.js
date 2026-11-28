@@ -12,7 +12,7 @@ function viewLogin() {
         <button class="btn-blue" id="btn-login" style="width:100%;padding:.6rem">
           Přihlásit se
         </button>
-        <p id="login-err" style="color:#c0392b;font-size:.9rem;min-height:1.2em"></p>
+        <p id="login-err" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
       </div>
       <p class="auth-switch" id="register-hint" hidden>Ještě nemáte účet lektora? <a href="/register" data-link>Zaregistrujte se</a></p>
     </div>`;

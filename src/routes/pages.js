@@ -15,6 +15,8 @@ router.use('/static', express.static(PUBLIC, { dotfiles: 'ignore', index: false 
 const adminOnly = (req, res) => isAuth(req) ? page(req, res) : res.redirect('/login');
 router.get('/dashboard', adminOnly);
 router.get('/dashboard/courses/:uuid', adminOnly);
+router.get('/dashboard/new', adminOnly);
+router.get('/profile', adminOnly);
 
 // Zbytek obslouží 404 stránka v SPA
 router.get('*', page);

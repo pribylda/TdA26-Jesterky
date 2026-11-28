@@ -131,6 +131,7 @@ Požadavek je příliš velký ¦ The request is too large ¦ Die Anfrage ist zu
 Neplatný JSON ¦ Invalid JSON ¦ Ungültiges JSON ¦ Neplatný JSON ¦ Nieprawidłowy JSON
 Neplatné tělo požadavku ¦ Invalid request body ¦ Ungültiger Anfrageinhalt ¦ Neplatné telo požiadavky ¦ Nieprawidłowa treść żądania
 Musíte být přihlášen ¦ You must be logged in ¦ Sie müssen angemeldet sein ¦ Musíte byť prihlásený ¦ Musisz być zalogowany
+Lektor nenalezen ¦ Lecturer not found ¦ Kursleitung nicht gefunden ¦ Lektor nenájdený ¦ Nie znaleziono prowadzącego
 Kurz nenalezen ¦ Course not found ¦ Kurs nicht gefunden ¦ Kurz sa nenašiel ¦ Nie znaleziono kursu
 Materiál nenalezen ¦ Material not found ¦ Material nicht gefunden ¦ Materiál sa nenašiel ¦ Nie znaleziono materiału
 Kvíz nenalezen ¦ Quiz not found ¦ Quiz nicht gefunden ¦ Kvíz sa nenašiel ¦ Nie znaleziono quizu
@@ -237,22 +238,42 @@ Byl odebrán kvíz: {0} ¦ A quiz was removed: {0} ¦ Ein Quiz wurde entfernt: {
 neuveden ¦ not set ¦ nicht angegeben ¦ neuvedený ¦ nie podano
 neuvedena ¦ not set ¦ nicht angegeben ¦ neuvedená ¦ nie podano
 
-# ── Ukázková data (seed), aby byla demonstrační instalace přeložená celá ──
-Úvod do HTML ¦ Introduction to HTML ¦ Einführung in HTML ¦ Úvod do HTML ¦ Wprowadzenie do HTML
-Základy webových stránek – tagy, struktura, sémantika. ¦ The basics of web pages – tags, structure, semantics. ¦ Grundlagen von Webseiten – Tags, Struktur, Semantik. ¦ Základy webových stránok – tagy, štruktúra, sémantika. ¦ Podstawy stron internetowych – tagi, struktura, semantyka.
-JavaScript pro začátečníky ¦ JavaScript for beginners ¦ JavaScript für Anfänger ¦ JavaScript pre začiatočníkov ¦ JavaScript dla początkujących
-První kroky v programování – proměnné, funkce, DOM. ¦ First steps in programming – variables, functions, the DOM. ¦ Erste Schritte in der Programmierung – Variablen, Funktionen, DOM. ¦ Prvé kroky v programovaní – premenné, funkcie, DOM. ¦ Pierwsze kroki w programowaniu – zmienne, funkcje, DOM.
-CSS a responzivní design ¦ CSS and responsive design ¦ CSS und responsives Design ¦ CSS a responzívny dizajn ¦ CSS i responsywny design
-Jak udělat web hezký na mobilu i na desktopu. ¦ How to make a website look good on mobile and on desktop. ¦ Wie man eine Website auf dem Handy und am Desktop gut aussehen lässt. ¦ Ako urobiť web pekný na mobile aj na desktope. ¦ Jak sprawić, by strona wyglądała dobrze na telefonie i na komputerze.
-Úvod do databází ¦ Introduction to databases ¦ Einführung in Datenbanken ¦ Úvod do databáz ¦ Wprowadzenie do baz danych
-Tabulky, dotazy SQL a základy návrhu databáze. ¦ Tables, SQL queries and the basics of database design. ¦ Tabellen, SQL-Abfragen und Grundlagen des Datenbankentwurfs. ¦ Tabuľky, dotazy SQL a základy návrhu databázy. ¦ Tabele, zapytania SQL i podstawy projektowania baz danych.
-Informatika ¦ Computer science ¦ Informatik ¦ Informatika ¦ Informatyka
-Matematika ¦ Mathematics ¦ Mathematik ¦ Matematika ¦ Matematyka
-Základy HTML ¦ HTML basics ¦ HTML-Grundlagen ¦ Základy HTML ¦ Podstawy HTML
-Který tag vytvoří odkaz? ¦ Which tag creates a link? ¦ Welcher Tag erzeugt einen Link? ¦ Ktorý tag vytvorí odkaz? ¦ Który tag tworzy link?
-Které z těchto značek jsou sémantické? ¦ Which of these tags are semantic? ¦ Welche dieser Tags sind semantisch? ¦ Ktoré z týchto značiek sú sémantické? ¦ Które z tych tagów są semantyczne?
-Jaký atribut určuje cílovou adresu odkazu? ¦ Which attribute specifies the target address of a link? ¦ Welches Attribut legt die Zieladresse eines Links fest? ¦ Aký atribút určuje cieľovú adresu odkazu? ¦ Który atrybut określa adres docelowy linku?
-Vítejte v kurzu! Novinky a upozornění najdete tady. ¦ Welcome to the course! You will find news and notices here. ¦ Willkommen im Kurs! Hier finden Sie Neuigkeiten und Hinweise. ¦ Vitajte v kurze! Novinky a upozornenia nájdete tu. ¦ Witamy w kursie! Nowości i ogłoszenia znajdziesz tutaj.
+# ── Profil lektora ──
+Můj profil ¦ My profile ¦ Mein Profil ¦ Môj profil ¦ Mój profil
+Upravit profil ¦ Edit profile ¦ Profil bearbeiten ¦ Upraviť profil ¦ Edytuj profil
+Uložit profil ¦ Save profile ¦ Profil speichern ¦ Uložiť profil ¦ Zapisz profil
+Profil byl uložen. ¦ Profile saved. ¦ Profil gespeichert. ¦ Profil bol uložený. ¦ Profil został zapisany.
+Zatím jste o sobě nic nenapsali. ¦ You haven't written anything about yourself yet. ¦ Sie haben noch nichts über sich geschrieben. ¦ Zatiaľ ste o sebe nič nenapísali. ¦ Nic jeszcze o sobie nie napisałeś.
+Profilová fotka (nepovinné) ¦ Profile photo (optional) ¦ Profilfoto (optional) ¦ Profilová fotka (nepovinné) ¦ Zdjęcie profilowe (opcjonalnie)
+PNG, JPG, GIF nebo WebP, max. 5 MB. ¦ PNG, JPG, GIF or WebP, max. 5 MB. ¦ PNG, JPG, GIF oder WebP, max. 5 MB. ¦ PNG, JPG, GIF alebo WebP, max. 5 MB. ¦ PNG, JPG, GIF lub WebP, maks. 5 MB.
+Odebrat současnou fotku ¦ Remove current photo ¦ Aktuelles Foto entfernen ¦ Odstrániť súčasnú fotku ¦ Usuń obecne zdjęcie
+O mně ¦ About me ¦ Über mich ¦ O mne ¦ O mnie
+Napište pár vět o sobě, svém oboru a výuce… ¦ Write a few sentences about yourself, your field and your teaching… ¦ Schreiben Sie ein paar Sätze über sich, Ihr Fachgebiet und Ihre Lehre … ¦ Napíšte pár viet o sebe, svojom odbore a výučbe… ¦ Napisz kilka zdań o sobie, swojej dziedzinie i nauczaniu…
+Soubor musí být obrázek PNG, JPG, GIF nebo WebP. ¦ The file must be a PNG, JPG, GIF or WebP image. ¦ Die Datei muss ein PNG-, JPG-, GIF- oder WebP-Bild sein. ¦ Súbor musí byť obrázok PNG, JPG, GIF alebo WebP. ¦ Plik musi być obrazem PNG, JPG, GIF lub WebP.
+Fotka je příliš velká (max. {0} MB) ¦ The photo is too large (max. {0} MB) ¦ Das Foto ist zu groß (max. {0} MB) ¦ Fotka je príliš veľká (max. {0} MB) ¦ Zdjęcie jest zbyt duże (maks. {0} MB)
+Fotka je příliš velká (max. {0} MB). ¦ The photo is too large (max. {0} MB). ¦ Das Foto ist zu groß (max. {0} MB). ¦ Fotka je príliš veľká (max. {0} MB). ¦ Zdjęcie jest zbyt duże (maks. {0} MB).
+Neplatné jméno ¦ Invalid name ¦ Ungültiger Name ¦ Neplatné meno ¦ Nieprawidłowa nazwa
+Jméno může mít nejvýše {0} znaků ¦ The name can have at most {0} characters ¦ Der Name darf höchstens {0} Zeichen haben ¦ Meno môže mať najviac {0} znakov ¦ Nazwa może mieć co najwyżej {0} znaków
+Neplatný popis ¦ Invalid description ¦ Ungültige Beschreibung ¦ Neplatný popis ¦ Nieprawidłowy opis
+Popis může mít nejvýše {0} znaků ¦ The description can have at most {0} characters ¦ Die Beschreibung darf höchstens {0} Zeichen haben ¦ Popis môže mať najviac {0} znakov ¦ Opis może mieć co najwyżej {0} znaków
+Nepodporovaný formát fotky. Povolené: {0} ¦ Unsupported photo format. Allowed: {0} ¦ Nicht unterstütztes Fotoformat. Erlaubt: {0} ¦ Nepodporovaný formát fotky. Povolené: {0} ¦ Nieobsługiwany format zdjęcia. Dozwolone: {0}
+Soubor není platný obrázek ¦ The file is not a valid image ¦ Die Datei ist kein gültiges Bild ¦ Súbor nie je platný obrázok ¦ Plik nie jest prawidłowym obrazem
+
+# ── Okénko o lektorovi ──
+O lektorovi ¦ About the lecturer ¦ Über die Kursleitung ¦ O lektorovi ¦ O prowadzącym
+Lektor zatím o sobě nic nenapsal. ¦ The lecturer hasn't written anything about themselves yet. ¦ Die Kursleitung hat noch nichts über sich geschrieben. ¦ Lektor zatiaľ o sebe nič nenapísal. ¦ Prowadzący nic jeszcze o sobie nie napisał.
+
+# ── Dashboard: přehled a stránka kurzu ──
+Údaje o kurzu ¦ Course details ¦ Kursdetails ¦ Údaje o kurze ¦ Dane kursu
+Po vytvoření kurzu do něj můžete přidat materiály a kvízy. ¦ After you create the course, you can add materials and quizzes to it. ¦ Nach dem Erstellen des Kurses können Sie Materialien und Quizze hinzufügen. ¦ Po vytvorení kurzu do neho môžete pridať materiály a kvízy. ¦ Po utworzeniu kursu możesz dodać do niego materiały i quizy.
+Změny byly uloženy. ¦ Changes saved. ¦ Änderungen gespeichert. ¦ Zmeny boli uložené. ¦ Zmiany zostały zapisane.
+
+# ── Okno úprav kurzu ──
+Materiály ¦ Materials ¦ Materialien ¦ Materiály ¦ Materiały
+Informační kanál ¦ Information feed ¦ Infokanal ¦ Informačný kanál ¦ Kanał informacyjny
+Údaje o kurzu může upravovat jen jeho autor. ¦ Only the author can edit the course details. ¦ Die Kursdaten kann nur der Autor bearbeiten. ¦ Údaje o kurze môže upravovať iba jeho autor. ¦ Dane kursu może edytować tylko jego autor.
+
+Zatím nemáte žádné vlastní kurzy. ¦ You don't have any courses of your own yet. ¦ Sie haben noch keine eigenen Kurse. ¦ Zatiaľ nemáte žiadne vlastné kurzy. ¦ Nie masz jeszcze własnych kursów.
 
 # ── Obecné vzory ──
 {0}. {1} ¦ {0}. {1} ¦ {0}. {1} ¦ {0}. {1} ¦ {0}. {1}

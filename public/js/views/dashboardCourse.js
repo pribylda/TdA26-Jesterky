@@ -1,15 +1,47 @@
 /* ══════════════════════════════════════════
-   views/dashboardCourse.js – správa studijních
-   materiálů jednoho kurzu (lektor)
+   views/dashboardCourse.js – okno úprav jednoho kurzu (lektor)
+   Otevře se nad seznamem kurzů v dashboardu. Karty: Údaje o kurzu,
+   Materiály, Kvízy (včetně přidání nového kvízu), Informační kanál.
+   Adresa /dashboard/courses/:uuid otevře dashboard s tímto oknem.
    ══════════════════════════════════════════ */
 
-async function viewDashboardCourse(uuid) {
-  // Ověř přihlášení (server nepřihlášeného přesměruje také, tohle hlídá SPA navigaci)
-  let me;
-  try { me = await (await api('/api/me')).json(); } catch { me = {}; }
-  if (!me.loggedIn) { history.replaceState({}, '', '/login'); render(); return; }
+/** Odkaz z routeru: dashboard + otevřené okno úprav. */
+function viewDashboardCourse(uuid) { viewDashboard(uuid); }
 
-  $('#app').innerHTML = `<div class="section"><div class="empty">Načítám kurz…</div></div>`;
+/** Zavře okno úprav (jen DOM, bez navigace). */
+function removeCourseModal() {
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.remove());
+  document.body.classList.remove('modal-open');
+  document.removeEventListener('keydown', courseModalKey);
+}
+function courseModalKey(e) { if (e.key === 'Escape') closeCourseModal(); }
+
+/** Zavře okno a vrátí adresu na seznam kurzů. */
+function closeCourseModal() {
+  removeCourseModal();
+  if (location.pathname !== '/dashboard') {
+    history.pushState({}, '', '/dashboard');
+    if (typeof dashReload === 'function') dashReload();
+  }
+}
+
+async function openCourseModal(uuid, me) {
+  removeCourseModal();
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top">
+        <h2 id="modal-title" class="modal-title">Načítám kurz…</h2>
+        <button type="button" class="modal-close" data-close aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-body"><div class="empty">Načítám kurz…</div></div>
+    </div>`;
+  document.body.appendChild(modal);
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', courseModalKey);
+  modal.addEventListener('mousedown', e => { if (e.target === modal) closeCourseModal(); });
+  modal.querySelector('[data-close]').onclick = closeCourseModal;
 
   const base = '/api/courses/' + encodeURIComponent(uuid);
   let course;
@@ -18,19 +50,16 @@ async function viewDashboardCourse(uuid) {
     if (!r.ok) throw new Error();
     course = await r.json();
   } catch {
-    $('#app').innerHTML = `
-      <div class="section">
-        <a class="back-link" href="/dashboard" data-link>&larr; Zpět na správu kurzů</a>
-        <h2 style="margin-top:1rem">Kurz nenalezen</h2>
-      </div>`;
+    modal.querySelector('#modal-title').textContent = 'Kurz nenalezen';
+    modal.querySelector('.modal-body').innerHTML = '<div class="empty">Kurz nenalezen.</div>';
     return;
   }
 
   const isAuthor = (course.authorId && course.authorId === me.uuid) || (course.teacher === me.username);
 
   const authorBanner = isAuthor ? '' : `
-    <div class="card" style="margin-bottom:1.5rem;background:#fff8e1;border:1px solid #ffe082">
-      <p style="margin:0;color:#f57f17">
+    <div class="card" style="margin-bottom:1rem;background:var(--blue-tint);border:1px solid var(--blue-line)">
+      <p style="margin:0;color:var(--blue)">
         ⚠️ <strong>Tento kurz vytvořil lektor ${esc(course.teacher || 'jiný lektor')}.</strong>
         Materiály, kvízy a příspěvky může přidávat, upravovat a mazat pouze autor kurzu.
       </p>
@@ -58,38 +87,60 @@ async function viewDashboardCourse(uuid) {
           <input id="m-url" class="form-input" type="url" placeholder="https://…" maxlength="2048">
         </div>
 
-        <p id="mat-err" style="color:#c0392b;font-size:.9rem;min-height:1.2em"></p>
+        <p id="mat-err" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
         <div style="display:flex;gap:.5rem">
           <button class="btn-blue" id="mat-save" type="submit">+ Přidat materiál</button>
           <button class="btn-blue" id="mat-cancel" type="button"
-                  style="display:none;background:#777">Zrušit úpravu</button>
+                  style="display:none;background:var(--text-muted)">Zrušit úpravu</button>
         </div>
       </form>` : '';
 
-  $('#app').innerHTML = `
-    <div class="section">
-      <a class="back-link" href="/dashboard" data-link>&larr; Zpět na správu kurzů</a>
-      <h2 class="section-title" style="margin-top:1rem">
-        <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
-        ${esc(course.name)} – materiály a kvízy
-      </h2>
-      <p class="section-subtitle">${isAuthor ? 'Přidávejte soubory, odkazy a kvízy, upravujte je nebo mažte.' : 'Prohlížení materiálů a kvízů kurzu.'}
-        Studenti je uvidí v detailu kurzu (nejnovější nahoře).</p>
+  const mt = modal.querySelector('#modal-title');
+  mt.textContent = course.name;
+  mt.setAttribute('translate', 'no');   // název kurzu se nepřekládá
+  modal.querySelector('.modal-body').innerHTML = `
+    ${authorBanner}
+    <div class="modal-tabs" role="tablist">
+      <button type="button" class="modal-tab active" role="tab" data-tab="info">Údaje o kurzu</button>
+      <button type="button" class="modal-tab" role="tab" data-tab="mat">Materiály</button>
+      <button type="button" class="modal-tab" role="tab" data-tab="quiz">Kvízy</button>
+      <button type="button" class="modal-tab" role="tab" data-tab="feed">Informační kanál</button>
+    </div>
 
-      ${authorBanner}
+    <div class="modal-pane" data-pane="info">
+      ${isAuthor ? courseFormHtml(me, course)
+                 : '<p class="section-subtitle">Údaje o kurzu může upravovat jen jeho autor.</p>'}
+    </div>
+    <div class="modal-pane" data-pane="mat" hidden>
       ${formHtml}
-
       <div id="mat-list"><div class="empty">Načítám…</div></div>
-
-      <div id="quiz-admin" style="margin-top:2.5rem"></div>
-
-      <h3 class="materials-title">
-        <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">
-        Informační kanál kurzu
-      </h3>
+    </div>
+    <div class="modal-pane" data-pane="quiz" hidden>
+      <div id="quiz-admin"></div>
+    </div>
+    <div class="modal-pane" data-pane="feed" hidden>
       <p class="section-subtitle">Příspěvky vidí účastníci okamžitě. Nový materiál a kvíz se do kanálu přidají automaticky.</p>
       <div id="feed-admin"></div>
     </div>`;
+
+  // Přepínání karet
+  const showTab = name => {
+    modal.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    modal.querySelectorAll('.modal-pane').forEach(p => { p.hidden = p.dataset.pane !== name; });
+  };
+  modal.querySelector('.modal-tabs').onclick = e => {
+    const t = e.target.closest('[data-tab]');
+    if (t) showTab(t.dataset.tab);
+  };
+
+  // Údaje o kurzu: po uložení se okno znovu načte (nový název v titulku) a obnoví se seznam za ním.
+  if (isAuthor) {
+    bindCourseForm(course, () => {
+      courseFormFlash = 'Změny byly uloženy.';
+      if (typeof dashReload === 'function') dashReload();
+      openCourseModal(uuid, me);
+    });
+  }
 
   let materials = [];
   let editing = null; // upravovaný materiál

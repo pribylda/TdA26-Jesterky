@@ -34,7 +34,7 @@ const FAQ = [
       },
       {
         q: 'Na jakých zařízeních a v jakých prohlížečích web funguje?',
-        a: `<p>Web je responzivní a ověřený v Chromu na telefonu (šířka 375 px), tabletu (768 px) i počítači (1366 px). Na malých displejích se navigace zmenšuje a tlačítka se zalamují pod text, takže se nemusíte posouvat do stran.</p>
+        a: `<p>Web je responzivní a ověřený v Chromu na telefonu (šířka 375 px), tabletu (768 px) i počítači (1366 px). Na úzkých displejích (do 768 px) se navigace změní na tlačítko <strong>menu (☰)</strong>, které rozbalí odkazy pod lištou, a filtry na stránce Kurzy se zobrazí nad výpisem, takže se nemusíte posouvat do stran.</p>
             <p>Používá se moderní JavaScript bez doplňků, proto doporučujeme aktuální verzi Chromu, Edge, Firefoxu nebo Safari.</p>`,
       },
     ],
@@ -44,16 +44,17 @@ const FAQ = [
     items: [
       {
         q: 'Jak najdu konkrétní kurz?',
-        a: `<p>Na stránce <a href="/courses" data-link>Kurzy</a> můžete kurzy hledat a zpřesňovat:</p>
+        a: `<p>Na stránce <a href="/courses" data-link>Kurzy</a> je vlevo panel <strong>Filtry</strong> (na telefonu nad výpisem):</p>
             <ul>
+              <li><strong>Jen otevřené kurzy</strong> a <strong>Jen oblíbené</strong> – dvě rychlá zaškrtávací políčka úplně nahoře.</li>
               <li><strong>Hledání</strong> podle názvu kurzu.</li>
-              <li><strong>Předmět</strong> – např. Informatika, Design nebo Matematika.</li>
-              <li><strong>Lektor</strong> – zobrazí jen kurzy vybraného lektora.</li>
+              <li><strong>Předmět</strong> – Informatika, Matematika, Fyzika, Chemie, Biologie, Design, Jazyky, Dějepis, Zeměpis, Ekonomie nebo Jiné. Nabídka je pevně daná, takže je stejná ve všech jazycích webu.</li>
               <li><strong>Obtížnost</strong> – od úrovně Začátečník po Extrémní.</li>
-              <li><strong>Stav</strong> – aktivní nebo uzavřené kurzy.</li>
-              <li><strong>Řazení</strong> – například podle termínu uzavření.</li>
+              <li><strong>Jazyk</strong> kurzu.</li>
+              <li><strong>Kantor</strong> – zobrazí jen kurzy vybraného lektora.</li>
             </ul>
-            <p>Filtry můžete libovolně kombinovat a výsledky se aktualizují hned.</p>`,
+            <p>V každé skupině můžete zaškrtnout <strong>víc možností najednou</strong> (například Informatika i Design). Možnosti ze stejné skupiny se sčítají („nebo“), různé skupiny se kombinují („a zároveň“). Číslo u možnosti říká, kolik kurzů obsahuje.</p>
+            <p>Nad výpisem najdete počet nalezených kurzů, <strong>řazení</strong> (například podle termínu uzavření) a přepínač mřížky a seznamu. Zapnuté filtry se zobrazují jako štítky <em>Aktivní filtry</em>; každý lze jedním kliknutím odebrat a <strong>Vymazat vše</strong> zruší všechny. Výsledky se aktualizují hned.</p>`,
       },
       {
         q: 'Co znamenají štítky obtížnosti?',
@@ -88,7 +89,7 @@ const FAQ = [
       },
       {
         q: 'Co když kurz, který hledám, nevidím?',
-        a: `<p>Zkontrolujte, zda nemáte zapnutý některý z filtrů (předmět, lektor, obtížnost, stav). Zkuste je vymazat nebo změnit hledaný výraz. Pokud kurz stále chybí, lektor ho možná ještě nezveřejnil, nebo byl smazán.</p>`,
+        a: `<p>Podívejte se na řádek <strong>Aktivní filtry</strong> nad výpisem – možná máte zapnutý některý z filtrů (předmět, jazyk, obtížnost, kantor, „Jen otevřené kurzy“ nebo „Jen oblíbené“). Odeberte ho kliknutím na štítek nebo použijte <strong>Vymazat vše</strong> v horní části panelu filtrů. Pokud kurz stále chybí, lektor ho možná ještě nezveřejnil, nebo byl smazán.</p>`,
       },
     ],
   },
@@ -218,7 +219,7 @@ const FAQ = [
       },
       {
         q: 'Kde najdu své oblíbené kurzy?',
-        a: `<p>Na stránce <a href="/courses" data-link>Kurzy</a> klikněte na tlačítko <strong>♡ Jen oblíbené</strong> v panelu filtrů. Zobrazí se pouze kurzy, které jste si označili. Tlačítko lze kombinovat s ostatními filtry, například můžete hledat jen mezi oblíbenými kurzy s obtížností Lehká. Dalším kliknutím se vrátíte ke všem kurzům.</p>
+        a: `<p>Na stránce <a href="/courses" data-link>Kurzy</a> zaškrtněte <strong>Jen oblíbené</strong> úplně nahoře v panelu filtrů. Zobrazí se pouze kurzy, které jste si označili. Volbu lze kombinovat s ostatními filtry, například můžete hledat jen mezi oblíbenými kurzy s obtížností Lehká. Dalším kliknutím se vrátíte ke všem kurzům.</p>
             <p>Když kurz v tomto režimu odeberete z oblíbených, ze seznamu zmizí hned.</p>`,
       },
       {
@@ -279,8 +280,18 @@ const FAQ = [
     items: [
       {
         q: 'Jak se jako lektor přihlásím?',
-        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se</a> a zadejte uživatelské jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong> a tlačítko <strong>Odhlásit</strong>.</p>
+        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se</a> a zadejte uživatelské jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong>, tlačítko <strong>Odhlásit</strong> a úplně vpravo kulatá <strong>profilová fotka</strong>, která vede na váš profil.</p>
             <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte se</a>. Výchozí lektorský účet testovací instalace najdete v souboru <code>README.md</code> projektu.</p>`,
+      },
+      {
+        q: 'Jak si upravím svůj profil?',
+        a: `<p>Klikněte v liště vpravo na svou kulatou <strong>profilovou fotku</strong> (pokud žádnou nemáte, zobrazí se místo ní písmena). Otevře se stránka <a href="/profile" data-link>Můj profil</a> a tlačítkem <strong>Upravit profil</strong> můžete změnit:</p>
+            <ul>
+              <li><strong>zobrazované jméno</strong> (nejvýše 80 znaků),</li>
+              <li><strong>krátké představení</strong> „o mně“ (nejvýše 1000 znaků),</li>
+              <li><strong>profilovou fotku</strong> (PNG, JPG, GIF nebo WebP, nejvýše 5 MB); fotku lze také odebrat.</li>
+            </ul>
+            <p>Fotka, jméno a představení se zobrazují veřejně v okénku <em>O lektorovi</em> v detailu vašich kurzů. Přihlašovací uživatelské jméno se tím nemění.</p>`,
       },
       {
         q: 'Jak se zaregistruji jako lektor?',
@@ -316,7 +327,7 @@ const FAQ = [
         q: 'Jak vytvořím nový kurz?',
         a: `<ol>
               <li>Přihlaste se a otevřete <strong>Dashboard</strong>.</li>
-              <li>Založte nový kurz a vyplňte všechna povinná pole: <strong>název</strong> (max. 120 znaků), <strong>popisek</strong> (max. 1000 znaků), <strong>předmět</strong> (max. 80 znaků), <strong>obtížnost</strong> a <strong>datum uzavření</strong>.</li>
+              <li>Založte nový kurz a vyplňte všechna povinná pole: <strong>název</strong> (max. 120 znaků), <strong>popisek</strong> (max. 1000 znaků), <strong>předmět</strong> (vybíráte z pevné nabídky: Informatika, Matematika, Fyzika, Chemie, Biologie, Design, Jazyky, Dějepis, Zeměpis, Ekonomie nebo Jiné), <strong>obtížnost</strong> a <strong>datum uzavření</strong>.</li>
               <li>Volitelně nahrajte <strong>náhledový obrázek</strong>. Pokud žádný nezvolíte, použije se výchozí motiv s logem Think different Academy.</li>
               <li>Uložte. Kurz se objeví v katalogu a v jeho informačním kanálu vznikne první událost.</li>
             </ol>

@@ -5,6 +5,8 @@
    ══════════════════════════════════════════ */
 I18N.load(`
 
+Menu ¦ Menu ¦ Menü ¦ Menu ¦ Menu
+
 # ── Navigace, patička, 404 ──
 Domů ¦ Home ¦ Startseite ¦ Domov ¦ Strona główna
 Kurzy ¦ Courses ¦ Kurse ¦ Kurzy ¦ Kursy

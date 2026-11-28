@@ -17,21 +17,22 @@ I18N.addFaq('de', {
       </ol>
       <p>Wenn Sie sich bei Ihrem Niveau nicht sicher sind, beginnen Sie mit einem Kurs der Stufe <em>Anfänger</em> oder <em>Leicht</em>.</p>`],
     ['Auf welchen Geräten und in welchen Browsern funktioniert die Website?',
-     `<p>Die Website ist responsiv und wurde in Chrome auf dem Handy (Breite 375 px), Tablet (768 px) und Computer (1366 px) geprüft. Auf kleinen Displays wird die Navigation kleiner und Schaltflächen rutschen unter den Text, sodass Sie nicht seitwärts scrollen müssen.</p>
-      <p>Es wird modernes JavaScript ohne Zusatzbibliotheken verwendet, daher empfehlen wir eine aktuelle Version von Chrome, Edge, Firefox oder Safari.</p>`],
+     `<p>Die Website ist responsiv und wurde in Chrome auf dem Smartphone (375 px Breite), dem Tablet (768 px) und dem Computer (1366 px) getestet. Auf schmalen Bildschirmen (bis 768 px) wird die Navigation zu einer <strong>Menü-Schaltfläche (☰)</strong>, die die Links unter der Leiste aufklappt, und die Filter auf der Kursseite erscheinen über der Liste, sodass Sie nicht seitwärts scrollen müssen.</p>
+      <p>Es wird modernes JavaScript ohne Zusatzprogramme verwendet, deshalb empfehlen wir eine aktuelle Version von Chrome, Edge, Firefox oder Safari.</p>`],
   ]},
   kurzy: { title: 'Kurse und Suche', items: [
     ['Wie finde ich einen bestimmten Kurs?',
-     `<p>Auf der Seite <a href="/courses" data-link>Kurse</a> können Sie Kurse suchen und eingrenzen:</p>
+     `<p>Auf der Seite <a href="/courses" data-link>Kurse</a> finden Sie links das Panel <strong>Filter</strong> (auf dem Smartphone über der Liste):</p>
       <ul>
+        <li><strong>Nur offene Kurse</strong> und <strong>Nur Favoriten</strong> – zwei schnelle Kontrollkästchen ganz oben.</li>
         <li><strong>Suche</strong> nach dem Kursnamen.</li>
-        <li><strong>Fach</strong> – z. B. Informatik, Design oder Mathematik.</li>
-        <li><strong>Lehrkraft</strong> – zeigt nur die Kurse der gewählten Lehrkraft.</li>
-        <li><strong>Schwierigkeitsgrad</strong> – von Anfänger bis Extrem.</li>
-        <li><strong>Status</strong> – aktive oder geschlossene Kurse.</li>
-        <li><strong>Sortierung</strong> – zum Beispiel nach Abschlussdatum.</li>
+        <li><strong>Fach</strong> – Informatik, Mathematik, Physik, Chemie, Biologie, Design, Sprachen, Geschichte, Geografie, Wirtschaft oder Sonstiges. Die Auswahl ist fest vorgegeben und daher in allen Sprachen der Website gleich.</li>
+        <li><strong>Schwierigkeit</strong> – von Anfänger bis Extrem.</li>
+        <li><strong>Sprache</strong> des Kurses.</li>
+        <li><strong>Lehrkraft</strong> – zeigt nur die Kurse der gewählten Kursleitung.</li>
       </ul>
-      <p>Die Filter lassen sich beliebig kombinieren und die Ergebnisse aktualisieren sich sofort.</p>`],
+      <p>In jeder Gruppe können Sie <strong>mehrere Optionen gleichzeitig</strong> ankreuzen (zum Beispiel Informatik und Design). Optionen derselben Gruppe werden addiert („oder“), verschiedene Gruppen werden kombiniert („und gleichzeitig“). Die Zahl neben einer Option zeigt, wie viele Kurse sie enthält.</p>
+      <p>Über der Liste sehen Sie die Zahl der gefundenen Kurse, die <strong>Sortierung</strong> (zum Beispiel nach Schlusstermin) und den Umschalter zwischen Raster und Liste. Aktive Filter erscheinen als Etiketten unter <em>Aktive Filter</em>; jedes lässt sich mit einem Klick entfernen und <strong>Alle zurücksetzen</strong> entfernt alle. Die Ergebnisse aktualisieren sich sofort.</p>`],
     ['Was bedeuten die Schwierigkeitsstufen?',
      `<p>Jeder Kurs kann eine von fünf Schwierigkeitsstufen haben, gekennzeichnet durch ein Symbol und einen Namen:</p>
       <ul>
@@ -56,7 +57,7 @@ I18N.addFaq('de', {
     ['Warum sehe ich auf der Startseite nur einige Kurse?',
      `<p>Die Startseite zeigt nur die sechs neuesten Kurse als Kostprobe. Das vollständige Angebot samt Filtern finden Sie im Bereich <a href="/courses" data-link>Kurse</a>.</p>`],
     ['Was, wenn ich den gesuchten Kurs nicht sehe?',
-     `<p>Prüfen Sie, ob einer der Filter (Fach, Lehrkraft, Schwierigkeitsgrad, Status) eingeschaltet ist. Versuchen Sie, sie zurückzusetzen oder den Suchbegriff zu ändern. Fehlt der Kurs weiterhin, hat die Kursleitung ihn vielleicht noch nicht veröffentlicht oder er wurde gelöscht.</p>`],
+     `<p>Sehen Sie sich die Zeile <strong>Aktive Filter</strong> über der Liste an – vielleicht ist einer der Filter eingeschaltet (Fach, Sprache, Schwierigkeit, Lehrkraft, „Nur offene Kurse“ oder „Nur Favoriten“). Entfernen Sie ihn per Klick auf das Etikett oder nutzen Sie <strong>Alle zurücksetzen</strong> oben im Filterpanel. Fehlt der Kurs weiterhin, hat die Kursleitung ihn vielleicht noch nicht veröffentlicht, oder er wurde gelöscht.</p>`],
   ]},
   materialy: { title: 'Lernmaterialien', items: [
     ['Welche Arten von Lernmaterialien finde ich in den Kursen?',
@@ -136,7 +137,7 @@ I18N.addFaq('de', {
      `<p>Klicken Sie auf das Herz <strong>♡</strong>. Sie finden es in der linken oberen Ecke der Vorschau jedes Kurses (auf der Startseite und im Katalog) sowie auf der Kursseite unter dem Namen, wo es die Beschriftung „Zu Favoriten hinzufügen“ trägt. Nach dem Klick füllt sich das Herz (<strong>♥</strong>) und der Kurs ist gespeichert. Mit einem weiteren Klick entfernen Sie ihn wieder aus den Favoriten.</p>
       <p>Auch einen geschlossenen Kurs können Sie zu den Favoriten hinzufügen und dafür müssen Sie sich nicht anmelden.</p>`],
     ['Wo finde ich meine Lieblingskurse?',
-     `<p>Klicken Sie auf der Seite <a href="/courses" data-link>Kurse</a> in der Filterleiste auf die Schaltfläche <strong>♡ Nur Favoriten</strong>. Es werden nur die Kurse angezeigt, die Sie markiert haben. Die Schaltfläche lässt sich mit den anderen Filtern kombinieren, Sie können zum Beispiel nur unter den Lieblingskursen mit dem Schwierigkeitsgrad Leicht suchen. Mit einem weiteren Klick kehren Sie zu allen Kursen zurück.</p>
+     `<p>Auf der Seite <a href="/courses" data-link>Kurse</a> kreuzen Sie ganz oben im Filterpanel <strong>Nur Favoriten</strong> an. Es werden nur die Kurse angezeigt, die Sie markiert haben. Die Option lässt sich mit anderen Filtern kombinieren, zum Beispiel können Sie nur unter Ihren Lieblingskursen mit der Schwierigkeit Leicht suchen. Mit einem weiteren Klick kehren Sie zu allen Kursen zurück.</p>
       <p>Wenn Sie in diesem Modus einen Kurs aus den Favoriten entfernen, verschwindet er sofort aus der Liste.</p>`],
     ['Warum werden meine Favoriten auf einem anderen Gerät oder in einem anderen Browser nicht angezeigt?',
      `<p>Das Portal hat keine Benutzerkonten, daher werden Lieblingskurse <strong>direkt in Ihrem Browser</strong> (im Speicher localStorage) abgelegt und nicht an den Server gesendet. Die Folgen:</p>
@@ -176,8 +177,16 @@ I18N.addFaq('de', {
   ]},
   lektori: { title: 'Für die Kursleitung', items: [
     ['Wie melde ich mich als Kursleitung an?',
-     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Anmelden</a> und geben Sie Benutzername und Passwort des Kontos der Kursleitung ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong> und die Schaltfläche <strong>Abmelden</strong>.</p>
-      <p>Kein Konto? <a href="/register" data-link>Registrieren Sie sich</a>. Das Standardkonto der Kursleitung der Testinstallation finden Sie in der Datei <code>README.md</code> des Projekts.</p>`],
+     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Anmelden</a> und geben Sie Benutzername und Passwort eines Kursleitungskontos ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong>, die Schaltfläche <strong>Abmelden</strong> und ganz rechts ein rundes <strong>Profilbild</strong>, das zu Ihrem Profil führt.</p>
+      <p>Noch kein Konto? <a href="/register" data-link>Registrieren Sie sich</a>. Das Standardkonto der Testinstallation finden Sie in der Datei <code>README.md</code> des Projekts.</p>`],
+    ['Wie bearbeite ich mein Profil?',
+     `<p>Klicken Sie rechts in der Leiste auf Ihr rundes <strong>Profilbild</strong> (haben Sie keines, werden stattdessen Buchstaben angezeigt). Es öffnet sich die Seite <a href="/profile" data-link>Mein Profil</a> und mit der Schaltfläche <strong>Profil bearbeiten</strong> können Sie ändern:</p>
+      <ul>
+        <li>den <strong>Anzeigenamen</strong> (höchstens 80 Zeichen),</li>
+        <li>die kurze Vorstellung <strong>„Über mich“</strong> (höchstens 1000 Zeichen),</li>
+        <li>das <strong>Profilbild</strong> (PNG, JPG, GIF oder WebP, höchstens 5 MB); das Bild lässt sich auch entfernen.</li>
+      </ul>
+      <p>Bild, Name und Vorstellung werden öffentlich im Feld <em>Über die Kursleitung</em> auf der Seite Ihrer Kurse angezeigt. Ihr Anmelde-Benutzername ändert sich dadurch nicht.</p>`],
     ['Wie registriere ich mich als Kursleitung?',
      `<ol>
         <li>Klicken Sie auf der Seite <a href="/login" data-link>Anmeldung</a> auf <strong>Registrieren Sie sich</strong> (oder öffnen Sie direkt die <a href="/register" data-link>Registrierung</a>).</li>
@@ -203,11 +212,11 @@ I18N.addFaq('de', {
     ['Wie erstelle ich einen neuen Kurs?',
      `<ol>
         <li>Melden Sie sich an und öffnen Sie das <strong>Dashboard</strong>.</li>
-        <li>Legen Sie einen neuen Kurs an und füllen Sie alle Pflichtfelder aus: <strong>Name</strong> (max. 120 Zeichen), <strong>Beschreibung</strong> (max. 1000 Zeichen), <strong>Fach</strong> (max. 80 Zeichen), <strong>Schwierigkeitsgrad</strong> und <strong>Abschlussdatum</strong>.</li>
+        <li>Legen Sie einen neuen Kurs an und füllen Sie alle Pflichtfelder aus: <strong>Name</strong> (max. 120 Zeichen), <strong>Beschreibung</strong> (max. 1000 Zeichen), <strong>Fach</strong> (Auswahl aus einer festen Liste: Informatik, Mathematik, Physik, Chemie, Biologie, Design, Sprachen, Geschichte, Geografie, Wirtschaft oder Sonstiges), <strong>Schwierigkeit</strong> und <strong>Schlusstermin</strong>.</li>
         <li>Optional laden Sie ein <strong>Vorschaubild</strong> hoch. Wählen Sie keines, wird das Standardmotiv mit dem Logo der Think different Academy verwendet.</li>
-        <li>Speichern Sie. Der Kurs erscheint im Katalog und in seinem Infokanal entsteht das erste Ereignis.</li>
+        <li>Speichern. Der Kurs erscheint im Katalog und im Infokanal entsteht das erste Ereignis.</li>
       </ol>
-      <p>Der Name der Kursleitung wird automatisch aus der Anmeldung in den Kurs eingetragen, Sie müssen ihn nicht ausfüllen.</p>`],
+      <p>Der Name der Kursleitung wird automatisch aus Ihrer Anmeldung eingetragen, Sie müssen ihn nicht ausfüllen.</p>`],
     ['Kann ich Kurse anderer Kursleitungen bearbeiten oder löschen?',
      `<p>Nein. Jede Kursleitung verwaltet <strong>nur ihre eigenen Kurse</strong> einschließlich deren Materialien, Quizze und Beiträge. Einen fremden Kurs kann sie wie jeder Besucher ansehen.</p>`],
     ['Was passiert mit Materialien und Quizzen, wenn ich einen Kurs lösche?',

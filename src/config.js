@@ -61,9 +61,15 @@ module.exports = {
   REVIEW_AUTHOR_MAX: 40,
   REVIEW_TEXT_MAX: 1000,
   REVIEW_MAX_PER_MINUTE: 5,             // ochrana proti spamu z jedné adresy
+  // Profil lektora
+  PROFILE_NAME_MAX: 80,
+  PROFILE_BIO_MAX: 1000,
+  AVATAR_MAX_BYTES: 5 * 1024 * 1024,    // max. 5 MB na profilovou fotku
   COURSE_NAME_MAX: 120,
   COURSE_DESCRIPTION_MAX: 1000,
   COURSE_SUBJECT_MAX: 80,
+  // Předdefinované předměty (česky = klíč uložený v databázi; překládá se na klientovi, viz strings.subjects.js)
+  COURSE_SUBJECTS: ['Informatika', 'Matematika', 'Fyzika', 'Chemie', 'Biologie', 'Design', 'Jazyky', 'Dějepis', 'Zeměpis', 'Ekonomie', 'Jiné'],
   COURSE_TEACHER_MAX: 80,
   // Povolené hodnoty obtížnosti (prázdný řetězec = nevyplněno)
   COURSE_DIFFICULTIES: ['', 'beginner', 'easy', 'medium', 'hard', 'extreme'],

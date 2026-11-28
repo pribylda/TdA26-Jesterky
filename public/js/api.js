@@ -16,6 +16,11 @@ function api(url, opt = {}) {
   });
 }
 
+/* ── Předdefinované předměty kurzů (shodné s config.COURSE_SUBJECTS na serveru).
+   Ukládá se český název; zobrazený text se překládá slovníkem (strings.subjects.js). ── */
+const SUBJECTS = ['Informatika', 'Matematika', 'Fyzika', 'Chemie', 'Biologie', 'Design', 'Jazyky', 'Dějepis', 'Zeměpis', 'Ekonomie', 'Jiné'];
+const subjectOrder = s => { const i = SUBJECTS.indexOf(s); return i < 0 ? SUBJECTS.length : i; };
+
 /** Ošetří text před vložením do HTML (ochrana proti XSS) */
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, ch =>
@@ -233,6 +238,25 @@ document.addEventListener('click', e => {
 });
 
 
+/* ── Profil lektora: avatar ── */
+
+/** Iniciály pro avatar bez fotky („Jan Novák“ → JN). */
+function initials(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  const s = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0].slice(0, 2);
+  return s.toUpperCase();
+}
+
+/** Kulatý avatar: profilová fotka, jinak iniciály. size: '' | 'sm' | 'xl'. */
+function avatarHtml(p, size = '') {
+  const cls = 'avatar' + (size ? ' avatar-' + size : '');
+  return p && p.avatarUrl
+    ? `<span class="${cls}"><img src="${esc(p.avatarUrl)}" alt="" loading="lazy"></span>`
+    : `<span class="${cls}" aria-hidden="true" translate="no">${esc(initials(p && (p.displayName || p.username)))}</span>`;
+}
+
+
 /* ── Hodnocení hvězdičkami ── */
 
 /** Hvězdičky pro zobrazení (value 0–5, může být desetinné); text pro čtečky obsahuje číselnou hodnotu. */
@@ -249,4 +273,74 @@ function ratingBadge(c) {
     return `<span class="tag-rating tag-rating-empty"><span aria-hidden="true">☆</span> Bez hodnocení</span>`;
   }
   return `<span class="tag-rating" title="${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}">★ ${I18N.decimal(c.ratingAverage)} <small>(${c.reviewsCount})</small></span>`;
+}
+
+/* ══════════════════════════════════════════
+   Redesign – sdílená karta kurzu a animace
+   ══════════════════════════════════════════ */
+
+/** Respektuje nastavení „omezit pohyb“ v systému. */
+const prefersReducedMotion = () =>
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Karta kurzu (domů i katalog) – čistý, kompaktní design.
+ * Obrázek + obtížnost nahoře, pak předmět/jazyk, název, popis a dvě klíčové informace.
+ * Lektor je jen drobná řádka dole.
+ */
+function courseCardHtml(c, i = 0) {
+  const lang   = getCourseLang(c.language);
+  const rating = c.reviewsCount
+    ? `<span class="cc-rating">★ ${I18N.decimal(c.ratingAverage)} <small>(${c.reviewsCount})</small></span>`
+    : `<span class="cc-rating cc-rating-empty"><span aria-hidden="true">☆</span> Bez hodnocení</span>`;
+  return `
+    <article class="card course-card reveal" style="--i:${Math.min(i, 8)}" data-href="/courses/${esc(c.uuid)}">
+      <div class="cc-media">
+        ${courseThumbHtml(c)}
+        <span class="cc-diff">${diffBadge(c.difficulty)}</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-eyebrow">
+          ${c.subject ? `<span class="cc-subject">${esc(c.subject)}</span>` : '<span></span>'}
+          ${lang ? `<span class="cc-lang" translate="no" title="${esc(lang.name)}">${esc(lang.label)}</span>` : ''}
+        </div>
+        <h3 translate="no">${esc(c.name)}</h3>
+        <p${c.description ? ' translate="no"' : ''}>${esc(c.description) || 'Bez popisu.'}</p>
+        <div class="cc-facts">
+          ${courseStatusBadge(c.closedAt)}
+          ${rating}
+        </div>
+        <div class="cc-foot">
+          <span class="card-teacher">${c.teacher ? `Lektor <b translate="no">${esc(c.teacher)}</b>` : ''}</span>
+          <a class="cc-go" href="/courses/${esc(c.uuid)}" data-link aria-label="Otevřít kurz">&rarr;</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+/** Plynulé odkrytí prvků `.reveal` při scrollu (bez animace při omezeném pohybu). */
+function observeReveal(root = document) {
+  const els = root.querySelectorAll('.reveal:not(.in)');
+  if (!els.length) return;
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+/** Číslo, které se při zobrazení „dopočítá“ z nuly. */
+function countUp(el, target, ms = 900) {
+  if (!el) return;
+  if (prefersReducedMotion() || target < 2) { el.textContent = target; return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / ms);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1 && document.body.contains(el)) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
