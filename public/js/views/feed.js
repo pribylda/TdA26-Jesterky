@@ -95,7 +95,7 @@ function feedItemHtml(p, admin, editing, isNew) {
         <button class="btn-blue" data-save>Uložit změny</button>
         <button class="btn-blue btn-grey" data-cancel>Zrušit</button>
       </div>`
-    : `<p class="feed-text">${esc(p.message)}</p>`;
+    : `<p class="feed-text"${system ? '' : ' translate="no"'}>${esc(p.message)}</p>`;
 
   const actions = admin && !isEditing ? `
       <span class="actions">
@@ -193,6 +193,52 @@ async function mountFeed(el, courseId, { admin = false } = {}) {
     }
   };
 
+  // ── Lektor: přidání a úprava příspěvku ──
+  const form = admin ? el.querySelector('[data-form]') : null;
+  const formErr = admin ? el.querySelector('[data-form-err]') : null;
+
+  async function submitPost() {
+    if (!form) return true;
+    const ta = form.querySelector('textarea'), btn = form.querySelector('button');
+    const message = ta.value.trim();
+    formErr.textContent = '';
+    if (!message) { formErr.textContent = 'Napište text příspěvku.'; return false; }
+    btn.disabled = true;
+    try {
+      const r = await api(base, { method: 'POST', body: { message } });
+      if (r.status === 401) { go('/login'); return false; }
+      if (!r.ok) { formErr.textContent = await apiError(r, 'Příspěvek se nepodařilo uložit.'); return false; }
+      ta.value = '';
+      upsert(await r.json(), false);
+      return true;
+    } catch { formErr.textContent = 'Server není dostupný, zkuste to znovu.'; return false; }
+    finally { btn.disabled = false; }
+  }
+
+  async function saveEdit() {
+    if (!editing) return true;
+    const message = (editing.draft || '').trim();
+    if (!message) { editing.err = 'Příspěvek nesmí být prázdný.'; draw(); return false; }
+    try {
+      const r = await api(`${base}/${encodeURIComponent(editing.uuid)}`, { method: 'PUT', body: { message } });
+      if (r.status === 401) { go('/login'); return false; }
+      if (!r.ok) { editing.err = await apiError(r, 'Úprava se nezdařila.'); draw(); return false; }
+      editing = null;
+      upsert(await r.json(), false);
+      return true;
+    } catch { editing.err = 'Server není dostupný, zkuste to znovu.'; draw(); return false; }
+  }
+
+  el._feedCtrl = {
+    hasPending: () => !!(admin && (editing || (form && form.querySelector('textarea').value.trim()))),
+    savePending: async () => {
+      if (!admin) return true;
+      if (editing && !(await saveEdit())) return false;
+      if (form && form.querySelector('textarea').value.trim()) return submitPost();
+      return true;
+    },
+  };
+
   await reload();
 
   // ── SSE ──
@@ -216,25 +262,7 @@ async function mountFeed(el, courseId, { admin = false } = {}) {
 
   if (!admin) return;
 
-  // ── Lektor: přidání příspěvku ──
-  const form = el.querySelector('[data-form]');
-  const formErr = el.querySelector('[data-form-err]');
-  form.onsubmit = async e => {
-    e.preventDefault();
-    const ta = form.querySelector('textarea'), btn = form.querySelector('button');
-    const message = ta.value.trim();
-    formErr.textContent = '';
-    if (!message) { formErr.textContent = 'Napište text příspěvku.'; return; }
-    btn.disabled = true;
-    try {
-      const r = await api(base, { method: 'POST', body: { message } });
-      if (r.status === 401) return go('/login');
-      if (!r.ok) { formErr.textContent = await apiError(r, 'Příspěvek se nepodařilo uložit.'); return; }
-      ta.value = '';
-      upsert(await r.json(), false);
-    } catch { formErr.textContent = 'Server není dostupný, zkuste to znovu.'; }
-    finally { btn.disabled = false; }
-  };
+  form.onsubmit = e => { e.preventDefault(); submitPost(); };
 
   // ── Lektor: úprava a mazání (delegované kliky) ──
   listEl.addEventListener('input', e => {
@@ -254,15 +282,7 @@ async function mountFeed(el, courseId, { admin = false } = {}) {
     } else if (e.target.closest('[data-cancel]')) {
       editing = null; draw();
     } else if (e.target.closest('[data-save]')) {
-      const message = (editing.draft || '').trim();
-      if (!message) { editing.err = 'Příspěvek nesmí být prázdný.'; draw(); return; }
-      try {
-        const r = await api(`${base}/${encodeURIComponent(uuid)}`, { method: 'PUT', body: { message } });
-        if (r.status === 401) return go('/login');
-        if (!r.ok) { editing.err = await apiError(r, 'Úprava se nezdařila.'); draw(); return; }
-        editing = null;
-        upsert(await r.json(), false);
-      } catch { editing.err = 'Server není dostupný, zkuste to znovu.'; draw(); }
+      await saveEdit();
     } else if (e.target.closest('[data-del]')) {
       if (!confirm('Opravdu smazat příspěvek?')) return;
       const r = await api(`${base}/${encodeURIComponent(uuid)}`, { method: 'DELETE' });

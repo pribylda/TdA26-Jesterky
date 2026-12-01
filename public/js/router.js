@@ -66,7 +66,7 @@ async function updateNav() {
       };
     } else {
       authEl.innerHTML = `
-        <a class="btn-login" href="/login" data-link>Přihlásit se</a>`;
+        <a class="btn-login" href="/login" data-link>Přihlásit se jako lektor</a>`;
     }
   } catch { /* server nedostupný – necháme výchozí stav */ }
 }

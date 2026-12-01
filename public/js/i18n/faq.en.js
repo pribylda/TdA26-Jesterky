@@ -177,7 +177,7 @@ I18N.addFaq('en', {
   ]},
   lektori: { title: 'For lecturers', items: [
     ['How do I log in as a lecturer?',
-     `<p>Click <a href="/login" data-link>Log in</a> in the top bar and enter the username and password of a lecturer account. After logging in, a <strong>Dashboard</strong> link, a <strong>Log out</strong> button and, at the far right, a round <strong>profile picture</strong> leading to your profile appear in the bar.</p>
+     `<p>Click <a href="/login" data-link>Log in as a lecturer</a> in the top bar and enter the username and password of a lecturer account. After logging in, a <strong>Dashboard</strong> link, a <strong>Log out</strong> button and, at the far right, a round <strong>profile picture</strong> leading to your profile appear in the bar.</p>
       <p>No account? <a href="/register" data-link>Register</a>. The default lecturer account of the test installation can be found in the project's <code>README.md</code> file.</p>`],
     ['How do I edit my profile?',
      `<p>Click your round <strong>profile picture</strong> on the right of the bar (if you have none, letters are shown instead). The <a href="/profile" data-link>My profile</a> page opens and with the <strong>Edit profile</strong> button you can change:</p>

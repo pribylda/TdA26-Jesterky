@@ -177,7 +177,7 @@ I18N.addFaq('pl', {
   ]},
   lektori: { title: 'Dla prowadzących', items: [
     ['Jak zalogować się jako prowadzący?',
-     `<p>Kliknij na górnym pasku <a href="/login" data-link>Zaloguj się</a> i wpisz nazwę użytkownika oraz hasło konta prowadzącego. Po zalogowaniu na pasku pojawi się link <strong>Dashboard</strong>, przycisk <strong>Wyloguj</strong> oraz po prawej stronie okrągłe <strong>zdjęcie profilowe</strong>, które prowadzi do Twojego profilu.</p>
+     `<p>Kliknij na górnym pasku <a href="/login" data-link>Zaloguj się jako prowadzący</a> i wpisz nazwę użytkownika oraz hasło konta prowadzącego. Po zalogowaniu na pasku pojawi się link <strong>Dashboard</strong>, przycisk <strong>Wyloguj</strong> oraz po prawej stronie okrągłe <strong>zdjęcie profilowe</strong>, które prowadzi do Twojego profilu.</p>
       <p>Nie masz konta? <a href="/register" data-link>Zarejestruj się</a>. Domyślne konto prowadzącego instalacji testowej znajdziesz w pliku <code>README.md</code> projektu.</p>`],
     ['Jak edytować swój profil?',
      `<p>Kliknij po prawej stronie paska swoje okrągłe <strong>zdjęcie profilowe</strong> (jeśli go nie masz, zobaczysz litery). Otworzy się strona <a href="/profile" data-link>Mój profil</a>, a przyciskiem <strong>Edytuj profil</strong> możesz zmienić:</p>

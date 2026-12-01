@@ -41,6 +41,7 @@ Otevřít ¦ Open ¦ Öffnen ¦ Otvoriť ¦ Otwórz
 Všechny kurzy ¦ All courses ¦ Alle Kurse ¦ Všetky kurzy ¦ Wszystkie kursy
 Filtrujte a hledejte kurzy podle předmětu, kantora nebo obtížnosti. ¦ Filter and search courses by subject, teacher or difficulty. ¦ Filtern und suchen Sie Kurse nach Fach, Lehrkraft oder Schwierigkeitsgrad. ¦ Filtrujte a vyhľadávajte kurzy podľa predmetu, učiteľa alebo obtiažnosti. ¦ Filtruj i wyszukuj kursy według przedmiotu, nauczyciela lub poziomu trudności.
 Hledat podle názvu… ¦ Search by name… ¦ Nach Namen suchen… ¦ Hľadať podľa názvu… ¦ Szukaj według nazwy…
+Hledat podle názvu ¦ Search by name ¦ Nach Namen suchen ¦ Hľadať podľa názvu ¦ Szukaj według nazwy
 Všechny předměty ¦ All subjects ¦ Alle Fächer ¦ Všetky predmety ¦ Wszystkie przedmioty
 Všichni kantoři ¦ All teachers ¦ Alle Lehrkräfte ¦ Všetci učitelia ¦ Wszyscy nauczyciele
 Jakákoliv obtížnost ¦ Any difficulty ¦ Jede Schwierigkeit ¦ Akákoľvek obtiažnosť ¦ Dowolny poziom trudności
@@ -101,6 +102,7 @@ Kurz je již uzavřen ¦ The course is closed ¦ Der Kurs ist geschlossen ¦ Kur
 Stáhnout ¦ Download ¦ Herunterladen ¦ Stiahnuť ¦ Pobierz
 Odkaz ¦ Link ¦ Link ¦ Odkaz ¦ Link
 Soubor ¦ File ¦ Datei ¦ Súbor ¦ Plik
+SOUBOR ¦ FILE ¦ DATEI ¦ SÚBOR ¦ PLIK
 
 # ── Kvízy (studenti) ──
 K tomuto kurzu zatím nejsou žádné kvízy. ¦ This course has no quizzes yet. ¦ Zu diesem Kurs gibt es noch keine Quizze. ¦ K tomuto kurzu zatiaľ nie sú žiadne kvízy. ¦ Ten kurs nie ma jeszcze żadnych quizów.

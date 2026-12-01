@@ -152,7 +152,6 @@ nav { backdrop-filter: saturate(1.4) blur(8px); background: rgba(255, 255, 255, 
 .filter-select { border-radius: 999px; padding: .4rem 1rem; flex: 0 1 auto; min-width: 0; }
 .more-filters summary { cursor: pointer; font-weight: 700; color: var(--blue); width: max-content; padding: .2rem 0; }
 .more-filters[open] summary { margin-bottom: .6rem; }
-@media (min-width: 900px) { .filter-panel { position: sticky; top: 76px; z-index: 20; } }
 @media (max-width: 640px) { .filter-group { flex-direction: column; gap: .3rem; } .filter-label { padding-top: 0; } }
 
 /* ── Pruhy na konci domovské stránky ── */
@@ -241,18 +240,21 @@ footer img { height: 34px; margin: 0 auto .6rem; display: block; }
   .is-list .cc-media .card-thumb { min-height: 140px; height: 140px; }
 }
 
-/* ── Katalog: filtry vlevo, kurzy vpravo ── */
+/* ── Katalog: filtry vlevo (zůstávají nahoře na začátku stránky), kurzy vpravo ── */
 .section-wide { max-width: 1280px; }
-@media (min-width: 1000px) {
-  .catalog { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 1.6rem; align-items: start; }
-  .catalog .filter-panel { position: sticky; top: 84px; margin: 0; max-height: calc(100vh - 100px); overflow-y: auto; }
+@media (min-width: 769px) {
+  .catalog { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  .catalog .filter-panel { position: static; margin: 0; max-height: none; overflow: visible; }
   .catalog .filter-group { flex-direction: column; gap: .45rem; }
   .catalog .filter-label { min-width: 0; padding-top: 0; }
   .catalog .filter-select { width: 100%; }
   .catalog .courses-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
   .catalog .courses-grid.is-list { grid-template-columns: 1fr; }
 }
-@media (max-width: 999px) { .catalog .filter-panel { margin-bottom: 1.4rem; } }
+@media (min-width: 1000px) {
+  .catalog { grid-template-columns: 290px minmax(0, 1fr); gap: 1.6rem; }
+}
+@media (max-width: 768px) { .catalog .filter-panel { margin-bottom: 1.4rem; } }
 
 /* ══════════════════════════════════════════
    Dlouhá scrollovací úvodní stránka
@@ -269,6 +271,10 @@ footer img { height: 34px; margin: 0 auto .6rem; display: block; }
 .how-track i { display: block; height: 100%; background: var(--blue); transform: scaleY(.25); transform-origin: top; transition: transform .5s var(--ease); }
 .how-steps { list-style: none; }
 .how-step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: .6rem; opacity: .3; transform: translateX(24px) scale(.97); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+@media (min-width: 901px) {
+  .how { padding-top: 4rem; padding-bottom: 2.5rem; }
+  .how-step { min-height: 32vh; padding: 1.25rem 0; }
+}
 .how-step.is-done { opacity: .55; transform: none; }
 .how-step.is-active { opacity: 1; transform: none; }
 .how-num { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-size: 2.4rem; font-weight: 800; background: var(--blue); color: var(--white); box-shadow: 0 0 0 8px var(--blue-tint); transition: background .4s, color .4s, box-shadow .4s; }
@@ -332,6 +338,8 @@ footer img { height: 34px; margin: 0 auto .6rem; display: block; }
 
 /* ── Filtry kurzů: přehledné sekce s počty, přehled aktivních filtrů ── */
 .catalog-main { min-width: 0; }
+.catalog-search { margin-bottom: 1.2rem; }
+.catalog-search .filter-search { background: var(--white); box-shadow: var(--shadow); padding: .75rem 1.1rem; border-radius: 14px; }
 .filter-panel { gap: 0; padding: 1.1rem 1.2rem .6rem; }
 .filter-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .8rem; }
 .filter-head h3 { margin: 0; font-size: 1.25rem; color: var(--blue-dark); }
@@ -377,22 +385,47 @@ footer img { height: 34px; margin: 0 auto .6rem; display: block; }
 }
 .active-tag:hover { background: var(--blue); color: var(--white); }
 .sort-select { padding: .3rem .9rem; font-weight: 600; }
-@media (max-width: 999px) { .filter-section { padding: .6rem 0; } .opt-list { flex-direction: row; flex-wrap: wrap; gap: .4rem; } .opt { width: auto; border: 1.5px solid var(--border); border-radius: 999px; padding: .3rem .8rem; } .opt.is-on, .opt[aria-pressed="true"] { border-color: var(--blue); } }
-@media (max-width: 640px) { .head-tools { flex-wrap: wrap; } .result-count { white-space: nowrap; } }
+@media (max-width: 768px) { .filter-section { padding: .6rem 0; } .opt-list { flex-direction: row; flex-wrap: wrap; gap: .4rem; } .opt { width: auto; border: 1.5px solid var(--border); border-radius: 999px; padding: .3rem .8rem; } .opt.is-on, .opt[aria-pressed="true"] { border-color: var(--blue); } }
+.filter-toggle, .filter-close { display: none; }
+.filter-head-actions { display: flex; align-items: center; gap: .6rem; }
+@media (max-width: 768px) {
+  .head-tools { flex-wrap: wrap; }
+  .result-count { white-space: nowrap; }
+  .filter-toggle {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .32rem .9rem; border-radius: 999px;
+    border: 2px solid var(--blue); background: var(--white); color: var(--blue);
+    font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .filter-toggle[aria-expanded="true"] { background: var(--blue); color: var(--white); }
+  .filter-toggle-icon { display: inline-flex; flex-direction: column; align-items: center; gap: 2.5px; width: 16px; }
+  .filter-toggle-icon i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+  .filter-toggle-icon i:nth-child(1) { width: 16px; }
+  .filter-toggle-icon i:nth-child(2) { width: 11px; }
+  .filter-toggle-icon i:nth-child(3) { width: 6px; }
+  .filter-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.35em; height: 1.35em; padding: 0 .35em; border-radius: 999px;
+    background: var(--blue); color: var(--white); font-size: .8rem; font-weight: 800; line-height: 1;
+  }
+  .filter-toggle[aria-expanded="true"] .filter-badge { background: var(--white); color: var(--blue); }
+  .catalog .filter-panel { display: none; }
+  .catalog .filter-panel.is-open { display: flex; animation: fadeUp .2s var(--ease); }
+  .filter-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border: 1.5px solid var(--border); border-radius: 50%;
+    background: var(--bg); color: var(--black); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .filter-close:hover { border-color: var(--blue); color: var(--blue); }
+}
+@media (prefers-reduced-motion: reduce) { .catalog .filter-panel.is-open { animation: none; } }
 
 /* Vícenásobný výběr: zaškrtávací políčka + rychlé přepínače úplně nahoře */
 .opt-box, .opt.toggle .opt-box { border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: var(--white); font-size: .7rem; line-height: 1; }
 .opt.is-on .opt-box, .opt[aria-pressed="true"] .opt-box { border-color: var(--blue); background: var(--blue); box-shadow: none; }
 .opt.is-on .opt-box::after, .opt[aria-pressed="true"] .opt-box::after { content: '✓'; font-weight: 800; }
-.filter-quick { padding-bottom: .6rem; margin-bottom: .6rem; border-bottom: 1px solid var(--border); }
-.filter-quick .opt { font-weight: 700; }
-.filter-section:first-of-type { margin-top: 0; }
-
-/* Vícenásobný výběr: zaškrtávací políčka + rychlé přepínače úplně nahoře */
-.opt-box, .opt.toggle .opt-box { border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: var(--white); font-size: .7rem; line-height: 1; }
-.opt.is-on .opt-box, .opt[aria-pressed="true"] .opt-box { border-color: var(--blue); background: var(--blue); box-shadow: none; }
-.opt.is-on .opt-box::after, .opt[aria-pressed="true"] .opt-box::after { content: '✓'; font-weight: 800; }
-.filter-quick { padding-bottom: .6rem; margin-bottom: .6rem; border-bottom: 1px solid var(--border); }
+.filter-quick { padding-bottom: .5rem; }
 .filter-quick .opt { font-weight: 700; }
 .filter-section:first-of-type { margin-top: 0; }
 .opt-all .opt-box { display: none; } .opt-all { font-style: normal; }

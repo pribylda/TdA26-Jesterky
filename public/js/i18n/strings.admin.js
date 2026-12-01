@@ -18,6 +18,9 @@ Zvolte obtížnost kurzu * ¦ Choose the course difficulty * ¦ Schwierigkeitsgr
 Jazyk kurzu * ¦ Course language * ¦ Kurssprache * ¦ Jazyk kurzu * ¦ Język kursu *
 Zvolte jazyk kurzu * ¦ Choose the course language * ¦ Kurssprache wählen * ¦ Zvoľte jazyk kurzu * ¦ Wybierz język kursu *
 Datum uzavření kurzu * ¦ Course closing date * ¦ Abschlussdatum des Kurses * ¦ Dátum uzavretia kurzu * ¦ Data zamknięcia kursu *
+dd. mm. rrrr ¦ dd/mm/yyyy ¦ TT.MM.JJJJ ¦ dd. mm. rrrr ¦ dd.mm.rrrr
+Vybrat datum ¦ Select date ¦ Datum wählen ¦ Vybrať dátum ¦ Wybierz datę
+Zadejte prosím platné datum uzavření kurzu. ¦ Please enter a valid course closing date. ¦ Bitte geben Sie ein gültiges Abschlussdatum des Kurses ein. ¦ Zadajte, prosím, platný dátum uzavretia kurzu. ¦ Podaj prawidłową datę zamknięcia kursu.
 Po 30 dnech od uzavření bude kurz automaticky smazán z databáze. ¦ The course will be automatically deleted from the database 30 days after closing. ¦ 30 Tage nach dem Abschluss wird der Kurs automatisch aus der Datenbank gelöscht. ¦ Po 30 dňoch od uzavretia bude kurz automaticky zmazaný z databázy. ¦ Po 30 dniach od zamknięcia kurs zostanie automatycznie usunięty z bazy danych.
 Náhledový obrázek kurzu (nepovinné) ¦ Course preview image (optional) ¦ Vorschaubild des Kurses (optional) ¦ Náhľadový obrázok kurzu (nepovinné) ¦ Obraz podglądu kursu (opcjonalnie)
 Nebo vložte URL adresu obrázku ¦ Or paste the image URL ¦ Oder fügen Sie die URL des Bildes ein ¦ Alebo vložte URL adresu obrázka ¦ Lub wklej adres URL obrazu
@@ -31,6 +34,8 @@ Obrázek z URL adresy ¦ Image from URL ¦ Bild von der URL ¦ Obrázok z URL ad
 Obrázek z této URL se nepodařilo načíst (zkontrolujte odkaz) ¦ The image from this URL could not be loaded (check the link) ¦ Das Bild von dieser URL konnte nicht geladen werden (Link prüfen) ¦ Obrázok z tejto URL sa nepodarilo načítať (skontrolujte odkaz) ¦ Nie udało się wczytać obrazu z tego adresu URL (sprawdź link)
 Aktuální náhled kurzu ¦ Current course preview ¦ Aktuelle Kursvorschau ¦ Aktuálny náhľad kurzu ¦ Aktualny podgląd kursu
 Vybrán soubor: {0} ¦ Selected file: {0} ¦ Ausgewählte Datei: {0} ¦ Vybraný súbor: {0} ¦ Wybrany plik: {0}
+Vybrat soubor ¦ Choose file ¦ Datei auswählen ¦ Vybrať súbor ¦ Wybierz plik
+Žádný soubor nevybrán ¦ No file chosen ¦ Keine Datei ausgewählt ¦ Nie je vybratý žiadny súbor ¦ Nie wybrano pliku
 Materiály a kvízy ¦ Materials and quizzes ¦ Materialien und Quizze ¦ Materiály a kvízy ¦ Materiały i quizy
 Zobrazit detail ¦ Show details ¦ Details anzeigen ¦ Zobraziť detail ¦ Pokaż szczegóły
 Kurz jiného lektora ¦ Another lecturer's course ¦ Kurs einer anderen Kursleitung ¦ Kurz iného lektora ¦ Kurs innego prowadzącego

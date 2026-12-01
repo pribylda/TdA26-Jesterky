@@ -280,7 +280,7 @@ const FAQ = [
     items: [
       {
         q: 'Jak se jako lektor přihlásím?',
-        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se</a> a zadejte uživatelské jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong>, tlačítko <strong>Odhlásit</strong> a úplně vpravo kulatá <strong>profilová fotka</strong>, která vede na váš profil.</p>
+        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se jako lektor</a> a zadejte uživatelské jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong>, tlačítko <strong>Odhlásit</strong> a úplně vpravo kulatá <strong>profilová fotka</strong>, která vede na váš profil.</p>
             <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte se</a>. Výchozí lektorský účet testovací instalace najdete v souboru <code>README.md</code> projektu.</p>`,
       },
       {

@@ -142,8 +142,30 @@ function safeHref(url) {
 /** Zkratka typu souboru z přípony (PDF, DOCX…) */
 function fileExt(name) {
   const m = /\.([a-z0-9]+)$/i.exec(name || '');
-  return m ? m[1].toUpperCase() : 'SOUBOR';
+  return m ? m[1].toUpperCase() : I18N.t('SOUBOR');
 }
+
+/** Výběr souboru s popisky přeložitelnými přes I18N (místo nativního textu prohlížeče). */
+function filePickerHtml(id, accept) {
+  return `<div class="file-picker form-input">
+    <input id="${esc(id)}" class="sr-only file-picker-input" type="file"${accept ? ` accept="${esc(accept)}"` : ''}>
+    <label for="${esc(id)}" class="file-picker-btn">Vybrat soubor</label>
+    <span class="file-picker-name" data-file-name>Žádný soubor nevybrán</span>
+  </div>`;
+}
+
+/** Synchronizuje zobrazený název vybraného souboru (nebo vrátí výchozí text k překladu). */
+function syncFilePicker(input) {
+  const nameEl = input && input.parentElement && input.parentElement.querySelector('[data-file-name]');
+  if (!nameEl) return;
+  const f = input.files && input.files[0];
+  if (f) { nameEl.setAttribute('translate', 'no'); nameEl.textContent = f.name; }
+  else   { nameEl.removeAttribute('translate'); nameEl.textContent = 'Žádný soubor nevybrán'; }
+}
+
+document.addEventListener('change', e => {
+  if (e.target && e.target.classList && e.target.classList.contains('file-picker-input')) syncFilePicker(e.target);
+});
 
 /** Ikona materiálu: favicon odkazu, nebo obecná ikona souboru / odkazu */
 function materialIcon(m) {

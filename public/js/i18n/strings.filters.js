@@ -5,6 +5,8 @@
 I18N.load(`
 
 Filtry ¦ Filters ¦ Filter ¦ Filtre ¦ Filtry
+Filtr ¦ Filter ¦ Filter ¦ Filter ¦ Filtr
+Zavřít filtry ¦ Close filters ¦ Filter schließen ¦ Zavrieť filtre ¦ Zamknij filtry
 Vymazat vše ¦ Clear all ¦ Alle zurücksetzen ¦ Vymazať všetko ¦ Wyczyść wszystko
 Stav kurzu ¦ Course status ¦ Kursstatus ¦ Stav kurzu ¦ Status kursu
 Aktivní filtry: ¦ Active filters: ¦ Aktive Filter: ¦ Aktívne filtre: ¦ Aktywne filtry:

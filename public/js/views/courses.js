@@ -30,6 +30,11 @@ function viewCourses() {
         </div>
         <div class="head-tools">
           <span class="result-count" id="result-count" role="status"></span>
+          <button type="button" class="filter-toggle" id="f-toggle" aria-expanded="false" aria-controls="filter-panel">
+            <span class="filter-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Filtr</span>
+            <span class="filter-badge" id="f-badge" hidden>0</span>
+          </button>
           <select id="f-sort" class="filter-select sort-select" aria-label="Řazení">
             <option value="">Nejnovější</option>
             <option value="oldest">Nejstarší</option>
@@ -43,11 +48,19 @@ function viewCourses() {
         </div>
       </div>
 
+      <div class="catalog-search" role="search">
+        <input id="q" type="search" class="filter-search" value="${esc(st.q)}"
+               placeholder="Hledat podle názvu…" aria-label="Hledat podle názvu" autocomplete="off">
+      </div>
+
       <div class="catalog">
-      <aside class="filter-panel" role="search" aria-label="Filtry">
+      <aside class="filter-panel" id="filter-panel" aria-label="Filtry">
         <div class="filter-head">
           <h3>Filtry</h3>
-          <button type="button" class="filter-clear" id="f-reset" hidden>Vymazat vše</button>
+          <div class="filter-head-actions">
+            <button type="button" class="filter-clear" id="f-reset" hidden>Vymazat vše</button>
+            <button type="button" class="filter-close" id="f-close" aria-label="Zavřít filtry">✕</button>
+          </div>
         </div>
 
         <div class="filter-quick opt-list">
@@ -58,9 +71,6 @@ function viewCourses() {
             <span class="opt-box" aria-hidden="true"></span><span class="opt-label">Jen oblíbené</span>
           </button>
         </div>
-
-        <input id="q" type="search" class="filter-search" value="${esc(st.q)}"
-               placeholder="Hledat podle názvu…" autocomplete="off">
 
         <details class="filter-section" open>
           <summary>Předmět</summary>
@@ -147,6 +157,9 @@ function viewCourses() {
     mark('#chips-teacher', 't', st.teacher);
     const any = st.q || st.subject.length || st.difficulty.length || st.language.length || st.teacher.length || st.sort || st.open || st.fav;
     $('#f-reset').hidden = !any;
+    const activeCount = st.subject.length + st.difficulty.length + st.language.length + st.teacher.length + (st.open ? 1 : 0) + (st.fav ? 1 : 0);
+    const badge = $('#f-badge');
+    if (badge) { badge.hidden = !activeCount; badge.textContent = activeCount; }
     paintActive();
   };
 
@@ -273,6 +286,15 @@ function viewCourses() {
     if (st.fav) load();
   };
   document.addEventListener('favchange', onFavChange);
+
+  const setFilterOpen = on => {
+    $('#filter-panel').classList.toggle('is-open', on);
+    $('#f-toggle').setAttribute('aria-expanded', on);
+  };
+  $('#f-toggle').addEventListener('click', () => {
+    setFilterOpen($('#f-toggle').getAttribute('aria-expanded') !== 'true');
+  });
+  $('#f-close').addEventListener('click', () => setFilterOpen(false));
 
   load();
 }

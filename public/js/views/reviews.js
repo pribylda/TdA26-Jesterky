@@ -25,12 +25,12 @@ function reviewItemHtml(r, canDelete) {
   return `
     <li class="review" data-review="${esc(r.uuid)}">
       <div class="review-head">
-        <strong class="review-author">${esc(r.author)}</strong>
+        <strong class="review-author"${r.author === 'Anonym' ? '' : ' translate="no"'}>${esc(r.author)}</strong>
         ${starsHtml(r.rating)}
         <span class="review-date">${esc(formatDate(r.createdAt))}</span>
         ${canDelete ? '<button type="button" class="btn-danger review-del" data-del>Smazat</button>' : ''}
       </div>
-      ${r.text ? `<p class="review-text">${esc(r.text)}</p>` : ''}
+      ${r.text ? `<p class="review-text" translate="no">${esc(r.text)}</p>` : ''}
     </li>`;
 }
 

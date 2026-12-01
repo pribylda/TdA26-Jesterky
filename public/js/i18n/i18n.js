@@ -29,7 +29,8 @@
   const COLS      = ['en', 'de', 'sk', 'pl'];            // pořadí sloupců ve slovnících
   const STORE_KEY = 'tda_lang';
   const ATTRS     = ['placeholder', 'title', 'aria-label', 'alt'];
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'NOSCRIPT']);
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'NOSCRIPT']);
+  const SKIP_TEXT = new Set([...SKIP_TAGS, 'TEXTAREA']);
   const NO_I18N   = '[translate="no"],[data-no-i18n]';
 
   const dict = {};
@@ -101,8 +102,8 @@
 
   /* ── Překlad jednoho textu ────────────────────────────────── */
 
-  // Úvodní symboly (emoji, ✔, ♡, ←, +) a koncové › se při hledání odloučí
-  const SYM_RE = /^((?:[\p{Extended_Pictographic}\u2714\u2718\u2661\u2665\u2190\u2192\u2605+]\uFE0F?\s*)*)(.*?)(\s*[\u203A\u00BB])?$/su;
+  // Úvodní symboly (emoji, ✔, ✓, ♡, ☆, ←, ⚠, +) a koncové › se při hledání odloučí
+  const SYM_RE = /^((?:[\p{Extended_Pictographic}\u2713\u2714\u2718\u2661\u2665\u2190-\u2193\u2605\u2606\u26A0+]\uFE0F?\s*)*)(.*?)(\s*[\u2039\u203A\u00AB\u00BB])?$/su;
 
   function lookup(key, lang, depth) {
     const d = dict[lang];
@@ -159,7 +160,7 @@
 
   function applyText(node) {
     const p = node.parentNode;
-    if (!p || SKIP_TAGS.has(p.nodeName) || skipped(p)) return;
+    if (!p || SKIP_TEXT.has(p.nodeName) || skipped(p)) return;
     const rec = textRec.get(node);
     if (!rec && current === 'cs') return;
     // Změnil text někdo jiný než my? Pak je to nový „originál“.

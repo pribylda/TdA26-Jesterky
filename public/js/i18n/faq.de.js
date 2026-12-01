@@ -177,7 +177,7 @@ I18N.addFaq('de', {
   ]},
   lektori: { title: 'Für die Kursleitung', items: [
     ['Wie melde ich mich als Kursleitung an?',
-     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Anmelden</a> und geben Sie Benutzername und Passwort eines Kursleitungskontos ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong>, die Schaltfläche <strong>Abmelden</strong> und ganz rechts ein rundes <strong>Profilbild</strong>, das zu Ihrem Profil führt.</p>
+     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Als Kursleitung anmelden</a> und geben Sie Benutzername und Passwort eines Kursleitungskontos ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong>, die Schaltfläche <strong>Abmelden</strong> und ganz rechts ein rundes <strong>Profilbild</strong>, das zu Ihrem Profil führt.</p>
       <p>Noch kein Konto? <a href="/register" data-link>Registrieren Sie sich</a>. Das Standardkonto der Testinstallation finden Sie in der Datei <code>README.md</code> des Projekts.</p>`],
     ['Wie bearbeite ich mein Profil?',
      `<p>Klicken Sie rechts in der Leiste auf Ihr rundes <strong>Profilbild</strong> (haben Sie keines, werden stattdessen Buchstaben angezeigt). Es öffnet sich die Seite <a href="/profile" data-link>Mein Profil</a> und mit der Schaltfläche <strong>Profil bearbeiten</strong> können Sie ändern:</p>

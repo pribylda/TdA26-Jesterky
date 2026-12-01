@@ -6,7 +6,7 @@
 
 const QUIZ_LIMITS = { optionsMin: 2, optionsMax: 10 };
 
-const newOption   = (text = '', correct = false) => ({ text, correct });
+const newOption = (text = '', correct = false) => ({ text, correct });
 const newQuestion = () => ({ uuid: null, type: 'singleChoice', question: '', options: [newOption(), newOption()] });
 
 /** Rozpracovaný kvíz ve formuláři (editor pracuje s touto kopií, na server jde až po uložení). */
@@ -16,8 +16,10 @@ function draftFrom(quiz) {
     uuid: quiz.uuid, title: quiz.title,
     questions: quiz.questions.map(q => {
       const correct = q.type === 'singleChoice' ? [q.correctIndex] : (q.correctIndices || []);
-      return { uuid: q.uuid, type: q.type, question: q.question,
-               options: q.options.map((t, j) => newOption(t, correct.includes(j))) };
+      return {
+        uuid: q.uuid, type: q.type, question: q.question,
+        options: q.options.map((t, j) => newOption(t, correct.includes(j)))
+      };
     }),
   };
 }
@@ -104,7 +106,7 @@ function resultsHtml(r) {
     <div class="quiz-scroll"><table class="quiz-table">
       <thead><tr><th>Otázka</th><th>Správně</th></tr></thead>
       <tbody>${r.questions.map((q, i) => `
-        <tr><td>${i + 1}. ${esc(q.question)}</td>
+        <tr><td translate="no">${i + 1}. ${esc(q.question)}</td>
             <td>${q.correctCount} / ${q.attemptsCount}${q.attemptsCount ? ` (${Math.round(q.correctCount / q.attemptsCount * 100)} %)` : ''}</td></tr>`).join('')}
       </tbody>
     </table></div>
@@ -113,7 +115,7 @@ function resultsHtml(r) {
     <div class="quiz-scroll"><table class="quiz-table">
       <thead><tr><th>Jméno</th><th>Odevzdáno</th><th>Skóre</th></tr></thead>
       <tbody>${r.submissions.map(s => `
-        <tr><td>${s.author ? `<strong>${esc(s.author)}</strong>` : '<span class="form-hint">—</span>'}</td>
+        <tr><td>${s.author ? `<strong translate="no">${esc(s.author)}</strong>` : '<span class="form-hint">—</span>'}</td>
             <td>${esc(formatDateTime(s.submittedAt))}</td>
             <td>${s.score} / ${s.maxScore}${s.maxScore ? ` (${Math.round(s.score / s.maxScore * 100)} %)` : ''}</td></tr>`).join('')}
       </tbody>
@@ -215,28 +217,31 @@ function mountQuizAdmin(el, courseId, isAuthor = true) {
     }
   });
 
-  q('[data-editor]').addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!draft) return;
+  async function saveDraft() {
+    if (!draft) return true;
     const err = msg => { q('[data-err]').textContent = msg; };
     const problem = validateDraft(draft);
-    if (problem) return err(problem);
+    if (problem) { err(problem); return false; }
 
-    const btn = q('.quiz-editor button[type="submit"]'), label = btn.textContent;
+    const btn = q('.quiz-editor button[type="submit"]'), doneLabel = draft.uuid ? 'Uložit změny' : 'Uložit kvíz';
     btn.disabled = true; btn.textContent = 'Ukládám…';
     try {
       const r = await api(draft.uuid ? `/api/quizzes/${encodeURIComponent(draft.uuid)}` : base,
         { method: draft.uuid ? 'PUT' : 'POST', body: draftToBody(draft) });
-      if (r.status === 401) return go('/login');
-      if (!r.ok) return err(await apiError(r, 'Uložení se nezdařilo.'));
+      if (r.status === 401) { go('/login'); return false; }
+      if (!r.ok) { err(await apiError(r, 'Uložení se nezdařilo.')); return false; }
       closeEditor();
       load();
+      return true;
     } catch {
       err('Server není dostupný, zkuste to znovu.');
+      return false;
     } finally {
-      if (btn.isConnected) { btn.disabled = false; btn.textContent = label; }
+      if (btn.isConnected) { btn.disabled = false; btn.textContent = doneLabel; }
     }
-  });
+  }
+
+  q('[data-editor]').addEventListener('submit', e => { e.preventDefault(); saveDraft(); });
 
   if (isAuthor && q('[data-new]')) q('[data-new]').onclick = () => openEditor(null);
 
@@ -259,7 +264,7 @@ function mountQuizAdmin(el, courseId, isAuthor = true) {
         <li class="quiz" data-quiz="${esc(z.uuid)}">
           <div class="quiz-head">
             <div class="quiz-info">
-              <strong>${esc(z.title)}</strong>
+              <strong translate="no">${esc(z.title)}</strong>
               <span class="tag">${n} ${plural(n, 'otázka', 'otázky', 'otázek')}</span>
               <span class="tag">Vyplněno ${z.attemptsCount}×</span>
             </div>
@@ -299,4 +304,9 @@ function mountQuizAdmin(el, courseId, isAuthor = true) {
   });
 
   load();
+  return {
+    hasPending: () => !!(draft && (draft.uuid || draft.title.trim() ||
+      draft.questions.some(qu => qu.question.trim() || qu.options.some(o => o.text.trim() || o.correct)))),
+    savePending: saveDraft,
+  };
 }

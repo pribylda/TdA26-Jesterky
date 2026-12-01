@@ -59,7 +59,7 @@ function editProfile(p) {
           <span id="pf-avatar">${avatarHtml(p, 'xl')}</span>
           <div class="profile-photo-controls">
             <label for="pf-file" class="profile-label">Profilová fotka (nepovinné)</label>
-            <input id="pf-file" class="form-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            ${filePickerHtml('pf-file', 'image/png,image/jpeg,image/webp,image/gif')}
             <p class="form-hint">PNG, JPG, GIF nebo WebP, max. 5 MB.</p>
             ${p.avatarUrl ? `<label class="profile-remove"><input type="checkbox" id="pf-remove"> Odebrat současnou fotku</label>` : ''}
           </div>
@@ -90,8 +90,8 @@ function editProfile(p) {
     const file = $('#pf-file').files[0];
     if (!file) { $('#pf-avatar').innerHTML = avatarHtml(p, 'xl'); return; }
     const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (!IMG_EXT.includes(ext)) { $('#pf-file').value = ''; err('Soubor musí být obrázek PNG, JPG, GIF nebo WebP.'); return; }
-    if (file.size > IMG_MAX) { $('#pf-file').value = ''; err('Fotka je příliš velká (max. 5 MB).'); return; }
+    if (!IMG_EXT.includes(ext)) { $('#pf-file').value = ''; syncFilePicker($('#pf-file')); err('Soubor musí být obrázek PNG, JPG, GIF nebo WebP.'); return; }
+    if (file.size > IMG_MAX) { $('#pf-file').value = ''; syncFilePicker($('#pf-file')); err('Fotka je příliš velká (max. 5 MB).'); return; }
     const reader = new FileReader();
     reader.onload = () => {
       $('#pf-avatar').innerHTML = avatarHtml({ avatarUrl: reader.result, displayName: p.displayName }, 'xl');
@@ -117,7 +117,7 @@ function editProfile(p) {
       body = { displayName, bio, removeAvatar: remove ? '1' : undefined };
     }
 
-    const btn = $('#pf-save'), label = btn.textContent;
+    const btn = $('#pf-save');
     btn.disabled = true; btn.textContent = 'Ukládám…';
     try {
       const r = await api('/api/me/profile', { method: 'PUT', body });
@@ -129,7 +129,8 @@ function editProfile(p) {
     } catch {
       err('Chyba spojení se serverem.');
     } finally {
-      btn.disabled = false; btn.textContent = label;
+      btn.disabled = false;
+      if ($('#pf-save') === btn) btn.textContent = 'Uložit profil';
     }
   };
   $('#pf-name').focus();

@@ -6,7 +6,7 @@
 function renderMaterials(list, isClosed = false) {
   if (!list.length) return '<div class="card"><p>K tomuto kurzu zatím nejsou žádné materiály.</p></div>';
   return '<ul class="materials-list">' + list.map(m => {
-    const desc = m.description ? `<p>${esc(m.description)}</p>` : '';
+    const desc = m.description ? `<p translate="no">${esc(m.description)}</p>` : '';
     if (m.type === 'file') {
       const downloadBtn = isClosed
         ? `<span class="tag-closed" style="align-self:center;padding:.35rem .75rem" title="Kurz je již uzavřen, soubory nelze stahovat">🔒 Stahování uzavřeno</span>`
@@ -15,7 +15,7 @@ function renderMaterials(list, isClosed = false) {
         <li class="material">
           <span class="material-icon">${materialIcon(m)}</span>
           <div class="material-body">
-            <strong>${esc(m.name)}</strong>
+            <strong translate="no">${esc(m.name)}</strong>
             <span class="tag">${esc(fileExt(m.fileName))} · ${formatSize(m.sizeBytes || 0)}</span>
             ${desc}
           </div>
@@ -26,7 +26,7 @@ function renderMaterials(list, isClosed = false) {
       <li class="material">
         <span class="material-icon">${materialIcon(m)}</span>
         <div class="material-body">
-          <a class="material-link" href="${esc(safeHref(m.url))}" target="_blank" rel="noopener noreferrer"><strong>${esc(m.name)}</strong></a>
+          <a class="material-link" href="${esc(safeHref(m.url))}" target="_blank" rel="noopener noreferrer"><strong translate="no">${esc(m.name)}</strong></a>
           <span class="tag">Odkaz</span>
           ${desc}
         </div>
@@ -62,7 +62,7 @@ async function viewCourseDetail(uuid) {
 
     const metaRows = [
       c.subject ? `<div class="course-meta-item"><span class="meta-label">Předmět</span><span class="meta-value">${esc(c.subject)}</span></div>` : '',
-      metaItem('Kantor', c.teacher),
+      metaItem('Lektor', c.teacher),
       c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)}</span></div>` : '',
       c.language ? `<div class="course-meta-item"><span class="meta-label">Jazyk</span><span class="meta-value">${courseLangBadge(c.language)}</span></div>` : '',
       metaItem(isClosed ? 'Uzavřen dne' : 'Datum uzavření', formatDate(c.closedAt)),
@@ -92,8 +92,8 @@ async function viewCourseDetail(uuid) {
         <div class="detail-actions">
           ${favButtonHtml(c.uuid, true)}
           <a class="rating-link" href="#reviews-section" id="rating-link">${c.reviewsCount
-            ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
-            : 'Zatím bez recenzí – buďte první'}</a>
+        ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
+        : 'Zatím bez recenzí – buďte první'}</a>
         </div>
         <p class="section-subtitle"${c.description ? ' translate="no"' : ''}>${esc(c.description) || 'Bez popisu.'}</p>
         ${metaRows ? `<div class="course-meta-grid">${metaRows}</div>` : ''}

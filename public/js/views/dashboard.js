@@ -24,7 +24,7 @@ async function viewDashboard(openUuid) {
         </h2>
         <a class="btn-blue" href="/dashboard/new" data-link>+ Přidat kurz</a>
       </div>
-      <p class="section-subtitle">Přihlášen jako lektor <strong>${esc(me.username)}</strong>.
+      <p class="section-subtitle">Přihlášen jako lektor <strong translate="no">${esc(me.username)}</strong>.
         Můžete spravovat a upravovat pouze kurzy, které jste sami vytvořili.</p>
 
       <div class="dash-list" id="dash-list"><div class="empty">Načítám…</div></div>
@@ -52,7 +52,7 @@ async function viewDashboard(openUuid) {
           <div class="dash-row-main">
             <h3 translate="no">${esc(c.name)}</h3>
             <div class="meta-tags">
-              ${mine ? '<span class="tag-active">⭐ Můj kurz</span>' : `<span class="tag-teacher">👤 ${esc(c.teacher || 'Neznámý lektor')}</span>`}
+              ${mine ? '<span class="tag-active">⭐ Můj kurz</span>' : `<span class="tag-teacher">👤 ${c.teacher ? `<span translate="no">${esc(c.teacher)}</span>` : 'Neznámý lektor'}</span>`}
               ${diffBadge(c.difficulty)}
               ${c.subject ? `<span class="tag-subject">📚 ${esc(c.subject)}</span>` : ''}
               ${courseLangBadge(c.language)}

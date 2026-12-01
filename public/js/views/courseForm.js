@@ -7,6 +7,32 @@
 // Zpráva, která se ukáže po znovuvykreslení stránky (po uložení úpravy kurzu).
 let courseFormFlash = '';
 
+/** Převede ISO datum (RRRR-MM-DD) na zápis v aktuálním jazyce stránky. */
+function formatIsoDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return '';
+  const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return dt.toLocaleDateString(I18N.locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+/** Převede datum zapsané uživatelem (dd.mm.rrrr, dd/mm/yyyy, rrrr-mm-dd) na RRRR-MM-DD, '' při prázdném poli nebo null při chybě. */
+function parseDateInput(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  let y, mo, d;
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (m) { y = Number(m[1]); mo = Number(m[2]); d = Number(m[3]); }
+  else {
+    m = /^(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})$/.exec(s);
+    if (!m) return null;
+    d = Number(m[1]); mo = Number(m[2]); y = Number(m[3]);
+  }
+  if (y < 1900 || y > 9999 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
 /** HTML formuláře. course = existující kurz (úprava) nebo null (nový kurz). */
 function courseFormHtml(me, course) {
   const c = course || {};
@@ -14,10 +40,10 @@ function courseFormHtml(me, course) {
   const langs = ((typeof I18N !== 'undefined' && I18N.LANGS) || [])
     .map(l => `<option value="${esc(l.code)}" translate="no">${esc(l.label)} – ${esc(l.name)}</option>`).join('');
   return `
-    <form class="card course-form" id="course-form" style="margin-bottom:1.5rem;gap:.8rem">
+    <form class="card course-form" id="course-form" style="margin-bottom:1.5rem;gap:.8rem" novalidate>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
         <h3 id="form-title" style="font-size:1rem;margin:0">${course ? 'Upravit kurz' : 'Údaje o kurzu'}</h3>
-        <span class="tag-teacher">Lektor: <strong>${esc(me.username)}</strong></span>
+        <span class="tag-teacher">Lektor: <strong translate="no">${esc(me.username)}</strong></span>
       </div>
       <input id="f-name" class="form-input" placeholder="Název kurzu *" maxlength="120" value="${v('name')}" required>
       <textarea id="f-desc" class="form-input" placeholder="Krátký popisek kurzu *"
@@ -47,17 +73,27 @@ function courseFormHtml(me, course) {
           </label>
         </div>
         <div>
-          <label style="font-size:.9rem;font-weight:600;display:flex;flex-direction:column;gap:.2rem">
-            Datum uzavření kurzu *
-            <input id="f-closedAt" class="form-input" type="date" value="${v('closedAt')}" required>
-          </label>
+          <div style="display:flex;flex-direction:column;gap:.2rem">
+            <label for="f-closedAt-view" style="font-size:.9rem;font-weight:600">Datum uzavření kurzu *</label>
+            <div class="date-picker">
+              <input id="f-closedAt" type="hidden" value="${v('closedAt')}">
+              <input id="f-closedAt-view" class="form-input date-picker-view" type="text" inputmode="numeric"
+                     value="${esc(formatIsoDate(c.closedAt))}" placeholder="dd. mm. rrrr" autocomplete="off" required>
+              <span class="date-picker-trigger" title="Vybrat datum">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <input id="f-closedAt-native" class="date-picker-native" type="date" value="${v('closedAt')}" aria-label="Vybrat datum">
+              </span>
+            </div>
+          </div>
           <p class="form-hint" style="margin:.25rem 0 0">Po 30 dnech od uzavření bude kurz automaticky smazán z databáze.</p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:.3rem">
         <label style="font-size:.9rem;font-weight:600">Náhledový obrázek kurzu (nepovinné)</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center">
-          <input id="f-image-file" class="form-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml">
+          ${filePickerHtml('f-image-file', 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml')}
           <input id="f-image-url" class="form-input" type="url" placeholder="Nebo vložte URL adresu obrázku">
         </div>
         <div id="f-img-preview" class="img-preview-box" style="display:none">
@@ -80,11 +116,13 @@ function courseFormHtml(me, course) {
 function bindCourseForm(course, onSaved) {
   const editing = !!course;
   let currentImageUrl = course ? (course.imageUrl || '') : '';
+  let dirty = false;
+  const markDirty = () => { dirty = true; };
 
-  $('#f-subject').value    = course ? (course.subject || '') : '';
+  $('#f-subject').value = course ? (course.subject || '') : '';
   $('#f-difficulty').value = course ? (course.difficulty || '') : '';
-  $('#f-language').value   = course ? (course.language || 'cs') : '';
-  $('#f-image-url').value  = currentImageUrl.startsWith('http') ? currentImageUrl : '';
+  $('#f-language').value = course ? (course.language || 'cs') : '';
+  $('#f-image-url').value = currentImageUrl.startsWith('http') ? currentImageUrl : '';
 
   const msg = (text, ok = false) => {
     const el = $('#form-err');
@@ -119,29 +157,57 @@ function bindCourseForm(course, onSaved) {
 
   $('#f-image-url').oninput = e => {
     const url = e.target.value.trim();
-    if (url) { $('#f-image-file').value = ''; showPreview(url, 'Obrázek z URL adresy'); }
+    if (url) { $('#f-image-file').value = ''; syncFilePicker($('#f-image-file')); showPreview(url, 'Obrázek z URL adresy'); }
     else showPreview(currentImageUrl);
   };
 
   $('#f-img-remove-btn').onclick = () => {
     currentImageUrl = '';
     $('#f-image-file').value = '';
+    syncFilePicker($('#f-image-file'));
     $('#f-image-url').value = '';
+    markDirty();
     showPreview('');
   };
 
-  $('#course-form').onsubmit = async e => {
-    e.preventDefault();
+  // Synchronizace lokalizovaného pole data s nativním kalendářem
+  const closedHidden = $('#f-closedAt'), closedView = $('#f-closedAt-view'), closedNative = $('#f-closedAt-native');
+  const setClosedIso = iso => {
+    closedHidden.value = iso;
+    closedNative.value = iso;
+    if (iso) closedView.value = formatIsoDate(iso);
+  };
+  closedNative.addEventListener('change', () => setClosedIso(closedNative.value || ''));
+  closedNative.addEventListener('click', () => { try { if (closedNative.showPicker) closedNative.showPicker(); } catch { } });
+  closedView.addEventListener('input', () => {
+    const iso = parseDateInput(closedView.value);
+    closedHidden.value = iso || '';
+    closedNative.value = iso || '';
+  });
+  closedView.addEventListener('blur', () => {
+    const iso = parseDateInput(closedView.value);
+    if (iso) closedView.value = formatIsoDate(iso);
+  });
+
+  $('#course-form').addEventListener('input', markDirty);
+  $('#course-form').addEventListener('change', markDirty);
+
+  async function submit() {
     const name = $('#f-name').value.trim();
     const description = $('#f-desc').value.trim();
     const subject = $('#f-subject').value.trim();
     const difficulty = $('#f-difficulty').value;
     const language = $('#f-language').value;
-    const closedAt = $('#f-closedAt').value;
+    const closedRaw = closedView.value.trim();
+    const closedAt = parseDateInput(closedRaw);
 
-    if (!name || !description || !subject || !difficulty || !language || !closedAt) {
+    if (!name || !description || !subject || !difficulty || !language || !closedRaw) {
       msg('Vyplňte prosím všechna povinná pole: název, popisek, předmět, obtížnost, jazyk a datum uzavření.');
-      return;
+      return false;
+    }
+    if (!closedAt) {
+      msg('Zadejte prosím platné datum uzavření kurzu.');
+      return false;
     }
 
     const file = $('#f-image-file').files[0];
@@ -158,20 +224,26 @@ function bindCourseForm(course, onSaved) {
     }
 
     const endpoint = editing ? '/api/courses/' + encodeURIComponent(course.uuid) : '/api/courses';
-    const btn = $('#btn-save'), label = btn.textContent;
+    const btn = $('#btn-save');
     btn.disabled = true; btn.textContent = 'Ukládám…';
     msg('');
     try {
       const r = await api(endpoint, { method: editing ? 'PUT' : 'POST', body });
-      if (r.status === 401) return go('/login');
-      if (r.status === 403) return msg('Nemáte oprávnění upravovat tento kurz.');
-      if (!r.ok) return msg(await apiError(r, 'Uložení se nezdařilo.'));
+      if (r.status === 401) { go('/login'); return false; }
+      if (r.status === 403) { msg('Nemáte oprávnění upravovat tento kurz.'); return false; }
+      if (!r.ok) { msg(await apiError(r, 'Uložení se nezdařilo.')); return false; }
+      dirty = false;
       onSaved(await r.json());
+      return true;
     } catch {
       msg('Chyba spojení se serverem.');
+      return false;
     } finally {
       btn.disabled = false;
-      if ($('#btn-save') === btn) btn.textContent = label;
+      if ($('#btn-save') === btn) btn.textContent = editing ? 'Uložit změny' : '+ Přidat kurz';
     }
-  };
+  }
+
+  $('#course-form').onsubmit = e => { e.preventDefault(); submit(); };
+  return { save: submit, isDirty: () => dirty };
 }

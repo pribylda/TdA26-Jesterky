@@ -177,7 +177,7 @@ I18N.addFaq('sk', {
   ]},
   lektori: { title: 'Pre lektorov', items: [
     ['Ako sa ako lektor prihlásim?',
-     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa</a> a zadajte používateľské meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong>, tlačidlo <strong>Odhlásiť</strong> a úplne vpravo okrúhla <strong>profilová fotka</strong>, ktorá vedie na váš profil.</p>
+     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa ako lektor</a> a zadajte používateľské meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong>, tlačidlo <strong>Odhlásiť</strong> a úplne vpravo okrúhla <strong>profilová fotka</strong>, ktorá vedie na váš profil.</p>
       <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte sa</a>. Predvolený lektorský účet testovacej inštalácie nájdete v súbore <code>README.md</code> projektu.</p>`],
     ['Ako si upravím svoj profil?',
      `<p>Kliknite v lište vpravo na svoju okrúhlu <strong>profilovú fotku</strong> (ak žiadnu nemáte, zobrazia sa namiesto nej písmená). Otvorí sa stránka <a href="/profile" data-link>Môj profil</a> a tlačidlom <strong>Upraviť profil</strong> môžete zmeniť:</p>

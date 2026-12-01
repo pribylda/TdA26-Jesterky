@@ -18,7 +18,7 @@ function renderQuizzes(list, isClosed = false) {
       <li class="quiz" data-quiz="${esc(q.uuid)}">
         <div class="quiz-head">
           <div class="quiz-info">
-            <strong>${esc(q.title)}</strong>
+            <strong translate="no">${esc(q.title)}</strong>
             <span class="tag">${n} ${plural(n, 'otázka', 'otázky', 'otázek')}</span>
             <span class="tag" data-attempts>Vyplněno ${q.attemptsCount}×</span>
           </div>
@@ -42,12 +42,12 @@ function quizFormHtml(quiz) {
         const multi = q.type === 'multipleChoice';
         return `
           <fieldset class="quiz-question" data-q="${esc(q.uuid)}">
-            <legend>${i + 1}. ${esc(q.question)}</legend>
+            <legend translate="no">${i + 1}. ${esc(q.question)}</legend>
             <p class="form-hint">${multi ? 'Vyberte všechny správné odpovědi.' : 'Vyberte jednu správnou odpověď.'}</p>
             ${q.options.map((o, j) => `
               <label class="quiz-option">
                 <input type="${multi ? 'checkbox' : 'radio'}" name="${esc(quiz.uuid)}-${i}" value="${j}">
-                <span>${esc(o)}</span>
+                <span translate="no">${esc(o)}</span>
               </label>`).join('')}
           </fieldset>`;
       }).join('')}
@@ -64,7 +64,7 @@ function quizResultHtml(quiz, res) {
   const pct = res.maxScore ? Math.round(res.score / res.maxScore * 100) : 0;
   const byId = new Map(res.results.map(r => [r.questionUuid, r]));
   const savedNote = res.author
-    ? `<p class="form-hint">Váš výsledek byl uložen pod jménem: <strong>${esc(res.author)}</strong></p>`
+    ? `<p class="form-hint">Váš výsledek byl uložen pod jménem: <strong translate="no">${esc(res.author)}</strong></p>`
     : `<p class="form-hint">Váš výsledek byl uložen anonymně.</p>`;
   return `
     <div class="quiz-result" role="status">
@@ -77,13 +77,13 @@ function quizResultHtml(quiz, res) {
           <div class="quiz-question">
             <p class="quiz-qtext">
               <span class="quiz-verdict ${r.isCorrect ? 'ok' : 'bad'}">${r.isCorrect ? '✔ Správně' : '✘ Špatně'}</span>
-              ${i + 1}. ${esc(q.question)}
+              <span translate="no">${i + 1}. ${esc(q.question)}</span>
             </p>
             ${q.options.map((o, j) => {
               const picked = r.selectedIndices.includes(j), correct = r.correctIndices.includes(j);
               const cls = correct ? 'is-correct' : picked ? 'is-wrong' : '';
               const tag = picked ? (correct ? 'Vaše odpověď ✔' : 'Vaše odpověď ✘') : (correct ? 'Správná odpověď' : '');
-              return `<div class="quiz-option ${cls}"><span>${esc(o)}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</div>`;
+              return `<div class="quiz-option ${cls}"><span translate="no">${esc(o)}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</div>`;
             }).join('')}
           </div>`;
       }).join('')}
