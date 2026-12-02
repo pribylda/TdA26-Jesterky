@@ -43,7 +43,7 @@ function courseFormHtml(me, course) {
     <form class="card course-form" id="course-form" style="margin-bottom:1.5rem;gap:.8rem" novalidate>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
         <h3 id="form-title" style="font-size:1rem;margin:0">${course ? 'Upravit kurz' : 'Údaje o kurzu'}</h3>
-        <span class="tag-teacher">Lektor: <strong translate="no">${esc(me.username)}</strong></span>
+        <span class="tag-teacher">Lektor: <strong translate="no">${esc(me.displayName || me.username)}</strong></span>
       </div>
       <input id="f-name" class="form-input" placeholder="Název kurzu *" maxlength="120" value="${v('name')}" required>
       <textarea id="f-desc" class="form-input" placeholder="Krátký popisek kurzu *"
@@ -102,7 +102,7 @@ function courseFormHtml(me, course) {
           <button type="button" id="f-img-remove-btn" class="btn-danger" style="padding:.25rem .6rem;font-size:.8rem">Odebrat</button>
         </div>
       </div>
-      <p id="form-err" role="status" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
+      <p id="form-err" role="status" style="color:var(--danger-text);font-size:.9rem;min-height:1.2em"></p>
       <div style="display:flex;gap:.5rem">
         <button class="btn-blue" id="btn-save" type="submit">${course ? 'Uložit změny' : '+ Přidat kurz'}</button>
       </div>
@@ -127,7 +127,7 @@ function bindCourseForm(course, onSaved) {
   const msg = (text, ok = false) => {
     const el = $('#form-err');
     el.textContent = text;
-    el.style.color = ok ? 'var(--blue-dark)' : 'var(--danger)';
+    el.style.color = ok ? 'var(--blue-dark-text)' : 'var(--danger-text)';
   };
   if (courseFormFlash) { msg(courseFormFlash, true); courseFormFlash = ''; }
 
@@ -137,7 +137,7 @@ function bindCourseForm(course, onSaved) {
     img.onload = () => { txt.textContent = label; txt.style.color = 'var(--text-muted)'; };
     img.onerror = () => {
       txt.textContent = '⚠️ Obrázek z této URL se nepodařilo načíst (zkontrolujte odkaz)';
-      txt.style.color = 'var(--danger)';
+      txt.style.color = 'var(--danger-text)';
     };
     img.src = src;
     txt.textContent = 'Načítám náhled…';

@@ -12,20 +12,26 @@
 
 /* ── Design tokeny (barvy z brandmanuálu TdA) ── */
 :root {
-  --blue:       #0070BB;   /* základní – vzdělávání */
-  --green:      #91F5AD;   /* základní – rozvoj */
-  --blue-dark:  #0257A5;
-  --mint:       #6DD4B1;
-  --teal:       #49B3B4;
-  --sky:        #2592B8;
-  --black:      #1A1A1A;
-  --white:      #ffffff;
-  --bg:         #f4f7fb;
-  --card-bg:    #ffffff;
-  --border:     #d6e4f0;
-  --text-muted: #5b6b7a;
-  --radius:     12px;
-  --shadow:     0 2px 12px rgba(2, 87, 165, .10);
+  color-scheme:     light;
+  --blue:           #0070BB;   /* základní – vzdělávání */
+  --green:          #91F5AD;   /* základní – rozvoj */
+  --blue-dark:      #0257A5;
+  --mint:           #6DD4B1;
+  --teal:           #49B3B4;
+  --sky:            #2592B8;
+  --black:          #1A1A1A;
+  --white:          #ffffff;
+  --bg:             #f4f7fb;
+  --surface:        #ffffff;
+  --surface-2:      #f4f7fb;
+  --card-bg:        #ffffff;
+  --border:         #d6e4f0;
+  --text:           #1A1A1A;
+  --text-muted:     #5b6b7a;
+  --blue-text:      #0070BB;
+  --blue-dark-text: #0257A5;
+  --radius:         12px;
+  --shadow:         0 2px 12px rgba(2, 87, 165, .10);
 
   /* odvozené tóny pouze z brandových barev */
   --blue-tint:   rgba(0, 112, 187, .08);
@@ -33,8 +39,30 @@
   --green-tint:  rgba(145, 245, 173, .30);
   /* jediná sémantická výjimka: chyby, uzavřené kurzy, mazání */
   --danger:      #c0392b;
+  --danger-text: #c0392b;
   --danger-tint: rgba(192, 57, 43, .08);
   --danger-line: rgba(192, 57, 43, .35);
+}
+
+:root[data-theme="dark"] {
+  color-scheme:     dark;
+  --bg:             #0c141d;
+  --surface:        #131f2e;
+  --surface-2:      #19283a;
+  --card-bg:        #131f2e;
+  --border:         #273b52;
+  --text:           #eaf2f8;
+  --text-muted:     #9cb3c9;
+  --blue-text:      #5eb8ff;
+  --blue-dark-text: #84ccff;
+  --shadow:         0 4px 20px rgba(0, 0, 0, .42);
+
+  --blue-tint:   rgba(56, 163, 255, .14);
+  --blue-line:   rgba(94, 184, 255, .34);
+  --green-tint:  rgba(145, 245, 173, .16);
+  --danger-text: #ff7b72;
+  --danger-tint: rgba(255, 107, 107, .16);
+  --danger-line: rgba(255, 123, 114, .42);
 }
 
 /* ── Reset ── */
@@ -48,7 +76,7 @@
 body {
   font-family: 'Dosis', system-ui, sans-serif;
   background: var(--bg);
-  color: var(--black);
+  color: var(--text);
   min-height: 100vh;
   display: flex;
   flex-direction: column;

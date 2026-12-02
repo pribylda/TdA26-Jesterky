@@ -177,31 +177,31 @@ I18N.addFaq('pl', {
   ]},
   lektori: { title: 'Dla prowadzących', items: [
     ['Jak zalogować się jako prowadzący?',
-     `<p>Kliknij na górnym pasku <a href="/login" data-link>Zaloguj się jako prowadzący</a> i wpisz nazwę użytkownika oraz hasło konta prowadzącego. Po zalogowaniu na pasku pojawi się link <strong>Dashboard</strong>, przycisk <strong>Wyloguj</strong> oraz po prawej stronie okrągłe <strong>zdjęcie profilowe</strong>, które prowadzi do Twojego profilu.</p>
+     `<p>Kliknij na górnym pasku <a href="/login" data-link>Zaloguj się jako prowadzący</a> i wpisz nazwę logowania oraz hasło konta prowadzącego. Po zalogowaniu na pasku pojawi się link <strong>Dashboard</strong>, przycisk <strong>Wyloguj</strong> oraz po prawej stronie okrągłe <strong>zdjęcie profilowe</strong>, które prowadzi do Twojego profilu.</p>
       <p>Nie masz konta? <a href="/register" data-link>Zarejestruj się</a>. Domyślne konto prowadzącego instalacji testowej znajdziesz w pliku <code>README.md</code> projektu.</p>`],
     ['Jak edytować swój profil?',
      `<p>Kliknij po prawej stronie paska swoje okrągłe <strong>zdjęcie profilowe</strong> (jeśli go nie masz, zobaczysz litery). Otworzy się strona <a href="/profile" data-link>Mój profil</a>, a przyciskiem <strong>Edytuj profil</strong> możesz zmienić:</p>
       <ul>
-        <li><strong>wyświetlaną nazwę</strong> (najwyżej 80 znaków),</li>
+        <li><strong>imię</strong> (najwyżej 80 znaków),</li>
         <li>krótki opis <strong>„o mnie”</strong> (najwyżej 1000 znaków),</li>
         <li><strong>zdjęcie profilowe</strong> (PNG, JPG, GIF lub WebP, najwyżej 5 MB); zdjęcie można też usunąć.</li>
       </ul>
-      <p>Zdjęcie, nazwa i opis są publicznie widoczne w ramce <em>O prowadzącym</em> na stronie Twoich kursów. Nazwa użytkownika do logowania się nie zmienia.</p>`],
+      <p>Zdjęcie, imię i opis są publicznie widoczne w ramce <em>O prowadzącym</em> na stronie Twoich kursów. Nazwa logowania się nie zmienia.</p>`],
     ['Jak zarejestrować się jako prowadzący?',
      `<ol>
         <li>Na stronie <a href="/login" data-link>Logowanie</a> kliknij <strong>Zarejestruj się</strong> (albo otwórz od razu <a href="/register" data-link>Rejestrację</a>).</li>
-        <li>Wybierz <strong>nazwę użytkownika</strong> i <strong>hasło</strong>, a hasło wpisz drugi raz dla kontroli.</li>
+        <li>Wybierz <strong>nazwę logowania</strong> i <strong>hasło</strong>, a hasło wpisz drugi raz dla kontroli.</li>
         <li>Kliknij <strong>Zarejestruj się</strong>. Od razu zostaniesz zalogowany i otworzy się twój Panel, w którym możesz założyć pierwszy kurs.</li>
       </ol>
       <p>Nie potrzebujesz e-maila ani żadnych innych danych. Uczniowie nie muszą się rejestrować, rejestracja jest tylko dla prowadzących.</p>`],
-    ['Jaka musi być nazwa użytkownika i hasło?',
+    ['Jaka musi być nazwa logowania i hasło?',
      `<ul>
-        <li><strong>Nazwa użytkownika:</strong> od 3 do 30 znaków; dozwolone są litery bez znaków diakrytycznych (a–z), cyfry, kropka, podkreślenie i myślnik. Nazwa wyświetla się publicznie przy twoich kursach jako imię prowadzącego, więc nie używaj niczego, czego nie chcesz publikować. Przy sprawdzaniu zajętości wielkość liter nie jest rozróżniana, więc „Anna” i „anna” to dla portalu ta sama nazwa.</li>
-        <li><strong>Hasło:</strong> od 8 do 128 znaków i nie może być takie samo jak nazwa użytkownika. Zalecamy dłuższe hasło (12 i więcej znaków), najlepiej unikalne, którego nie używasz gdzie indziej. Wskaźnik siły pod polem ma charakter orientacyjny.</li>
+        <li><strong>Nazwa logowania:</strong> od 3 do 30 znaków; dozwolone są litery bez znaków diakrytycznych (a–z), cyfry, kropka, podkreślenie i myślnik. Służy do logowania; publiczne imię możesz zmienić w profilu. Przy sprawdzaniu zajętości wielkość liter nie jest rozróżniana, więc „Anna” i „anna” to dla portalu ta sama nazwa.</li>
+        <li><strong>Hasło:</strong> od 8 do 128 znaków i nie może być takie samo jak nazwa logowania. Zalecamy dłuższe hasło (12 i więcej znaków), najlepiej unikalne, którego nie używasz gdzie indziej. Wskaźnik siły pod polem ma charakter orientacyjny.</li>
       </ul>`],
     ['Dlaczego nie udaje mi się zarejestrować?',
      `<ul>
-        <li><strong>„Ta nazwa użytkownika jest już zajęta”</strong> – wybierz inną.</li>
+        <li><strong>„Ta nazwa logowania jest już zajęta”</strong> – wybierz inną.</li>
         <li><strong>Hasła nie są zgodne</strong> albo hasło jest krótsze niż 8 znaków.</li>
         <li><strong>Nazwa zawiera niedozwolony znak</strong>, na przykład znak diakrytyczny, przecinek lub spację.</li>
         <li><strong>Zbyt wiele prób</strong> – ze względów bezpieczeństwa z jednego adresu dozwolonych jest 10 prób rejestracji na godzinę.</li>
@@ -233,7 +233,7 @@ I18N.addFaq('pl', {
      `<p>Tylko jednego technicznego pliku cookie <code>sid</code>, i to wyłącznie po <strong>zalogowaniu prowadzącego</strong>. Służy do utrzymania logowania, jest oznaczony jako <em>HttpOnly</em> (skrypty na stronie go nie odczytają) i wygasa po 8 godzinach. Zwykli odwiedzający nie dostają żadnych plików cookie i nie są śledzeni.</p>`],
     ['Jakie dane osobowe o mnie przechowuje portal?',
      `<p><strong>Uczniowie:</strong> żadne. Quizy są anonimowe, a ulubione kursy zostają tylko w twojej przeglądarce. Recenzja zawiera tylko imię, które sam wpiszesz (lub „Anonim”).</p>
-      <p><strong>Prowadzący:</strong> nazwa użytkownika, data rejestracji i hasło, które nie jest przechowywane w czytelnej postaci, tylko jako hash. Nie jest zbierany e-mail ani inny kontakt.</p>`],
+      <p><strong>Prowadzący:</strong> nazwa logowania, data rejestracji i hasło, które nie jest przechowywane w czytelnej postaci, tylko jako hash. Nie jest zbierany e-mail ani inny kontakt.</p>`],
     ['Jak chronione są dane i hasła?',
      `<ul>
         <li>Hasła prowadzących nie są przechowywane w czytelnej postaci, tylko jako hash (algorytm scrypt).</li>

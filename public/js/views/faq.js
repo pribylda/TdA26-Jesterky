@@ -280,39 +280,39 @@ const FAQ = [
     items: [
       {
         q: 'Jak se jako lektor přihlásím?',
-        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se jako lektor</a> a zadejte uživatelské jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong>, tlačítko <strong>Odhlásit</strong> a úplně vpravo kulatá <strong>profilová fotka</strong>, která vede na váš profil.</p>
+        a: `<p>Klikněte v horní liště na <a href="/login" data-link>Přihlásit se jako lektor</a> a zadejte přihlašovací jméno a heslo lektorského účtu. Po přihlášení se v liště objeví odkaz <strong>Dashboard</strong>, tlačítko <strong>Odhlásit</strong> a úplně vpravo kulatá <strong>profilová fotka</strong>, která vede na váš profil.</p>
             <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte se</a>. Výchozí lektorský účet testovací instalace najdete v souboru <code>README.md</code> projektu.</p>`,
       },
       {
         q: 'Jak si upravím svůj profil?',
         a: `<p>Klikněte v liště vpravo na svou kulatou <strong>profilovou fotku</strong> (pokud žádnou nemáte, zobrazí se místo ní písmena). Otevře se stránka <a href="/profile" data-link>Můj profil</a> a tlačítkem <strong>Upravit profil</strong> můžete změnit:</p>
             <ul>
-              <li><strong>zobrazované jméno</strong> (nejvýše 80 znaků),</li>
+              <li><strong>jméno</strong> (nejvýše 80 znaků),</li>
               <li><strong>krátké představení</strong> „o mně“ (nejvýše 1000 znaků),</li>
               <li><strong>profilovou fotku</strong> (PNG, JPG, GIF nebo WebP, nejvýše 5 MB); fotku lze také odebrat.</li>
             </ul>
-            <p>Fotka, jméno a představení se zobrazují veřejně v okénku <em>O lektorovi</em> v detailu vašich kurzů. Přihlašovací uživatelské jméno se tím nemění.</p>`,
+            <p>Fotka, jméno a představení se zobrazují veřejně v okénku <em>O lektorovi</em> v detailu vašich kurzů. Přihlašovací jméno se tím nemění.</p>`,
       },
       {
         q: 'Jak se zaregistruji jako lektor?',
         a: `<ol>
               <li>Na stránce <a href="/login" data-link>Přihlášení</a> klikněte na <strong>Zaregistrujte se</strong> (nebo otevřete rovnou <a href="/register" data-link>Registraci</a>).</li>
-              <li>Zvolte <strong>uživatelské jméno</strong> a <strong>heslo</strong> a heslo zadejte podruhé pro kontrolu.</li>
+              <li>Zvolte <strong>přihlašovací jméno</strong> a <strong>heslo</strong> a heslo zadejte podruhé pro kontrolu.</li>
               <li>Klikněte na <strong>Zaregistrovat se</strong>. Rovnou budete přihlášeni a otevře se váš Dashboard, kde můžete založit první kurz.</li>
             </ol>
             <p>Nepotřebujete e-mail ani žádné další údaje. Studenti se registrovat nemusí, registrace je jen pro lektory.</p>`,
       },
       {
-        q: 'Jaké musí být uživatelské jméno a heslo?',
+        q: 'Jaké musí být přihlašovací jméno a heslo?',
         a: `<ul>
-              <li><strong>Uživatelské jméno:</strong> 3 až 30 znaků, povolená jsou písmena bez diakritiky (a–z), číslice, tečka, podtržítko a pomlčka. Jméno se zobrazuje veřejně u vašich kurzů jako jméno lektora, takže nepoužívejte nic, co nechcete zveřejnit. Velikost písmen se při kontrole obsazenosti nerozlišuje, takže „Anna“ a „anna“ jsou pro portál stejné jméno.</li>
-              <li><strong>Heslo:</strong> 8 až 128 znaků a nesmí být stejné jako uživatelské jméno. Doporučujeme delší heslo (12 a více znaků), ideálně unikátní, které jinde nepoužíváte. Ukazatel síly pod polem je jen orientační.</li>
+              <li><strong>Přihlašovací jméno:</strong> 3 až 30 znaků, povolená jsou písmena bez diakritiky (a–z), číslice, tečka, podtržítko a pomlčka. Slouží k přihlášení; veřejné jméno si můžete upravit v profilu. Velikost písmen se při kontrole obsazenosti nerozlišuje, takže „Anna“ a „anna“ jsou pro portál stejné jméno.</li>
+              <li><strong>Heslo:</strong> 8 až 128 znaků a nesmí být stejné jako přihlašovací jméno. Doporučujeme delší heslo (12 a více znaků), ideálně unikátní, které jinde nepoužíváte. Ukazatel síly pod polem je jen orientační.</li>
             </ul>`,
       },
       {
         q: 'Proč se mi nedaří zaregistrovat?',
         a: `<ul>
-              <li><strong>„Toto uživatelské jméno je již obsazené“</strong> – zvolte jiné.</li>
+              <li><strong>„Toto přihlašovací jméno je již obsazené“</strong> – zvolte jiné.</li>
               <li><strong>Hesla se neshodují</strong> nebo je heslo kratší než 8 znaků.</li>
               <li><strong>Jméno obsahuje nepovolený znak</strong>, například háček, čárku nebo mezeru.</li>
               <li><strong>Příliš mnoho pokusů</strong> – z jedné adresy je z bezpečnostních důvodů povoleno 10 pokusů o registraci za hodinu.</li>
@@ -365,7 +365,7 @@ const FAQ = [
       {
         q: 'Jaké osobní údaje o mně portál ukládá?',
         a: `<p><strong>Studenti:</strong> žádné. Kvízy jsou anonymní a oblíbené kurzy zůstávají jen ve vašem prohlížeči. Recenze obsahuje jen jméno, které sami zadáte (nebo „Anonym“).</p>
-            <p><strong>Lektoři:</strong> uživatelské jméno, datum registrace a heslo, které se neukládá v čitelné podobě, ale jen jako hash. Nezjišťuje se e-mail ani jiný kontakt.</p>`,
+            <p><strong>Lektoři:</strong> přihlašovací jméno, datum registrace a heslo, které se neukládá v čitelné podobě, ale jen jako hash. Nezjišťuje se e-mail ani jiný kontakt.</p>`,
       },
       {
         q: 'Jak jsou chráněna data a hesla?',

@@ -41,22 +41,22 @@ router.post('/register', registerLimiter, (req, res) => {
 
   const { username, password } = req.body || {};
   if (typeof username !== 'string' || typeof password !== 'string')
-    return res.status(400).json({ message: 'Zadejte uživatelské jméno a heslo' });
+    return res.status(400).json({ message: 'Zadejte přihlašovací jméno a heslo' });
 
   const name = username.trim();
   if (name.length < config.USERNAME_MIN || name.length > config.USERNAME_MAX)
-    return res.status(400).json({ message: `Uživatelské jméno musí mít ${config.USERNAME_MIN} až ${config.USERNAME_MAX} znaků` });
+    return res.status(400).json({ message: `Přihlašovací jméno musí mít ${config.USERNAME_MIN} až ${config.USERNAME_MAX} znaků` });
   if (!USERNAME_RE.test(name))
-    return res.status(400).json({ message: 'Uživatelské jméno smí obsahovat jen písmena bez diakritiky, číslice, tečku, podtržítko a pomlčku' });
+    return res.status(400).json({ message: 'Přihlašovací jméno smí obsahovat jen písmena bez diakritiky, číslice, tečku, podtržítko a pomlčku' });
   if (password.length < config.PASSWORD_MIN || password.length > config.PASSWORD_MAX)
     return res.status(400).json({ message: `Heslo musí mít ${config.PASSWORD_MIN} až ${config.PASSWORD_MAX} znaků` });
   if (password.toLowerCase() === name.toLowerCase())
-    return res.status(400).json({ message: 'Heslo nesmí být stejné jako uživatelské jméno' });
+    return res.status(400).json({ message: 'Heslo nesmí být stejné jako přihlašovací jméno' });
 
   // Jméno se porovnává bez ohledu na velikost písmen, aby nešlo podvrhnout „Lecturer“ za „lecturer“.
   if (db.prepare('SELECT 1 FROM users WHERE LOWER(username) = LOWER(?)').get(name)) {
     recordRegistration(req);
-    return res.status(409).json({ message: 'Toto uživatelské jméno je již obsazené' });
+    return res.status(409).json({ message: 'Toto přihlašovací jméno je již obsazené' });
   }
 
   const user = { uuid: crypto.randomUUID(), username: name, role: 'lecturer' };
@@ -64,7 +64,7 @@ router.post('/register', registerLimiter, (req, res) => {
     db.prepare('INSERT INTO users (uuid, username, passwordHash, role, createdAt) VALUES (?,?,?,?,?)')
       .run(user.uuid, user.username, hashPassword(password), user.role, new Date().toISOString());
   } catch {
-    return res.status(409).json({ message: 'Toto uživatelské jméno je již obsazené' });
+    return res.status(409).json({ message: 'Toto přihlašovací jméno je již obsazené' });
   }
   recordRegistration(req);
   login(req, res, user);
@@ -80,8 +80,10 @@ router.get('/me', (req, res) => {
   const u = currentUser(req);
   // Jméno a fotku čteme z databáze (session je drží jen ze začátku přihlášení).
   const p = u && db.prepare('SELECT displayName, avatarUrl FROM users WHERE uuid = ?').get(u.uuid);
-  res.json({ loggedIn: !!u, username: u?.username, uuid: u?.uuid,
-             displayName: p?.displayName || u?.username, avatarUrl: p?.avatarUrl || '' });
+  res.json({
+    loggedIn: !!u, username: u?.username, uuid: u?.uuid,
+    displayName: p?.displayName || u?.username, avatarUrl: p?.avatarUrl || ''
+  });
 });
 
 module.exports = router;

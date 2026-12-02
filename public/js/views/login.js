@@ -7,12 +7,12 @@ function viewLogin() {
     <div class="section" style="max-width:420px">
       <h2 class="section-title" style="margin-bottom:1.5rem">Přihlášení lektora</h2>
       <div class="card" style="gap:1rem">
-        <input id="u" type="text" class="form-input" placeholder="Uživatelské jméno" autocomplete="username" aria-label="Uživatelské jméno">
+        <input id="u" type="text" class="form-input" placeholder="Přihlašovací jméno" autocomplete="username" aria-label="Přihlašovací jméno">
         <input id="pw" type="password" class="form-input" placeholder="Heslo" autocomplete="current-password" aria-label="Heslo">
         <button class="btn-blue" id="btn-login" style="width:100%;padding:.6rem">
           Přihlásit se
         </button>
-        <p id="login-err" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
+        <p id="login-err" style="color:var(--danger-text);font-size:.9rem;min-height:1.2em"></p>
       </div>
       <p class="auth-switch" id="register-hint" hidden>Ještě nemáte účet lektora? <a href="/register" data-link>Zaregistrujte se</a></p>
     </div>`;

@@ -20,7 +20,7 @@ async function viewRegister() {
     $('#app').innerHTML = `
       <div class="section" style="max-width:460px">
         <h2 class="section-title">Registrace lektora</h2>
-        <div class="card"><p>Registrace nových lektorů je momentálně vypnutá. Pokud už účet máte, <a href="/login" data-link style="color:var(--blue);font-weight:700">přihlaste se</a>.</p></div>
+        <div class="card"><p>Registrace nových lektorů je momentálně vypnutá. Pokud už účet máte, <a href="/login" data-link style="color:var(--blue-text);font-weight:700">přihlaste se</a>.</p></div>
       </div>`;
     return;
   }
@@ -30,9 +30,9 @@ async function viewRegister() {
       <h2 class="section-title" style="margin-bottom:.4rem">Registrace lektora</h2>
       <p class="section-subtitle">Jako lektor budete moci vytvářet kurzy, přidávat materiály a kvízy a psát do informačního kanálu. Studenti se nemusí registrovat.</p>
       <form class="card reg-form" id="reg-form" novalidate style="gap:1rem">
-        <label class="review-field">Uživatelské jméno
+        <label class="review-field">Přihlašovací jméno
           <input id="r-u" class="form-input" type="text" autocomplete="username" maxlength="${rules.usernameMax}" required aria-describedby="r-u-hint">
-          <span class="form-hint" id="r-u-hint">${rules.usernameMin}–${rules.usernameMax} znaků: písmena bez diakritiky, číslice, tečka, podtržítko, pomlčka. Zobrazí se u vašich kurzů jako jméno lektora.</span>
+          <span class="form-hint" id="r-u-hint">${rules.usernameMin}–${rules.usernameMax} znaků: písmena bez diakritiky, číslice, tečka, podtržítko, pomlčka. Slouží k přihlášení; zobrazované jméno si můžete upravit v profilu.</span>
         </label>
         <label class="review-field">Heslo
           <input id="r-p" class="form-input" type="password" autocomplete="new-password" maxlength="${rules.passwordMax}" required aria-describedby="r-p-hint">
@@ -70,9 +70,9 @@ async function viewRegister() {
     err.textContent = '';
     const name = u.value.trim();
     if (name.length < rules.usernameMin || name.length > rules.usernameMax)
-      { err.textContent = `Uživatelské jméno musí mít ${rules.usernameMin} až ${rules.usernameMax} znaků.`; u.focus(); return; }
+      { err.textContent = `Přihlašovací jméno musí mít ${rules.usernameMin} až ${rules.usernameMax} znaků.`; u.focus(); return; }
     if (!/^[A-Za-z0-9_.-]+$/.test(name))
-      { err.textContent = 'Uživatelské jméno smí obsahovat jen písmena bez diakritiky, číslice, tečku, podtržítko a pomlčku.'; u.focus(); return; }
+      { err.textContent = 'Přihlašovací jméno smí obsahovat jen písmena bez diakritiky, číslice, tečku, podtržítko a pomlčku.'; u.focus(); return; }
     if (p.value.length < rules.passwordMin)
       { err.textContent = `Heslo musí mít alespoň ${rules.passwordMin} znaků.`; p.focus(); return; }
     if (p.value !== p2.value)

@@ -39,17 +39,24 @@ async function viewCourseDetail(uuid) {
   $('#app').innerHTML = `<div class="section"><div class="empty">Načítám kurz…</div></div>`;
 
   try {
-    const r = await api('/api/courses/' + encodeURIComponent(uuid));
+    const encodedId = encodeURIComponent(uuid);
+    const [r, lr] = await Promise.all([
+      api('/api/courses/' + encodedId),
+      api('/api/courses/' + encodedId + '/lecturer').catch(() => null),
+    ]);
     if (!r.ok) {
       $('#app').innerHTML = `
         <div class="section">
-          <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
+          <a href="/courses" data-link style="color:var(--blue-text);font-weight:600">&larr; Zpět na kurzy</a>
           <h2 style="margin-top:1rem">Kurz nenalezen</h2>
         </div>`;
       return;
     }
 
-    const c = await r.json();
+    const [c, lecturer] = await Promise.all([
+      r.json(),
+      lr && lr.ok ? lr.json().catch(() => null) : null,
+    ]);
 
     /* Pomocná funkce pro řádek metadat */
     const metaItem = (label, value) => value ? `
@@ -59,10 +66,11 @@ async function viewCourseDetail(uuid) {
       </div>` : '';
 
     const isClosed = isCourseClosed(c.closedAt);
+    const teacherName = (lecturer && lecturer.displayName) || c.teacher;
 
     const metaRows = [
       c.subject ? `<div class="course-meta-item"><span class="meta-label">Předmět</span><span class="meta-value">${esc(c.subject)}</span></div>` : '',
-      metaItem('Lektor', c.teacher),
+      metaItem('Lektor', teacherName),
       c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)}</span></div>` : '',
       c.language ? `<div class="course-meta-item"><span class="meta-label">Jazyk</span><span class="meta-value">${courseLangBadge(c.language)}</span></div>` : '',
       metaItem(isClosed ? 'Uzavřen dne' : 'Datum uzavření', formatDate(c.closedAt)),
@@ -84,7 +92,7 @@ async function viewCourseDetail(uuid) {
 
     $('#app').innerHTML = `
       <div class="section">
-        <a href="/courses" data-link style="color:var(--blue);font-weight:600">&larr; Zpět na kurzy</a>
+        <a href="/courses" data-link style="color:var(--blue-text);font-weight:600">&larr; Zpět na kurzy</a>
         ${bannerHtml}
         <h2 class="section-title" style="margin-top:1rem" translate="no">
           ${esc(c.name)}
@@ -125,7 +133,7 @@ async function viewCourseDetail(uuid) {
         <div id="review-section"></div>
       </div>`;
     if (!isClosed) bindQuizzes($('#quiz-section'), c.quizzes || []);
-    mountLecturer($('#lecturer-section'), c.uuid);
+    mountLecturer($('#lecturer-section'), c.uuid, lecturer);
     mountFeed($('#feed-section'), c.uuid);
     mountReviews($('#review-section'), c);
     $('#rating-link').addEventListener('click', e => {

@@ -177,31 +177,31 @@ I18N.addFaq('sk', {
   ]},
   lektori: { title: 'Pre lektorov', items: [
     ['Ako sa ako lektor prihlásim?',
-     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa ako lektor</a> a zadajte používateľské meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong>, tlačidlo <strong>Odhlásiť</strong> a úplne vpravo okrúhla <strong>profilová fotka</strong>, ktorá vedie na váš profil.</p>
+     `<p>Kliknite v hornej lište na <a href="/login" data-link>Prihlásiť sa ako lektor</a> a zadajte prihlasovacie meno a heslo lektorského účtu. Po prihlásení sa v lište objaví odkaz <strong>Dashboard</strong>, tlačidlo <strong>Odhlásiť</strong> a úplne vpravo okrúhla <strong>profilová fotka</strong>, ktorá vedie na váš profil.</p>
       <p>Nemáte účet? <a href="/register" data-link>Zaregistrujte sa</a>. Predvolený lektorský účet testovacej inštalácie nájdete v súbore <code>README.md</code> projektu.</p>`],
     ['Ako si upravím svoj profil?',
      `<p>Kliknite v lište vpravo na svoju okrúhlu <strong>profilovú fotku</strong> (ak žiadnu nemáte, zobrazia sa namiesto nej písmená). Otvorí sa stránka <a href="/profile" data-link>Môj profil</a> a tlačidlom <strong>Upraviť profil</strong> môžete zmeniť:</p>
       <ul>
-        <li><strong>zobrazované meno</strong> (najviac 80 znakov),</li>
+        <li><strong>meno</strong> (najviac 80 znakov),</li>
         <li><strong>krátke predstavenie</strong> „o mne“ (najviac 1000 znakov),</li>
         <li><strong>profilovú fotku</strong> (PNG, JPG, GIF alebo WebP, najviac 5 MB); fotku možno aj odstrániť.</li>
       </ul>
-      <p>Fotka, meno a predstavenie sa zobrazujú verejne v okienku <em>O lektorovi</em> v detaile vašich kurzov. Prihlasovacie používateľské meno sa tým nemení.</p>`],
+      <p>Fotka, meno a predstavenie sa zobrazujú verejne v okienku <em>O lektorovi</em> v detaile vašich kurzov. Prihlasovacie meno sa tým nemení.</p>`],
     ['Ako sa zaregistrujem ako lektor?',
      `<ol>
         <li>Na stránke <a href="/login" data-link>Prihlásenie</a> kliknite na <strong>Zaregistrujte sa</strong> (alebo otvorte rovno <a href="/register" data-link>Registráciu</a>).</li>
-        <li>Zvoľte <strong>používateľské meno</strong> a <strong>heslo</strong> a heslo zadajte druhýkrát na kontrolu.</li>
+        <li>Zvoľte <strong>prihlasovacie meno</strong> a <strong>heslo</strong> a heslo zadajte druhýkrát na kontrolu.</li>
         <li>Kliknite na <strong>Zaregistrovať sa</strong>. Hneď budete prihlásení a otvorí sa váš Dashboard, kde môžete založiť prvý kurz.</li>
       </ol>
       <p>Nepotrebujete e-mail ani žiadne ďalšie údaje. Študenti sa registrovať nemusia, registrácia je len pre lektorov.</p>`],
-    ['Aké musí byť používateľské meno a heslo?',
+    ['Aké musí byť prihlasovacie meno a heslo?',
      `<ul>
-        <li><strong>Používateľské meno:</strong> 3 až 30 znakov, povolené sú písmená bez diakritiky (a–z), číslice, bodka, podčiarkovník a pomlčka. Meno sa zobrazuje verejne pri vašich kurzoch ako meno lektora, takže nepoužívajte nič, čo nechcete zverejniť. Veľkosť písmen sa pri kontrole obsadenosti nerozlišuje, takže „Anna“ a „anna“ sú pre portál rovnaké meno.</li>
-        <li><strong>Heslo:</strong> 8 až 128 znakov a nesmie byť rovnaké ako používateľské meno. Odporúčame dlhšie heslo (12 a viac znakov), ideálne unikátne, ktoré inde nepoužívate. Ukazovateľ sily pod poľom je len orientačný.</li>
+        <li><strong>Prihlasovacie meno:</strong> 3 až 30 znakov, povolené sú písmená bez diakritiky (a–z), číslice, bodka, podčiarkovník a pomlčka. Slúži na prihlásenie; verejné meno si môžete upraviť v profile. Veľkosť písmen sa pri kontrole obsadenosti nerozlišuje, takže „Anna“ a „anna“ sú pre portál rovnaké meno.</li>
+        <li><strong>Heslo:</strong> 8 až 128 znakov a nesmie byť rovnaké ako prihlasovacie meno. Odporúčame dlhšie heslo (12 a viac znakov), ideálne unikátne, ktoré inde nepoužívate. Ukazovateľ sily pod poľom je len orientačný.</li>
       </ul>`],
     ['Prečo sa mi nedarí zaregistrovať?',
      `<ul>
-        <li><strong>„Toto používateľské meno je už obsadené“</strong> – zvoľte iné.</li>
+        <li><strong>„Toto prihlasovacie meno je už obsadené“</strong> – zvoľte iné.</li>
         <li><strong>Heslá sa nezhodujú</strong> alebo je heslo kratšie ako 8 znakov.</li>
         <li><strong>Meno obsahuje nepovolený znak</strong>, napríklad mäkčeň, čiarku alebo medzeru.</li>
         <li><strong>Príliš veľa pokusov</strong> – z jednej adresy je z bezpečnostných dôvodov povolených 10 pokusov o registráciu za hodinu.</li>
@@ -233,7 +233,7 @@ I18N.addFaq('sk', {
      `<p>Iba jedinú technickú cookie <code>sid</code>, a to výhradne po <strong>prihlásení lektora</strong>. Slúži na udržanie prihlásenia, je označená ako <em>HttpOnly</em> (skripty na stránke ju neprečítajú) a po 8 hodinách vyprší. Bežní návštevníci žiadne cookies nedostanú a nie sú sledovaní.</p>`],
     ['Aké osobné údaje o mne portál ukladá?',
      `<p><strong>Študenti:</strong> žiadne. Kvízy sú anonymné a obľúbené kurzy zostávajú len vo vašom prehliadači. Recenzia obsahuje len meno, ktoré sami zadáte (alebo „Anonym“).</p>
-      <p><strong>Lektori:</strong> používateľské meno, dátum registrácie a heslo, ktoré sa neukladá v čitateľnej podobe, ale len ako hash. Nezisťuje sa e-mail ani iný kontakt.</p>`],
+      <p><strong>Lektori:</strong> prihlasovacie meno, dátum registrácie a heslo, ktoré sa neukladá v čitateľnej podobe, ale len ako hash. Nezisťuje sa e-mail ani iný kontakt.</p>`],
     ['Ako sú chránené dáta a heslá?',
      `<ul>
         <li>Heslá lektorov sa neukladajú v čitateľnej podobe, ale ako hash (algoritmus scrypt).</li>

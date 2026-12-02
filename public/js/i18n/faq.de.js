@@ -177,31 +177,31 @@ I18N.addFaq('de', {
   ]},
   lektori: { title: 'Für die Kursleitung', items: [
     ['Wie melde ich mich als Kursleitung an?',
-     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Als Kursleitung anmelden</a> und geben Sie Benutzername und Passwort eines Kursleitungskontos ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong>, die Schaltfläche <strong>Abmelden</strong> und ganz rechts ein rundes <strong>Profilbild</strong>, das zu Ihrem Profil führt.</p>
+     `<p>Klicken Sie in der oberen Leiste auf <a href="/login" data-link>Als Kursleitung anmelden</a> und geben Sie Anmeldename und Passwort eines Kursleitungskontos ein. Nach der Anmeldung erscheinen in der Leiste der Link <strong>Dashboard</strong>, die Schaltfläche <strong>Abmelden</strong> und ganz rechts ein rundes <strong>Profilbild</strong>, das zu Ihrem Profil führt.</p>
       <p>Noch kein Konto? <a href="/register" data-link>Registrieren Sie sich</a>. Das Standardkonto der Testinstallation finden Sie in der Datei <code>README.md</code> des Projekts.</p>`],
     ['Wie bearbeite ich mein Profil?',
      `<p>Klicken Sie rechts in der Leiste auf Ihr rundes <strong>Profilbild</strong> (haben Sie keines, werden stattdessen Buchstaben angezeigt). Es öffnet sich die Seite <a href="/profile" data-link>Mein Profil</a> und mit der Schaltfläche <strong>Profil bearbeiten</strong> können Sie ändern:</p>
       <ul>
-        <li>den <strong>Anzeigenamen</strong> (höchstens 80 Zeichen),</li>
+        <li>den <strong>Namen</strong> (höchstens 80 Zeichen),</li>
         <li>die kurze Vorstellung <strong>„Über mich“</strong> (höchstens 1000 Zeichen),</li>
         <li>das <strong>Profilbild</strong> (PNG, JPG, GIF oder WebP, höchstens 5 MB); das Bild lässt sich auch entfernen.</li>
       </ul>
-      <p>Bild, Name und Vorstellung werden öffentlich im Feld <em>Über die Kursleitung</em> auf der Seite Ihrer Kurse angezeigt. Ihr Anmelde-Benutzername ändert sich dadurch nicht.</p>`],
+      <p>Bild, Name und Vorstellung werden öffentlich im Feld <em>Über die Kursleitung</em> auf der Seite Ihrer Kurse angezeigt. Ihr Anmeldename ändert sich dadurch nicht.</p>`],
     ['Wie registriere ich mich als Kursleitung?',
      `<ol>
         <li>Klicken Sie auf der Seite <a href="/login" data-link>Anmeldung</a> auf <strong>Registrieren Sie sich</strong> (oder öffnen Sie direkt die <a href="/register" data-link>Registrierung</a>).</li>
-        <li>Wählen Sie einen <strong>Benutzernamen</strong> und ein <strong>Passwort</strong> und geben Sie das Passwort zur Kontrolle ein zweites Mal ein.</li>
+        <li>Wählen Sie einen <strong>Anmeldenamen</strong> und ein <strong>Passwort</strong> und geben Sie das Passwort zur Kontrolle ein zweites Mal ein.</li>
         <li>Klicken Sie auf <strong>Registrieren</strong>. Sie sind sofort angemeldet und Ihr Dashboard öffnet sich, in dem Sie den ersten Kurs anlegen können.</li>
       </ol>
       <p>Sie brauchen weder E-Mail noch weitere Angaben. Lernende müssen sich nicht registrieren, die Registrierung ist nur für Kursleitungen.</p>`],
-    ['Wie müssen Benutzername und Passwort beschaffen sein?',
+    ['Wie müssen Anmeldename und Passwort beschaffen sein?',
      `<ul>
-        <li><strong>Benutzername:</strong> 3 bis 30 Zeichen; erlaubt sind Buchstaben ohne Akzente (a–z), Ziffern, Punkt, Unterstrich und Bindestrich. Der Name wird öffentlich bei Ihren Kursen als Name der Kursleitung angezeigt, verwenden Sie also nichts, was Sie nicht veröffentlichen möchten. Bei der Prüfung, ob ein Name vergeben ist, wird die Groß- und Kleinschreibung nicht unterschieden, „Anna“ und „anna“ sind für das Portal also derselbe Name.</li>
-        <li><strong>Passwort:</strong> 8 bis 128 Zeichen und es darf nicht mit dem Benutzernamen identisch sein. Wir empfehlen ein längeres Passwort (12 und mehr Zeichen), idealerweise ein einzigartiges, das Sie sonst nirgends verwenden. Die Stärkeanzeige unter dem Feld ist nur ein Richtwert.</li>
+        <li><strong>Anmeldename:</strong> 3 bis 30 Zeichen; erlaubt sind Buchstaben ohne Akzente (a–z), Ziffern, Punkt, Unterstrich und Bindestrich. Er dient zur Anmeldung; Ihren öffentlichen Namen können Sie im Profil ändern. Bei der Prüfung, ob ein Name vergeben ist, wird die Groß- und Kleinschreibung nicht unterschieden, „Anna“ und „anna“ sind für das Portal also derselbe Name.</li>
+        <li><strong>Passwort:</strong> 8 bis 128 Zeichen und es darf nicht mit dem Anmeldenamen identisch sein. Wir empfehlen ein längeres Passwort (12 und mehr Zeichen), idealerweise ein einzigartiges, das Sie sonst nirgends verwenden. Die Stärkeanzeige unter dem Feld ist nur ein Richtwert.</li>
       </ul>`],
     ['Warum gelingt mir die Registrierung nicht?',
      `<ul>
-        <li><strong>„Dieser Benutzername ist bereits vergeben“</strong> – wählen Sie einen anderen.</li>
+        <li><strong>„Dieser Anmeldename ist bereits vergeben“</strong> – wählen Sie einen anderen.</li>
         <li><strong>Die Passwörter stimmen nicht überein</strong> oder das Passwort ist kürzer als 8 Zeichen.</li>
         <li><strong>Der Name enthält ein unzulässiges Zeichen</strong>, zum Beispiel einen Akzent, ein Komma oder ein Leerzeichen.</li>
         <li><strong>Zu viele Versuche</strong> – aus Sicherheitsgründen sind von einer Adresse 10 Registrierungsversuche pro Stunde erlaubt.</li>
@@ -233,7 +233,7 @@ I18N.addFaq('de', {
      `<p>Nur ein einziges technisches Cookie <code>sid</code>, und zwar ausschließlich nach der <strong>Anmeldung der Kursleitung</strong>. Es dient dazu, die Anmeldung aufrechtzuerhalten, ist als <em>HttpOnly</em> gekennzeichnet (Skripte auf der Seite können es nicht lesen) und läuft nach 8 Stunden ab. Normale Besucher erhalten keine Cookies und werden nicht verfolgt.</p>`],
     ['Welche persönlichen Daten speichert das Portal über mich?',
      `<p><strong>Lernende:</strong> keine. Quizze sind anonym und Lieblingskurse bleiben nur in Ihrem Browser. Eine Bewertung enthält nur den Namen, den Sie selbst eingeben (oder „Anonym“).</p>
-      <p><strong>Kursleitungen:</strong> Benutzername, Registrierungsdatum und Passwort, das nicht in lesbarer Form, sondern nur als Hash gespeichert wird. E-Mail oder andere Kontaktdaten werden nicht erhoben.</p>`],
+      <p><strong>Kursleitungen:</strong> Anmeldename, Registrierungsdatum und Passwort, das nicht in lesbarer Form, sondern nur als Hash gespeichert wird. E-Mail oder andere Kontaktdaten werden nicht erhoben.</p>`],
     ['Wie sind Daten und Passwörter geschützt?',
      `<ul>
         <li>Die Passwörter der Kursleitungen werden nicht in lesbarer Form, sondern als Hash gespeichert (Algorithmus scrypt).</li>

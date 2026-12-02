@@ -60,7 +60,7 @@ async function openCourseModal(uuid, me) {
 
   const authorBanner = isAuthor ? '' : `
     <div class="card" style="margin-bottom:1rem;background:var(--blue-tint);border:1px solid var(--blue-line)">
-      <p style="margin:0;color:var(--blue)">
+      <p style="margin:0;color:var(--blue-text)">
         ⚠️ <strong>Tento kurz vytvořil lektor ${esc(course.teacher || 'jiný lektor')}.</strong>
         Materiály, kvízy a příspěvky může přidávat, upravovat a mazat pouze autor kurzu.
       </p>
@@ -87,7 +87,7 @@ async function openCourseModal(uuid, me) {
           <input id="m-url" class="form-input" type="url" placeholder="https://…" maxlength="2048">
         </div>
 
-        <p id="mat-err" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
+        <p id="mat-err" style="color:var(--danger-text);font-size:.9rem;min-height:1.2em"></p>
         <div style="display:flex;gap:.5rem">
           <button class="btn-blue" id="mat-save" type="submit">+ Přidat materiál</button>
           <button class="btn-blue" id="mat-cancel" type="button"

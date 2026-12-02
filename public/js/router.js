@@ -37,8 +37,8 @@ document.addEventListener('click', e => {
   const nav = document.querySelector('nav');
   if (!nav) return;
   if (e.target.closest('#nav-toggle')) { setNavOpen(!nav.classList.contains('nav-open')); return; }
-  // kliknutí na odkaz / tlačítko v menu nebo mimo menu ho zavře
-  if (!nav.contains(e.target) || e.target.closest('.nav-links a, .nav-links button')) setNavOpen(false);
+  // kliknutí na odkaz / tlačítko v menu nebo mimo menu ho zavře (přepínač motivu menu nezavře)
+  if (!nav.contains(e.target) || e.target.closest('.nav-links a, .nav-links button:not(#theme-toggle)')) setNavOpen(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setNavOpen(false); });
 window.addEventListener('resize', () => { if (window.innerWidth > 768) setNavOpen(false); });

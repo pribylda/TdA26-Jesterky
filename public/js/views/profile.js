@@ -31,11 +31,12 @@ function showProfile(p, flash = '') {
       <div class="card profile-card">
         ${avatarHtml(p, 'xl')}
         <div class="profile-info">
+          <span class="profile-kicker">Jméno</span>
           <h3 class="profile-name" translate="no">${esc(p.displayName)}</h3>
-          <p class="profile-username" translate="no">@${esc(p.username)}</p>
+          <p class="profile-username">Přihlašovací jméno: <strong translate="no">${esc(p.username)}</strong></p>
           ${p.bio
-            ? `<p class="profile-bio" translate="no">${esc(p.bio)}</p>`
-            : `<p class="profile-bio profile-bio-empty">Zatím jste o sobě nic nenapsali.</p>`}
+      ? `<p class="profile-bio" translate="no">${esc(p.bio)}</p>`
+      : `<p class="profile-bio profile-bio-empty">Zatím jste o sobě nic nenapsali.</p>`}
           <div class="card-actions">
             <button type="button" class="btn-blue" id="btn-edit-profile">Upravit profil</button>
             <a class="btn-blue" href="/dashboard" data-link>Dashboard</a>
@@ -64,13 +65,15 @@ function editProfile(p) {
             ${p.avatarUrl ? `<label class="profile-remove"><input type="checkbox" id="pf-remove"> Odebrat současnou fotku</label>` : ''}
           </div>
         </div>
+        <label for="pf-username" class="profile-label">Přihlašovací jméno</label>
+        <input id="pf-username" class="form-input" value="${esc(p.username)}" disabled translate="no">
         <label for="pf-name" class="profile-label">Jméno</label>
         <input id="pf-name" class="form-input" maxlength="${NAME_MAX}" value="${esc(p.displayName)}" translate="no">
         <label for="pf-bio" class="profile-label">O mně</label>
         <textarea id="pf-bio" class="form-input" rows="6" maxlength="${BIO_MAX}" style="resize:vertical"
                   placeholder="Napište pár vět o sobě, svém oboru a výuce…">${esc(p.bio)}</textarea>
         <p class="form-hint profile-count" translate="no"><span id="pf-count">0</span> / ${BIO_MAX}</p>
-        <p id="pf-err" style="color:var(--danger);font-size:.9rem;min-height:1.2em"></p>
+        <p id="pf-err" style="color:var(--danger-text);font-size:.9rem;min-height:1.2em"></p>
         <div class="card-actions">
           <button class="btn-blue" id="pf-save" type="submit">Uložit profil</button>
           <button class="btn-blue" id="pf-cancel" type="button" style="background:var(--text-muted)">Zrušit</button>
@@ -138,12 +141,15 @@ function editProfile(p) {
 
 
 /** Okénko „O lektorovi“ v detailu kurzu (fotka, jméno, popis). Když lektora nelze načíst, nic se nezobrazí. */
-async function mountLecturer(el, courseId) {
+async function mountLecturer(el, courseId, preloaded) {
   try {
-    const r = await api('/api/courses/' + encodeURIComponent(courseId) + '/lecturer');
-    if (!r.ok) return;
-    const p = await r.json();
-    if (!el.isConnected) return;               // uživatel mezitím odešel na jinou stránku
+    let p = preloaded;
+    if (p === undefined) {
+      const r = await api('/api/courses/' + encodeURIComponent(courseId) + '/lecturer');
+      if (!r.ok) return;
+      p = await r.json();
+    }
+    if (!p || !el || !el.isConnected) return;               // uživatel mezitím odešel na jinou stránku
     el.innerHTML = `
       <h3 class="materials-title">
         <img src="/static/assets/TdA _ Icons/vector/vector-black/duck-black.svg" alt="">
@@ -154,8 +160,8 @@ async function mountLecturer(el, courseId) {
         <div class="profile-info">
           <h4 class="profile-name lecturer-name" translate="no">${esc(p.displayName)}</h4>
           ${p.bio
-            ? `<p class="profile-bio" translate="no">${esc(p.bio)}</p>`
-            : `<p class="profile-bio profile-bio-empty">Lektor zatím o sobě nic nenapsal.</p>`}
+        ? `<p class="profile-bio" translate="no">${esc(p.bio)}</p>`
+        : `<p class="profile-bio profile-bio-empty">Lektor zatím o sobě nic nenapsal.</p>`}
         </div>
       </div>`;
   } catch { /* okénko je doplňkové – při chybě se prostě nezobrazí */ }
