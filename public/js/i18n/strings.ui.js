@@ -99,6 +99,7 @@ Novinky v kurzu ¦ Course news ¦ Neuigkeiten im Kurs ¦ Novinky v kurze ¦ Nowo
 Studijní materiály ¦ Study materials ¦ Lernmaterialien ¦ Študijné materiály ¦ Materiały do nauki
 Kvízy ¦ Quizzes ¦ Quizze ¦ Kvízy ¦ Quizy
 Recenze kurzu ¦ Course reviews ¦ Kursbewertungen ¦ Recenzie kurzu ¦ Recenzje kursu
+Obsah kurzu ¦ Course contents ¦ Kursinhalt ¦ Obsah kurzu ¦ Zawartość kursu
 K tomuto kurzu zatím nejsou žádné materiály. ¦ This course has no materials yet. ¦ Zu diesem Kurs gibt es noch keine Materialien. ¦ K tomuto kurzu zatiaľ nie sú žiadne materiály. ¦ Ten kurs nie ma jeszcze żadnych materiałów.
 Stahování uzavřeno ¦ Downloads closed ¦ Download geschlossen ¦ Sťahovanie uzavreté ¦ Pobieranie zamknięte
 Kurz je již uzavřen, soubory nelze stahovat ¦ The course is closed, files cannot be downloaded ¦ Der Kurs ist geschlossen, Dateien können nicht heruntergeladen werden ¦ Kurz je už uzavretý, súbory sa nedajú sťahovať ¦ Kurs jest już zamknięty, plików nie można pobierać

@@ -67,10 +67,12 @@ async function viewCourseDetail(uuid) {
 
     const isClosed = isCourseClosed(c.closedAt);
     const teacherName = (lecturer && lecturer.displayName) || c.teacher;
+    const materialsList = c.materials || [];
+    const quizzesList = c.quizzes || [];
 
     const metaRows = [
-      c.subject ? `<div class="course-meta-item"><span class="meta-label">Předmět</span><span class="meta-value">${esc(c.subject)}</span></div>` : '',
       metaItem('Lektor', teacherName),
+      c.subject ? `<div class="course-meta-item"><span class="meta-label">Předmět</span><span class="meta-value">${esc(c.subject)}</span></div>` : '',
       c.difficulty ? `<div class="course-meta-item"><span class="meta-label">Obtížnost</span><span class="meta-value">${diffBadge(c.difficulty)}</span></div>` : '',
       c.language ? `<div class="course-meta-item"><span class="meta-label">Jazyk</span><span class="meta-value">${courseLangBadge(c.language)}</span></div>` : '',
       metaItem(isClosed ? 'Uzavřen dne' : 'Datum uzavření', formatDate(c.closedAt)),
@@ -78,12 +80,12 @@ async function viewCourseDetail(uuid) {
     ].join('');
 
     const bannerHtml = c.imageUrl
-      ? `<div class="course-detail-banner ${isClosed ? 'is-closed' : ''}">
+      ? `<div class="course-detail-banner cd-cover ${isClosed ? 'is-closed' : ''}">
            <img src="${esc(c.imageUrl)}" alt="${esc(c.name)}"
                 onerror="this.style.display='none'; this.parentElement.classList.add('card-thumb-default');">
            ${isClosed ? '<span class="thumb-closed-badge">🔒 Kurz je již uzavřen</span>' : ''}
          </div>`
-      : `<div class="course-detail-banner card-thumb-default ${isClosed ? 'is-closed' : ''}">
+      : `<div class="course-detail-banner cd-cover card-thumb-default ${isClosed ? 'is-closed' : ''}">
            <img class="card-thumb-icon"
                 src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
                 alt="Think different Academy">
@@ -91,54 +93,123 @@ async function viewCourseDetail(uuid) {
          </div>`;
 
     $('#app').innerHTML = `
-      <div class="section">
-        <a href="/courses" data-link style="color:var(--blue-text);font-weight:600">&larr; Zpět na kurzy</a>
-        ${bannerHtml}
-        <h2 class="section-title" style="margin-top:1rem" translate="no">
-          ${esc(c.name)}
-        </h2>
-        <div class="detail-actions">
-          ${favButtonHtml(c.uuid, true)}
-          <a class="rating-link" href="#reviews-section" id="rating-link">${c.reviewsCount
-        ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
-        : 'Zatím bez recenzí – buďte první'}</a>
+      <section class="hero course-hero${isClosed ? ' is-closed-hero' : ''}">
+        <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cd-hero-inner">
+          <a class="cd-back" href="/courses" data-link>&larr; Zpět na kurzy</a>
+          <div class="cd-hero-grid">
+            <div class="cd-hero-main">
+              <div class="cd-badges">
+                ${c.subject ? `<span class="cd-subject">${esc(c.subject)}</span>` : ''}
+                ${c.difficulty ? diffBadge(c.difficulty) : ''}
+                ${c.language ? courseLangBadge(c.language) : ''}
+              </div>
+              <h1 class="cd-title" translate="no">${esc(c.name)}</h1>
+              <p class="cd-desc"${c.description ? ' translate="no"' : ''}>${esc(c.description) || 'Bez popisu.'}</p>
+              <div class="detail-actions cd-hero-actions">
+                ${favButtonHtml(c.uuid, true)}
+                <a class="rating-link cd-rating-pill" href="#reviews-section" id="rating-link">${c.reviewsCount
+                  ? `${starsHtml(c.ratingAverage)} <strong>${I18N.decimal(c.ratingAverage)}</strong> · ${c.reviewsCount} ${plural(c.reviewsCount, 'recenze', 'recenze', 'recenzí')}`
+                  : 'Zatím bez recenzí – buďte první'}</a>
+              </div>
+            </div>
+            <div class="cd-hero-media">
+              ${bannerHtml}
+            </div>
+          </div>
         </div>
-        <p class="section-subtitle"${c.description ? ' translate="no"' : ''}>${esc(c.description) || 'Bez popisu.'}</p>
-        ${metaRows ? `<div class="course-meta-grid">${metaRows}</div>` : ''}
+      </section>
 
-        <div id="lecturer-section"></div>
+      <div class="cd-facts-wrap">
+        ${metaRows ? `<div class="course-meta-grid cd-facts-bar">${metaRows}</div>` : ''}
+      </div>
 
-        <h3 class="materials-title">
-          <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">
-          Novinky v kurzu
-        </h3>
-        <div id="feed-section"></div>
+      <div class="section cd-wrap">
+        <div class="cd-jump" role="navigation" aria-label="Obsah kurzu">
+          <button type="button" class="chip cd-jump-btn" data-jump="#materials-section">
+            <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
+            <span>Studijní materiály</span>
+            <span class="cd-jump-count" translate="no">${materialsList.length}</span>
+          </button>
+          <button type="button" class="chip cd-jump-btn" data-jump="#quizzes-section">
+            <img src="/static/assets/TdA _ Icons/vector/vector-black/t-play-black.svg" alt="">
+            <span>Kvízy</span>
+            <span class="cd-jump-count" translate="no">${quizzesList.length}</span>
+          </button>
+          <button type="button" class="chip cd-jump-btn" data-jump="#feed-wrap">
+            <img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt="">
+            <span>Novinky v kurzu</span>
+          </button>
+          <button type="button" class="chip cd-jump-btn" data-jump="#reviews-section">
+            <span class="cd-jump-star" aria-hidden="true">★</span>
+            <span>Recenze kurzu</span>
+          </button>
+        </div>
 
-        <h3 class="materials-title">
-          <img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt="">
-          Studijní materiály
-        </h3>
-        ${renderMaterials(c.materials || [], isClosed)}
+        <div class="cd-layout">
+          <div class="cd-main">
+            <section class="cd-panel" id="materials-section" aria-labelledby="materials-heading">
+              <div class="cd-panel-head">
+                <h2 class="materials-title cd-sec-title" id="materials-heading">
+                  <span class="cd-sec-icon"><img src="/static/assets/TdA _ Icons/vector/vector-black/files-black.svg" alt=""></span>
+                  <span>Studijní materiály</span>
+                </h2>
+                <span class="cd-sec-count" translate="no">${materialsList.length}</span>
+              </div>
+              ${renderMaterials(materialsList, isClosed)}
+            </section>
 
-        <h3 class="materials-title">
-          <img src="/static/assets/TdA _ Icons/vector/vector-black/t-play-black.svg" alt="">
-          Kvízy
-        </h3>
-        <div id="quiz-section">${renderQuizzes(c.quizzes || [], isClosed)}</div>
+            <section class="cd-panel" id="quizzes-section" aria-labelledby="quizzes-heading">
+              <div class="cd-panel-head">
+                <h2 class="materials-title cd-sec-title" id="quizzes-heading">
+                  <span class="cd-sec-icon"><img src="/static/assets/TdA _ Icons/vector/vector-black/t-play-black.svg" alt=""></span>
+                  <span>Kvízy</span>
+                </h2>
+                <span class="cd-sec-count" translate="no">${quizzesList.length}</span>
+              </div>
+              <div id="quiz-section">${renderQuizzes(quizzesList, isClosed)}</div>
+            </section>
 
-        <h3 class="materials-title" id="reviews-section">
-          <span class="reviews-title-icon" aria-hidden="true">★</span>
-          Recenze kurzu
-        </h3>
-        <div id="review-section"></div>
+            <section class="cd-panel" id="reviews-panel" aria-labelledby="reviews-section">
+              <div class="cd-panel-head">
+                <h2 class="materials-title cd-sec-title" id="reviews-section">
+                  <span class="cd-sec-icon cd-sec-star" aria-hidden="true">★</span>
+                  <span>Recenze kurzu</span>
+                </h2>
+              </div>
+              <div id="review-section"></div>
+            </section>
+          </div>
+
+          <aside class="cd-side">
+            <div id="lecturer-section"></div>
+
+            <section class="cd-panel cd-side-panel" id="feed-wrap" aria-labelledby="feed-heading">
+              <div class="cd-panel-head">
+                <h2 class="materials-title cd-sec-title" id="feed-heading">
+                  <span class="cd-sec-icon"><img src="/static/assets/TdA _ Icons/vector/vector-black/activities-black.svg" alt=""></span>
+                  <span>Novinky v kurzu</span>
+                </h2>
+              </div>
+              <div id="feed-section"></div>
+            </section>
+          </aside>
+        </div>
       </div>`;
-    if (!isClosed) bindQuizzes($('#quiz-section'), c.quizzes || []);
+    if (!isClosed) bindQuizzes($('#quiz-section'), quizzesList);
     mountLecturer($('#lecturer-section'), c.uuid, lecturer);
     mountFeed($('#feed-section'), c.uuid);
     mountReviews($('#review-section'), c);
+    const scrollMotion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     $('#rating-link').addEventListener('click', e => {
       e.preventDefault();
-      $('#reviews-section').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      $('#reviews-section').scrollIntoView({ behavior: scrollMotion });
+    });
+    document.querySelectorAll('.cd-jump-btn[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = $(btn.dataset.jump);
+        if (target) target.scrollIntoView({ behavior: scrollMotion });
+      });
     });
   } catch {
     $('#app').innerHTML = `<div class="section"><h2>Chyba při načítání kurzu.</h2></div>`;

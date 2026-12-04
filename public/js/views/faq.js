@@ -11,7 +11,7 @@ const FAQ = [
     items: [
       {
         q: 'Co je Think different Academy a k čemu tento web slouží?',
-        a: `<p>Think different Academy je nezisková organizace zaměřená na rozvoj kritického a kreativního myšlení. Tento web je její výukový portál: na jednom místě najdete <strong>kurzy</strong>, <strong>studijní materiály</strong>, <strong>kvízy</strong> a <strong>informační kanál</strong> s aktuálními zprávami od lektora.</p>
+        a: `<p>Think different Academy je nezisková organizace zaměřená na rozvoj kritického a kreativního myšlení. Tento web je její výukový portál: na jednom místě najdete <strong>kurzy</strong>, <strong>studijní materiály</strong>, <strong>kvízy</strong>, <strong>informační kanál</strong> s aktuálními zprávami od lektora i <strong>hodnocení a recenze</strong>.</p>
             <p>Cílem je učit se moderně a interaktivně, bez úmorného pročítání dlouhých odborných textů.</p>`,
       },
       {
@@ -26,16 +26,25 @@ const FAQ = [
       {
         q: 'Jak mám začít s prvním kurzem?',
         a: `<ol>
-              <li>V horní liště klikněte na <strong>Kurzy</strong> (nebo na úvodní stránce na <em>Prozkoumat kurzy</em>).</li>
-              <li>Vyberte kurz, který vás zaujal. Pomůže vám název, popisek, předmět a štítek obtížnosti.</li>
-              <li>V detailu kurzu si projděte <strong>materiály</strong>, vyzkoušejte <strong>kvíz</strong> a sledujte <strong>informační kanál</strong>.</li>
+              <li>V horní liště klikněte na <strong>Kurzy</strong> (nebo na úvodní stránce na <em>Prozkoumat kurzy</em> či na libovolný předmět nebo úroveň).</li>
+              <li>Vyberte kurz, který vás zaujal. Pomůže vám náhled, název, popisek, předmět, hodnocení a štítek obtížnosti.</li>
+              <li>V detailu kurzu najdete přehled základních údajů (jméno lektora, předmět, obtížnost, jazyk, termín uzavření a stav), tlačítka rychlé navigace i samotné <strong>Studijní materiály</strong>, <strong>Kvízy</strong>, kartu <strong>O lektorovi</strong>, <strong>Novinky v kurzu</strong> a <strong>Recenze kurzu</strong>.</li>
             </ol>
             <p>Pokud si nejste jistí úrovní, začněte kurzem se štítkem <em>Začátečník</em> nebo <em>Lehká</em>.</p>`,
       },
       {
         q: 'Na jakých zařízeních a v jakých prohlížečích web funguje?',
-        a: `<p>Web je responzivní a ověřený v Chromu na telefonu (šířka 375 px), tabletu (768 px) i počítači (1366 px). Na úzkých displejích (do 768 px) se navigace změní na tlačítko <strong>menu (☰)</strong>, které rozbalí odkazy pod lištou, a filtry na stránce Kurzy se zobrazí nad výpisem, takže se nemusíte posouvat do stran.</p>
+        a: `<p>Web je responzivní a ověřený v Chromu na telefonu (šířka 375 px), tabletu (768 px) i počítači (1366 px). Na úzkých displejích (do 768 px) se navigace změní na tlačítko <strong>menu (☰)</strong>, které rozbalí odkazy pod lištou, filtry na stránce Kurzy se zobrazí nad výpisem a v detailu kurzu se recenze přesunou na konec stránky, takže se nemusíte posouvat do stran.</p>
             <p>Používá se moderní JavaScript bez doplňků, proto doporučujeme aktuální verzi Chromu, Edge, Firefoxu nebo Safari.</p>`,
+      },
+      {
+        q: 'Jak přepnu jazyk stránky nebo tmavý a světlý režim?',
+        a: `<p>V pravé části horní lišty (na telefonu uvnitř rozbalovacího <strong>menu ☰</strong>) najdete dva přepínače:</p>
+            <ul>
+              <li><strong>Jazyk (CZ / EN / DE / SK / PL)</strong> – přeloží celé rozhraní, filtry, názvy předmětů, formáty dat i časté dotazy. Názvy, popisky, materiály, kvízy, příspěvky a recenze zadané uživateli zůstávají v původním jazyce kurzu.</li>
+              <li><strong>Světlý / tmavý režim</strong> – tlačítko s ikonou měsíce nebo slunce přepne barevný vzhled celého webu i logo v liště.</li>
+            </ul>
+            <p>Obě volby se ukládají do prohlížeče (localStorage), takže při příští návštěvě zůstanou zachované.</p>`,
       },
     ],
   },
@@ -54,7 +63,7 @@ const FAQ = [
               <li><strong>Kantor</strong> – zobrazí jen kurzy vybraného lektora.</li>
             </ul>
             <p>V každé skupině můžete zaškrtnout <strong>víc možností najednou</strong> (například Informatika i Design). Možnosti ze stejné skupiny se sčítají („nebo“), různé skupiny se kombinují („a zároveň“). Číslo u možnosti říká, kolik kurzů obsahuje.</p>
-            <p>Nad výpisem najdete počet nalezených kurzů, <strong>řazení</strong> (například podle termínu uzavření) a přepínač mřížky a seznamu. Zapnuté filtry se zobrazují jako štítky <em>Aktivní filtry</em>; každý lze jedním kliknutím odebrat a <strong>Vymazat vše</strong> zruší všechny. Výsledky se aktualizují hned.</p>`,
+            <p>Nad výpisem najdete počet nalezených kurzů, <strong>řazení</strong> (Nejnovější, Nejstarší, Od nejlépe hodnoceného, Datum uzavření) a přepínač mřížky a seznamu. Zapnuté filtry se zobrazují jako štítky <em>Aktivní filtry</em> a zapisují se i do adresy stránky, takže si odkaz můžete uložit nebo sdílet. Každý filtr lze jedním kliknutím odebrat a <strong>Vymazat vše</strong> zruší všechny. Výsledky se aktualizují hned.</p>`,
       },
       {
         q: 'Co znamenají štítky obtížnosti?',
@@ -73,23 +82,24 @@ const FAQ = [
         a: `<p>Každý kurz má <strong>termín uzavření</strong>. Po jeho uplynutí je kurz označen jako uzavřený a jeho náhledový obrázek se zobrazuje černobíle.</p>
             <p>U uzavřeného kurzu platí:</p>
             <ul>
-              <li>kurz, jeho popis, seznam materiálů, kvízy i informační kanál si dál můžete <strong>prohlížet</strong>,</li>
+              <li>kurz, jeho popis, seznam materiálů, kvízy, informační kanál i recenze si dál můžete <strong>prohlížet</strong>,</li>
               <li>běžní návštěvníci <strong>nemohou stahovat soubory</strong>,</li>
               <li>běžní návštěvníci <strong>nemohou vypracovávat kvízy</strong> (u kvízu se místo tlačítka zobrazí „Kvíz uzavřen“),</li>
               <li>autor kurzu k němu má přístup dál a může kurz prodloužit změnou termínu.</li>
-            </ul>`,
+            </ul>
+            <p>Po uplynutí <strong>30 dnů</strong> od data uzavření se uzavřený kurz z databáze automaticky smaže (včetně nahraných souborů, kvízů, novinek a recenzí).</p>`,
       },
       {
         q: 'Mohu se do uzavřeného kurzu znovu dostat?',
-        a: `<p>Kurz znovu otevře pouze jeho autor tím, že upraví <strong>termín uzavření</strong> na pozdější datum. Pokud potřebujete materiály z uzavřeného kurzu, požádejte o to lektora, jehož jméno je u kurzu uvedené.</p>`,
+        a: `<p>Kurz znovu otevře pouze jeho autor tím, že upraví <strong>termín uzavření</strong> na pozdější datum (pokud ještě neuplynulo 30 dnů a kurz nebyl smazán). Pokud potřebujete materiály z uzavřeného kurzu, požádejte o to lektora, jehož jméno je uvedené v informacích o kurzu i v kartě <em>O lektorovi</em>.</p>`,
       },
       {
         q: 'Proč na úvodní stránce vidím jen několik kurzů?',
-        a: `<p>Úvodní stránka ukazuje pouze šest nejnovějších kurzů jako ochutnávku. Kompletní nabídku včetně filtrů najdete v sekci <a href="/courses" data-link>Kurzy</a>.</p>`,
+        a: `<p>Úvodní stránka slouží jako přehled: nabízí vyhledávání, rotující <strong>Doporučený kurz</strong>, statistiky portálu, průvodce <em>Jak to funguje</em>, výběr až <strong>6 nejnovějších kurzů</strong> s rychlým filtrem předmětů, dlaždice úrovní a předmětů i vodorovný pás <em>Brzy se uzavírají</em>. Kompletní nabídku včetně všech filtrů najdete v sekci <a href="/courses" data-link>Kurzy</a>.</p>`,
       },
       {
         q: 'Co když kurz, který hledám, nevidím?',
-        a: `<p>Podívejte se na řádek <strong>Aktivní filtry</strong> nad výpisem – možná máte zapnutý některý z filtrů (předmět, jazyk, obtížnost, kantor, „Jen otevřené kurzy“ nebo „Jen oblíbené“). Odeberte ho kliknutím na štítek nebo použijte <strong>Vymazat vše</strong> v horní části panelu filtrů. Pokud kurz stále chybí, lektor ho možná ještě nezveřejnil, nebo byl smazán.</p>`,
+        a: `<p>Podívejte se na řádek <strong>Aktivní filtry</strong> nad výpisem – možná máte zapnutý některý z filtrů (předmět, jazyk, obtížnost, kantor, „Jen otevřené kurzy“ nebo „Jen oblíbené“). Odeberte ho kliknutím na štítek nebo použijte <strong>Vymazat vše</strong> v horní části panelu filtrů. Pokud kurz stále chybí, lektor ho možná ještě nezveřejnil, smazal ho, nebo už uplynulo 30 dnů od jeho uzavření.</p>`,
       },
     ],
   },
@@ -136,9 +146,9 @@ const FAQ = [
         q: 'Jak kvíz funguje?',
         a: `<ol>
               <li>V detailu kurzu u vybraného kvízu klikněte na <strong>Spustit kvíz</strong>.</li>
-              <li>Odpovězte na otázky. U některých vybíráte <em>jednu správnou odpověď</em> (kolečka), u jiných <em>všechny správné odpovědi</em> (zaškrtávací políčka). Typ otázky je vždy uvedený pod jejím zněním.</li>
+              <li>Volitelně můžete vyplnit <strong>Jméno</strong> (jinak se pokus uloží anonymně) a odpovězte na otázky. U některých vybíráte <em>jednu správnou odpověď</em> (kolečka), u jiných <em>všechny správné odpovědi</em> (zaškrtávací políčka). Typ otázky je vždy uvedený pod jejím zněním.</li>
               <li>Klikněte na <strong>Odeslat kvíz</strong>.</li>
-              <li>Okamžitě se zobrazí vaše skóre a u každé otázky vaše odpověď i správná odpověď. Správné odpovědi jsou označeny nejen barvou, ale i textem.</li>
+              <li>Okamžitě se zobrazí vaše skóre a u každé otázky vaše odpověď i správná odpověď. Správné odpovědi jsou označeny nejen barvou, ale i textem; kvíz si pak můžete spustit znovu tlačítkem <strong>Zkusit znovu</strong>.</li>
             </ol>`,
       },
       {
@@ -157,7 +167,8 @@ const FAQ = [
       },
       {
         q: 'Ukládají se moje výsledky? Vidí je lektor?',
-        a: `<p>Výsledky se ukládají <strong>anonymně</strong>. K odeslání kvízu se nemusíte přihlašovat a neukládá se žádný údaj, podle kterého by vás šlo identifikovat. Lektor vidí jen souhrnné statistiky (kolikrát byl kvíz vyplněn a jaký je průměrný výsledek), ne to, kdo jak odpovídal.</p>`,
+        a: `<p>K odeslání kvízu se nemusíte přihlašovat a neukládá se ID uživatele, IP adresa ani cookie. Při spuštění můžete dobrovolně vyplnit <strong>Jméno</strong> (max. 40 znaků) – pokud ho nevyplníte, výsledek se uloží <strong>anonymně</strong>.</p>
+            <p>Přihlášený autor kurzu vidí v přehledu <strong>Výsledky</strong> počet vyplnění, průměrnou úspěšnost, úspěšnost jednotlivých otázek a seznam odevzdání (čas, skóre a případně zadané jméno, jinak pomlčku).</p>`,
       },
       {
         q: 'Proč nemohu kvíz spustit?',
@@ -188,7 +199,7 @@ const FAQ = [
         q: 'Které události se do kanálu zapisují automaticky?',
         a: `<ul>
               <li>vytvoření kurzu,</li>
-              <li>změna názvu, popisku, předmětu, obtížnosti, termínu uzavření nebo náhledového obrázku,</li>
+              <li>změna názvu, popisku, předmětu, obtížnosti, jazyka kurzu, termínu uzavření nebo náhledového obrázku,</li>
               <li>přidání, úprava i odebrání studijního materiálu,</li>
               <li>přidání, úprava i odebrání kvízu.</li>
             </ul>
@@ -239,7 +250,7 @@ const FAQ = [
       {
         q: 'Jak napíšu recenzi kurzu?',
         a: `<ol>
-              <li>Otevřete detail kurzu a sjeďte dolů do sekce <strong>Recenze kurzu</strong> (nebo klikněte na hodnocení pod názvem kurzu).</li>
+              <li>Otevřete detail kurzu a přejděte do sekce <strong>Recenze kurzu</strong> (tlačítkem rychlé navigace, kliknutím na hodnocení v hlavičce kurzu nebo na telefonu sjetím na konec stránky).</li>
               <li>Vyberte počet hvězdiček od <strong>1 do 5</strong>. Hodnocení je jediné povinné pole.</li>
               <li>Volitelně vyplňte jméno (jinak se zobrazí „Anonym“, nejvýše 40 znaků) a svou zkušenost (nejvýše 1000 znaků).</li>
               <li>Klikněte na <strong>Odeslat recenzi</strong>. Recenze se hned objeví v seznamu a promítne se do průměrného hodnocení.</li>
@@ -291,7 +302,7 @@ const FAQ = [
               <li><strong>krátké představení</strong> „o mně“ (nejvýše 1000 znaků),</li>
               <li><strong>profilovou fotku</strong> (PNG, JPG, GIF nebo WebP, nejvýše 5 MB); fotku lze také odebrat.</li>
             </ul>
-            <p>Fotka, jméno a představení se zobrazují veřejně v okénku <em>O lektorovi</em> v detailu vašich kurzů. Přihlašovací jméno se tím nemění.</p>`,
+            <p>Fotka, jméno a představení se zobrazují veřejně v okénku <em>O lektorovi</em> a vaše jméno i v informacích u vašich kurzů (dokud ho nevyplníte, použije se přihlašovací jméno). Přihlašovací jméno se tím nemění.</p>`,
       },
       {
         q: 'Jak se zaregistruji jako lektor?',
@@ -326,12 +337,23 @@ const FAQ = [
       {
         q: 'Jak vytvořím nový kurz?',
         a: `<ol>
-              <li>Přihlaste se a otevřete <strong>Dashboard</strong>.</li>
-              <li>Založte nový kurz a vyplňte všechna povinná pole: <strong>název</strong> (max. 120 znaků), <strong>popisek</strong> (max. 1000 znaků), <strong>předmět</strong> (vybíráte z pevné nabídky: Informatika, Matematika, Fyzika, Chemie, Biologie, Design, Jazyky, Dějepis, Zeměpis, Ekonomie nebo Jiné), <strong>obtížnost</strong> a <strong>datum uzavření</strong>.</li>
-              <li>Volitelně nahrajte <strong>náhledový obrázek</strong>. Pokud žádný nezvolíte, použije se výchozí motiv s logem Think different Academy.</li>
+              <li>Přihlaste se a otevřete <strong>Dashboard</strong> a klikněte na <strong>+ Přidat kurz</strong>.</li>
+              <li>Vyplňte všechna povinná pole: <strong>název</strong> (max. 120 znaků), <strong>popisek</strong> (max. 1000 znaků), <strong>předmět</strong> (vybíráte z pevné nabídky: Informatika, Matematika, Fyzika, Chemie, Biologie, Design, Jazyky, Dějepis, Zeměpis, Ekonomie nebo Jiné), <strong>obtížnost</strong>, <strong>jazyk kurzu</strong> (CZ, EN, DE, SK nebo PL) a <strong>datum uzavření</strong> (30 dnů po něm se kurz automaticky smaže).</li>
+              <li>Volitelně nahrajte <strong>náhledový obrázek</strong> (PNG, JPG/JPEG, GIF, WEBP nebo SVG do 5 MB) nebo vložte URL adresu obrázku. Pokud žádný nezvolíte, použije se výchozí motiv s logem Think different Academy.</li>
               <li>Uložte. Kurz se objeví v katalogu a v jeho informačním kanálu vznikne první událost.</li>
             </ol>
-            <p>Jméno lektora se do kurzu doplní automaticky z přihlášení, nemusíte ho vyplňovat.</p>`,
+            <p>Jako autor se ke kurzu přiřadí váš účet a zobrazuje se vaše jméno z profilu (nevyplněné zastoupí přihlašovací jméno).</p>`,
+      },
+      {
+        q: 'Jak upravím kurz a spravuji jeho materiály, kvízy či novinky?',
+        a: `<p>V <strong>Dashboardu</strong> klikněte u svého kurzu na tlačítko <strong>Upravit</strong>. Otevře se okno správy se čtyřmi záložkami:</p>
+            <ul>
+              <li><strong>Údaje o kurzu</strong> – úprava názvu, popisku, předmětu, obtížnosti, jazyka, termínu uzavření i náhledového obrázku,</li>
+              <li><strong>Materiály</strong> – přidávání souborů nebo odkazů, úpravy a mazání,</li>
+              <li><strong>Kvízy</strong> – vytváření a úprava kvízů i přehled tlačítkem <strong>Výsledky</strong> (úspěšnost otázek a jednotlivá odevzdání),</li>
+              <li><strong>Informační kanál</strong> – psaní, úprava a mazání příspěvků pro studenty.</li>
+            </ul>
+            <p>Na všech záložkách je dole tlačítko <strong>Uložit změny</strong>, které po dokončení práce okno úprav rovnou zavře.</p>`,
       },
       {
         q: 'Mohu upravovat nebo mazat kurzy jiných lektorů?',
@@ -360,12 +382,13 @@ const FAQ = [
     items: [
       {
         q: 'Používá web cookies?',
-        a: `<p>Pouze jedinou technickou cookie <code>sid</code>, a to výhradně po <strong>přihlášení lektora</strong>. Slouží k udržení přihlášení, je označená jako <em>HttpOnly</em> (skripty na stránce ji nepřečtou) a po 8 hodinách vyprší. Běžní návštěvníci žádné cookies nedostanou a nejsou sledováni.</p>`,
+        a: `<p>Pouze jedinou technickou cookie <code>sid</code>, a to výhradně po <strong>přihlášení lektora</strong>. Slouží k udržení přihlášení, je označená jako <em>HttpOnly</em> (skripty na stránce ji nepřečtou) a po 8 hodinách vyprší. Běžní návštěvníci žádné cookies nedostanou a nejsou sledováni.</p>
+            <p>Pro nastavení rozhraní (jazyk, světlý/tmavý režim, zobrazení katalogu, oblíbené kurzy a přehled již ohodnocených kurzů) používá prohlížeč jen lokální úložiště <code>localStorage</code>, které se na server neposílá.</p>`,
       },
       {
         q: 'Jaké osobní údaje o mně portál ukládá?',
-        a: `<p><strong>Studenti:</strong> žádné. Kvízy jsou anonymní a oblíbené kurzy zůstávají jen ve vašem prohlížeči. Recenze obsahuje jen jméno, které sami zadáte (nebo „Anonym“).</p>
-            <p><strong>Lektoři:</strong> přihlašovací jméno, datum registrace a heslo, které se neukládá v čitelné podobě, ale jen jako hash. Nezjišťuje se e-mail ani jiný kontakt.</p>`,
+        a: `<p><strong>Studenti:</strong> účet nepotřebujete. Kvízy i recenze jsou bez zadání dobrovolného jména (max. 40 znaků) anonymní; pokud jméno vyplníte, uloží se jen k danému odevzdání či recenzi. Oblíbené kurzy, jazyk a motiv vzhledu zůstávají jen ve vašem prohlížeči.</p>
+            <p><strong>Lektoři:</strong> přihlašovací jméno, datum registrace, heslo uložené jako hash a nepovinné údaje z profilu (jméno, text „o mně“, případně profilová fotka). Nezjišťuje se e-mail ani jiný kontakt.</p>`,
       },
       {
         q: 'Jak jsou chráněna data a hesla?',
@@ -378,7 +401,7 @@ const FAQ = [
       },
       {
         q: 'Proč se po restartu serveru změnila data?',
-        a: `<p>Aplikace běží nad databází SQLite uloženou <strong>v paměti</strong>. Při každém startu serveru se proto vytvoří znovu a naplní ukázkovými kurzy. Je to záměr: nic se nemusí instalovat ani migrovat a nasazení trvá jen několik sekund. Co do aplikace vložíte během provozu, po restartu zmizí.</p>`,
+        a: `<p>Aplikace běží nad databází SQLite uloženou <strong>v paměti</strong>. Při každém startu serveru se proto vytvoří znovu a naplní ukázkovými kurzy. Je to záměr: nic se nemusí instalovat ani migrovat a nasazení trvá jen několik sekund. Co do aplikace vložíte během provozu, po restartu zmizí (a uzavřené kurzy se za provozu navíc samy smažou 30 dnů po datu uzavření).</p>`,
       },
       {
         q: 'Má aplikace veřejné API?',

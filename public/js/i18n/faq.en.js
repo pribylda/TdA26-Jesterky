@@ -3,7 +3,7 @@ I18N.addFaq('en', {
   zaciname: {
     title: 'Getting started', items: [
       ['What is Think different Academy and what is this website for?',
-        `<p>Think different Academy is a non-profit organisation focused on developing critical and creative thinking. This website is its learning portal: in one place you will find <strong>courses</strong>, <strong>study materials</strong>, <strong>quizzes</strong> and a <strong>news feed</strong> with the latest messages from the lecturer.</p>
+        `<p>Think different Academy is a non-profit organisation focused on developing critical and creative thinking. This website is its learning portal: in one place you will find <strong>courses</strong>, <strong>study materials</strong>, <strong>quizzes</strong>, a <strong>news feed</strong> with the latest messages from the lecturer and <strong>ratings and reviews</strong>.</p>
       <p>The goal is to learn in a modern, interactive way, without wading through long specialist texts.</p>`],
       ['Do I have to register or log in to study?',
         `<p><strong>No.</strong> Courses, materials, quizzes and the news feed are open to everyone without logging in and without creating an account. You never enter an e-mail address or a password.</p>
@@ -12,14 +12,21 @@ I18N.addFaq('en', {
         `<p>The application contains no payments, subscriptions or ads. Think different Academy is a non-profit organisation and the portal is meant to be freely available.</p>`],
       ['How do I get started with my first course?',
         `<ol>
-        <li>Click <strong>Courses</strong> in the top bar (or <em>Explore courses</em> on the home page).</li>
-        <li>Choose a course that interests you. The name, description, subject and difficulty label will help you.</li>
-        <li>On the course page, go through the <strong>materials</strong>, try the <strong>quiz</strong> and follow the <strong>news feed</strong>.</li>
+        <li>Click <strong>Courses</strong> in the top bar (or <em>Explore courses</em> or any subject or level tile on the home page).</li>
+        <li>Choose a course that interests you. The preview, name, description, subject, rating and difficulty label will help you.</li>
+        <li>On the course page you will find an overview of key details (lecturer name, subject, difficulty, language, closing date and status), quick-jump buttons, as well as the <strong>Study materials</strong>, <strong>Quizzes</strong>, the <strong>About the lecturer</strong> card, <strong>Course news</strong> and <strong>Course reviews</strong>.</li>
       </ol>
       <p>If you are not sure about your level, start with a course labelled <em>Beginner</em> or <em>Easy</em>.</p>`],
       ['On which devices and in which browsers does the website work?',
-        `<p>The website is responsive and has been tested in Chrome on a phone (375 px wide), a tablet (768 px) and a computer (1366 px). On narrow screens (up to 768 px) the navigation turns into a <strong>menu button (☰)</strong> that unfolds the links under the bar, and the filters on the Courses page appear above the list, so you do not need to scroll sideways.</p>
+        `<p>The website is responsive and has been tested in Chrome on a phone (375 px wide), a tablet (768 px) and a computer (1366 px). On narrow screens (up to 768 px) the navigation turns into a <strong>menu button (☰)</strong> that unfolds the links under the bar, the filters on the Courses page appear above the list and in course details the reviews move to the bottom of the page, so you do not need to scroll sideways.</p>
       <p>It uses modern JavaScript without add-ons, so we recommend a current version of Chrome, Edge, Firefox or Safari.</p>`],
+      ['How do I switch the website language or dark and light mode?',
+        `<p>On the right side of the top bar (on a phone inside the expandable <strong>menu ☰</strong>) you will find two switchers:</p>
+      <ul>
+        <li><strong>Language (CZ / EN / DE / SK / PL)</strong> – translates the whole interface, filters, subject names, date formats and the FAQ. Titles, descriptions, materials, quizzes, posts and reviews entered by users remain in the course's original language.</li>
+        <li><strong>Light / dark mode</strong> – a button with a moon or sun icon switches the colour theme of the whole site as well as the logo in the bar.</li>
+      </ul>
+      <p>Both preferences are saved in your browser (localStorage), so they are kept on your next visit.</p>`],
     ]
   },
   kurzy: {
@@ -35,7 +42,7 @@ I18N.addFaq('en', {
         <li><strong>Teacher</strong> – shows only the courses of the selected lecturer.</li>
       </ul>
       <p>In each group you can tick <strong>several options at once</strong> (for example Computer science and Design). Options from the same group are added together (“or”), different groups are combined (“and at the same time”). The number next to an option tells you how many courses it contains.</p>
-      <p>Above the list you will find the number of courses found, the <strong>sorting</strong> (for example by closing date) and the grid/list switch. Active filters are shown as <em>Active filters</em> tags; each can be removed with one click and <strong>Clear all</strong> removes them all. The results update immediately.</p>`],
+      <p>Above the list you will find the number of courses found, the <strong>sorting</strong> (Newest, Oldest, Best rated, Closing date) and the grid/list switch. Active filters are shown as <em>Active filters</em> tags and are also written into the page URL so you can bookmark or share the link. Each filter can be removed with one click and <strong>Clear all</strong> removes them all. The results update immediately.</p>`],
       ['What do the difficulty labels mean?',
         `<p>Each course can have one of five difficulty levels, shown with an icon and a name:</p>
       <ul>
@@ -50,17 +57,18 @@ I18N.addFaq('en', {
         `<p>Every course has a <strong>closing date</strong>. After it passes, the course is marked as closed and its preview image is shown in black and white.</p>
       <p>For a closed course the following applies:</p>
       <ul>
-        <li>you can still <strong>browse</strong> the course, its description, the list of materials, the quizzes and the news feed,</li>
+        <li>you can still <strong>browse</strong> the course, its description, the list of materials, the quizzes, the news feed and reviews,</li>
         <li>ordinary visitors <strong>cannot download files</strong>,</li>
         <li>ordinary visitors <strong>cannot take quizzes</strong> (the quiz shows “Quiz closed” instead of a button),</li>
         <li>the course author keeps access and can extend the course by changing the date.</li>
-      </ul>`],
+      </ul>
+      <p>After <strong>30 days</strong> from the closing date, a closed course is automatically deleted from the database (including uploaded files, quizzes, news and reviews).</p>`],
       ['Can I get back into a closed course?',
-        `<p>Only the course author can reopen a course, by changing the <strong>closing date</strong> to a later one. If you need materials from a closed course, ask the lecturer whose name is shown with the course.</p>`],
+        `<p>Only the course author can reopen a course, by changing the <strong>closing date</strong> to a later one (provided 30 days have not passed and the course has not been deleted yet). If you need materials from a closed course, ask the lecturer whose name is shown in the course details and in the <em>About the lecturer</em> card.</p>`],
       ['Why do I see only a few courses on the home page?',
-        `<p>The home page shows only the six newest courses as a taster. You will find the complete offer, including filters, in the <a href="/courses" data-link>Courses</a> section.</p>`],
+        `<p>The home page serves as an overview: it offers search, a rotating <strong>Featured course</strong>, portal statistics, a <em>How it works</em> guide, up to <strong>6 newest courses</strong> with quick subject filtering, level and subject tiles, and a horizontal <em>Closing soon</em> rail. You will find the complete offer with all filters in the <a href="/courses" data-link>Courses</a> section.</p>`],
       ['What if I cannot see the course I am looking for?',
-        `<p>Look at the <strong>Active filters</strong> row above the list – one of the filters may be switched on (subject, language, difficulty, teacher, “Open courses only” or “Favourites only”). Remove it by clicking its tag or use <strong>Clear all</strong> at the top of the filter panel. If the course is still missing, the lecturer may not have published it yet, or it was deleted.</p>`],
+        `<p>Look at the <strong>Active filters</strong> row above the list – one of the filters may be switched on (subject, language, difficulty, teacher, “Open courses only” or “Favourites only”). Remove it by clicking its tag or use <strong>Clear all</strong> at the top of the filter panel. If the course is still missing, the lecturer may not have published it yet, deleted it, or 30 days have passed since it closed.</p>`],
     ]
   },
   materialy: {
@@ -93,9 +101,9 @@ I18N.addFaq('en', {
       ['How does a quiz work?',
         `<ol>
         <li>On the course page, click <strong>Start quiz</strong> next to the quiz you want.</li>
-        <li>Answer the questions. In some you choose <em>one correct answer</em> (round buttons), in others <em>all correct answers</em> (checkboxes). The question type is always shown under its text.</li>
+        <li>Optionally enter your <strong>Name</strong> (otherwise the attempt is saved anonymously) and answer the questions. In some you choose <em>one correct answer</em> (round buttons), in others <em>all correct answers</em> (checkboxes). The question type is always shown under its text.</li>
         <li>Click <strong>Submit quiz</strong>.</li>
-        <li>Your score appears immediately, and for each question your answer and the correct answer. Correct answers are marked not only by colour but also by text.</li>
+        <li>Your score appears immediately, and for each question your answer and the correct answer. Correct answers are marked not only by colour but also by text; you can start the quiz again using <strong>Try again</strong>.</li>
       </ol>`],
       ['How are points counted?',
         `<p>Each question is worth <strong>1 point</strong>.</p>
@@ -108,7 +116,8 @@ I18N.addFaq('en', {
       ['Can I repeat a quiz?',
         `<p>Yes. The number of attempts is not limited and each submission is evaluated separately. For every quiz you can see how many times it has been completed (for example “Completed 12×”). Repeating is a great way to practise the material.</p>`],
       ['Are my results saved? Does the lecturer see them?',
-        `<p>Results are saved <strong>anonymously</strong>. You do not have to log in to submit a quiz and no data that could identify you is stored. The lecturer sees only summary statistics (how many times the quiz was completed and the average result), not who answered how.</p>`],
+        `<p>You do not have to log in to submit a quiz and no user ID, IP address or cookie is stored. When starting, you can optionally enter a <strong>Name</strong> (max. 40 characters) – if you leave it blank, the result is saved <strong>anonymously</strong>.</p>
+      <p>In the <strong>Results</strong> overview, the logged-in course author sees the number of attempts, average success rate, question-by-question success rate and a list of submissions (time, score and the entered name if provided, otherwise a dash).</p>`],
       ['Why can I not start a quiz?',
         `<ul>
         <li><strong>The quiz has no questions yet</strong> – the button is inactive and the lecturer still has to add them.</li>
@@ -128,7 +137,7 @@ I18N.addFaq('en', {
       ['Which events are recorded in the feed automatically?',
         `<ul>
         <li>creation of the course,</li>
-        <li>a change of the name, description, subject, difficulty, closing date or preview image,</li>
+        <li>a change of the name, description, subject, difficulty, course language, closing date or preview image,</li>
         <li>adding, editing and removing a study material,</li>
         <li>adding, editing and removing a quiz.</li>
       </ul>
@@ -162,7 +171,7 @@ I18N.addFaq('en', {
         `<p>The course disappears from the catalogue, and therefore does not appear in the list of favourites. Its identifier stays unused in the browser, but it does no harm.</p>`],
       ['How do I write a course review?',
         `<ol>
-        <li>Open the course page and scroll down to the <strong>Course reviews</strong> section (or click the rating below the course name).</li>
+        <li>Open the course page and go to the <strong>Course reviews</strong> section (using the quick-jump button, by clicking the rating in the course header, or on a phone by scrolling to the bottom of the page).</li>
         <li>Select the number of stars from <strong>1 to 5</strong>. The rating is the only required field.</li>
         <li>Optionally enter a name (otherwise “Anonymous” is shown, at most 40 characters) and your experience (at most 1000 characters).</li>
         <li>Click <strong>Submit review</strong>. The review appears in the list immediately and is reflected in the average rating.</li>
@@ -199,7 +208,7 @@ I18N.addFaq('en', {
         <li>a short <strong>“about me”</strong> text (at most 1000 characters),</li>
         <li>your <strong>profile picture</strong> (PNG, JPG, GIF or WebP, at most 5 MB); the picture can also be removed.</li>
       </ul>
-      <p>The picture, name and introduction are shown publicly in the <em>About the lecturer</em> box on the page of your courses. Your login name does not change.</p>`],
+      <p>The picture, name and introduction are shown publicly in the <em>About the lecturer</em> box, and your name is also shown in the details of your courses (if left blank, your login name is used). Your login name does not change.</p>`],
       ['How do I register as a lecturer?',
         `<ol>
         <li>On the <a href="/login" data-link>Login</a> page click <strong>Register</strong> (or open the <a href="/register" data-link>Registration</a> page directly).</li>
@@ -224,12 +233,21 @@ I18N.addFaq('en', {
         `<p>Yes, registration is open to anyone who wants to create courses, unless the portal administrator has switched it off. A new lecturer can create <strong>their own courses</strong> and manage their materials, quizzes, posts and reviews. They cannot interfere with other people's courses.</p>`],
       ['How do I create a new course?',
         `<ol>
-        <li>Log in and open the <strong>Dashboard</strong>.</li>
-        <li>Create a new course and fill in all required fields: <strong>name</strong> (max. 120 characters), <strong>description</strong> (max. 1000 characters), <strong>subject</strong> (chosen from a fixed list: Computer science, Mathematics, Physics, Chemistry, Biology, Design, Languages, History, Geography, Economics or Other), <strong>difficulty</strong> and <strong>closing date</strong>.</li>
-        <li>Optionally upload a <strong>preview image</strong>. If you choose none, the default design with the Think different Academy logo is used.</li>
+        <li>Log in, open the <strong>Dashboard</strong> and click <strong>+ Add course</strong>.</li>
+        <li>Fill in all required fields: <strong>name</strong> (max. 120 characters), <strong>description</strong> (max. 1000 characters), <strong>subject</strong> (chosen from a fixed list: Computer science, Mathematics, Physics, Chemistry, Biology, Design, Languages, History, Geography, Economics or Other), <strong>difficulty</strong>, <strong>course language</strong> (CZ, EN, DE, SK or PL) and <strong>closing date</strong> (the course is automatically deleted 30 days after it).</li>
+        <li>Optionally upload a <strong>preview image</strong> (PNG, JPG/JPEG, GIF, WEBP or SVG up to 5 MB) or paste an image URL. If you choose none, the default design with the Think different Academy logo is used.</li>
         <li>Save. The course appears in the catalogue and the first event appears in its news feed.</li>
       </ol>
-      <p>The lecturer's name is filled in automatically from your login, you do not have to enter it.</p>`],
+      <p>Your account is linked as the author and your profile name is displayed to visitors (falling back to your login name if unset).</p>`],
+      ['How do I edit a course and manage its materials, quizzes or news?',
+        `<p>In the <strong>Dashboard</strong>, click <strong>Edit</strong> next to your course. A management modal opens with four tabs:</p>
+      <ul>
+        <li><strong>Course details</strong> – edit the name, description, subject, difficulty, language, closing date and preview image,</li>
+        <li><strong>Materials</strong> – upload files or add links, edit and delete them,</li>
+        <li><strong>Quizzes</strong> – create and edit quizzes and inspect attempts via <strong>Results</strong> (question success rates and individual submissions),</li>
+        <li><strong>News feed</strong> – write, edit and delete posts for students.</li>
+      </ul>
+      <p>Every tab has a <strong>Save changes</strong> button at the bottom that closes the editing window when you are done.</p>`],
       ['Can I edit or delete other lecturers\' courses?',
         `<p>No. Each lecturer manages <strong>only their own courses</strong>, including their materials, quizzes and posts. Someone else's course can be browsed like by any visitor.</p>`],
       ['What happens to materials and quizzes when I delete a course?',
@@ -245,10 +263,11 @@ I18N.addFaq('en', {
   technika: {
     title: 'Privacy, security and technology', items: [
       ['Does the website use cookies?',
-        `<p>Only a single technical cookie <code>sid</code>, and only <strong>after a lecturer logs in</strong>. It is used to keep you logged in, it is marked <em>HttpOnly</em> (scripts on the page cannot read it) and expires after 8 hours. Ordinary visitors receive no cookies and are not tracked.</p>`],
+        `<p>Only a single technical cookie <code>sid</code>, and only <strong>after a lecturer logs in</strong>. It is used to keep you logged in, it is marked <em>HttpOnly</em> (scripts on the page cannot read it) and expires after 8 hours. Ordinary visitors receive no cookies and are not tracked.</p>
+      <p>For interface settings (language, light/dark mode, catalogue view, favourite courses and the list of courses already reviewed), the browser uses only local <code>localStorage</code>, which is not sent to the server.</p>`],
       ['What personal data does the portal store about me?',
-        `<p><strong>Students:</strong> none. Quizzes are anonymous and favourite courses stay only in your browser. A review contains only the name you enter yourself (or “Anonymous”).</p>
-      <p><strong>Lecturers:</strong> login name, registration date and password, which is not stored in readable form but only as a hash. No e-mail or other contact is collected.</p>`],
+        `<p><strong>Students:</strong> you do not need an account. Quizzes and reviews are anonymous unless you enter an optional name (max. 40 characters); if provided, it is stored only with that submission or review. Favourite courses, language and colour theme remain only in your browser.</p>
+      <p><strong>Lecturers:</strong> login name, registration date, password stored as a hash and optional profile details (name, “about me” text and profile picture if uploaded). No e-mail or other contact is collected.</p>`],
       ['How are data and passwords protected?',
         `<ul>
         <li>Lecturers' passwords are not stored in readable form but as a hash (scrypt algorithm).</li>
@@ -257,7 +276,7 @@ I18N.addFaq('en', {
         <li>The pages have a strict CSP policy (no inline scripts) and data changes are accepted only from the portal's own page.</li>
       </ul>`],
       ['Why did the data change after a server restart?',
-        `<p>The application runs on a SQLite database stored <strong>in memory</strong>. It is therefore created anew every time the server starts and filled with sample courses. This is intentional: nothing needs to be installed or migrated and deployment takes only a few seconds. Whatever you add to the application while it is running disappears after a restart.</p>`],
+        `<p>The application runs on a SQLite database stored <strong>in memory</strong>. It is therefore created anew every time the server starts and filled with sample courses. This is intentional: nothing needs to be installed or migrated and deployment takes only a few seconds. Whatever you add to the application while it is running disappears after a restart (and while running, closed courses are also deleted automatically 30 days after closing).</p>`],
       ['Does the application have a public API?',
         `<p>Yes. Courses, materials, quizzes and the feed are available through a REST API (JSON) at the address <code>/api</code>. According to the assignment the API is public. Writing through it is possible without logging in unless the administrator switches on the option <code>API_WRITE_AUTH=1</code>. Details can be found in the documentation in the <code>README.md</code> file.</p>`],
       ['What are the minimum requirements to run the application?',

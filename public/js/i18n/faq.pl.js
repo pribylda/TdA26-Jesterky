@@ -2,7 +2,7 @@
 I18N.addFaq('pl', {
   zaciname: { title: 'Pierwsze kroki', items: [
     ['Czym jest Think different Academy i do czego służy ta strona?',
-     `<p>Think different Academy to organizacja non-profit, która rozwija krytyczne i kreatywne myślenie. Ta strona jest jej portalem edukacyjnym: w jednym miejscu znajdziesz <strong>kursy</strong>, <strong>materiały do nauki</strong>, <strong>quizy</strong> i <strong>kanał informacyjny</strong> z aktualnymi wiadomościami od prowadzącego.</p>
+     `<p>Think different Academy to organizacja non-profit, która rozwija krytyczne i kreatywne myślenie. Ta strona jest jej portalem edukacyjnym: w jednym miejscu znajdziesz <strong>kursy</strong>, <strong>materiały do nauki</strong>, <strong>quizy</strong>, <strong>kanał informacyjny</strong> z aktualnymi wiadomościami od prowadzącego oraz <strong>oceny i recenzje</strong>.</p>
       <p>Celem jest nauka w nowoczesny, interaktywny sposób, bez żmudnego czytania długich tekstów specjalistycznych.</p>`],
     ['Czy muszę się rejestrować lub logować, żeby się uczyć?',
      `<p><strong>Nie.</strong> Kursy, materiały, quizy i kanał informacyjny są dostępne dla każdego bez logowania i bez zakładania konta. Nigdzie nie podajesz adresu e-mail ani hasła.</p>
@@ -11,14 +11,21 @@ I18N.addFaq('pl', {
      `<p>Aplikacja nie zawiera żadnych płatności, subskrypcji ani reklam. Think different Academy to organizacja non-profit, a portal jest pomyślany jako ogólnodostępny.</p>`],
     ['Jak zacząć pierwszy kurs?',
      `<ol>
-        <li>W górnym pasku kliknij <strong>Kursy</strong> (albo na stronie głównej <em>Przeglądaj kursy</em>).</li>
-        <li>Wybierz kurs, który cię zainteresował. Pomogą ci nazwa, opis, przedmiot i etykieta poziomu trudności.</li>
-        <li>Na stronie kursu przejrzyj <strong>materiały</strong>, wypróbuj <strong>quiz</strong> i śledź <strong>kanał informacyjny</strong>.</li>
+        <li>W górnym pasku kliknij <strong>Kursy</strong> (albo na stronie głównej <em>Przeglądaj kursy</em> lub dowolny kafel przedmiotu albo poziomu).</li>
+        <li>Wybierz kurs, który cię zainteresował. Pomogą ci podgląd, nazwa, opis, przedmiot, ocena i etykieta poziomu trudności.</li>
+        <li>Na stronie kursu znajdziesz przegląd podstawowych informacji (imię prowadzącego, przedmiot, poziom trudności, język, termin zamknięcia i status), przyciski szybkiej nawigacji, a także same <strong>Materiały do nauki</strong>, <strong>Quizy</strong>, ramkę <strong>O prowadzącym</strong>, <strong>Nowości w kursie</strong> oraz <strong>Recenzje kursu</strong>.</li>
       </ol>
       <p>Jeśli nie jesteś pewien swojego poziomu, zacznij od kursu z etykietą <em>Początkujący</em> lub <em>Łatwa</em>.</p>`],
     ['Na jakich urządzeniach i w jakich przeglądarkach działa strona?',
-     `<p>Strona jest responsywna i sprawdzona w Chrome na telefonie (szerokość 375 px), tablecie (768 px) i komputerze (1366 px). Na wąskich ekranach (do 768 px) nawigacja zmienia się w przycisk <strong>menu (☰)</strong>, który rozwija linki pod paskiem, a filtry na stronie Kursy pojawiają się nad listą, więc nie trzeba przewijać na boki.</p>
+     `<p>Strona jest responsywna i sprawdzona w Chrome na telefonie (szerokość 375 px), tablecie (768 px) i komputerze (1366 px). Na wąskich ekranach (do 768 px) nawigacja zmienia się w przycisk <strong>menu (☰)</strong>, który rozwija linki pod paskiem, filtry na stronie Kursy pojawiają się nad listą, a w szczegółach kursu recenzje przenoszą się na sam dół strony, więc nie trzeba przewijać na boki.</p>
       <p>Używany jest nowoczesny JavaScript bez dodatków, dlatego zalecamy aktualną wersję Chrome, Edge, Firefoksa lub Safari.</p>`],
+    ['Jak przełączyć język strony albo tryb ciemny i jasny?',
+     `<p>Po prawej stronie górnego paska (na telefonie wewnątrz rozwijanego <strong>menu ☰</strong>) znajdziesz dwa przełączniki:</p>
+      <ul>
+        <li><strong>Język (CZ / EN / DE / SK / PL)</strong> – tłumaczy cały interfejs, filtry, nazwy przedmiotów, formaty dat oraz FAQ. Tytuły, opisy, materiały, quizy, wpisy i recenzje wpisane przez użytkowników pozostają w oryginalnym języku kursu.</li>
+        <li><strong>Tryb jasny / ciemny</strong> – przycisk z ikoną księżyca lub słońca przełącza kolorystykę całej strony oraz logo na pasku.</li>
+      </ul>
+      <p>Oba wybory zapisują się w przeglądarce (localStorage), więc pozostają zachowane przy kolejnej wizycie.</p>`],
   ]},
   kurzy: { title: 'Kursy i wyszukiwanie', items: [
     ['Jak znajdę konkretny kurs?',
@@ -32,7 +39,7 @@ I18N.addFaq('pl', {
         <li><strong>Nauczyciel</strong> – pokazuje tylko kursy wybranego prowadzącego.</li>
       </ul>
       <p>W każdej grupie można zaznaczyć <strong>kilka opcji naraz</strong> (na przykład Informatyka i Design). Opcje z tej samej grupy się sumują („lub”), różne grupy się łączy („i jednocześnie”). Liczba przy opcji pokazuje, ile kursów zawiera.</p>
-      <p>Nad listą znajdziesz liczbę znalezionych kursów, <strong>sortowanie</strong> (na przykład według terminu zamknięcia) i przełącznik siatki oraz listy. Włączone filtry widać jako etykiety <em>Aktywne filtry</em>; każdą można usunąć jednym kliknięciem, a <strong>Wyczyść wszystko</strong> usuwa wszystkie. Wyniki odświeżają się od razu.</p>`],
+      <p>Nad listą znajdziesz liczbę znalezionych kursów, <strong>sortowanie</strong> (Najnowsze, Najstarsze, Najlepiej oceniane, Data zamknięcia) i przełącznik siatki oraz listy. Włączone filtry widać jako etykiety <em>Aktywne filtry</em> i zapisują się one również w adresie strony, więc link można zapisać lub udostępnić. Każdy filtr można usunąć jednym kliknięciem, a <strong>Wyczyść wszystko</strong> usuwa wszystkie. Wyniki odświeżają się od razu.</p>`],
     ['Co oznaczają etykiety poziomu trudności?',
      `<p>Każdy kurs może mieć jeden z pięciu poziomów trudności oznaczonych ikoną i nazwą:</p>
       <ul>
@@ -47,17 +54,18 @@ I18N.addFaq('pl', {
      `<p>Każdy kurs ma <strong>termin zamknięcia</strong>. Po jego upływie kurs jest oznaczany jako zamknięty, a jego obraz podglądu wyświetla się w czerni i bieli.</p>
       <p>W zamkniętym kursie obowiązuje:</p>
       <ul>
-        <li>kurs, jego opis, listę materiałów, quizy i kanał informacyjny nadal możesz <strong>przeglądać</strong>,</li>
+        <li>kurs, jego opis, listę materiałów, quizy, kanał informacyjny i recenzje nadal możesz <strong>przeglądać</strong>,</li>
         <li>zwykli odwiedzający <strong>nie mogą pobierać plików</strong>,</li>
         <li>zwykli odwiedzający <strong>nie mogą rozwiązywać quizów</strong> (zamiast przycisku przy quizie pojawia się „Quiz zamknięty”),</li>
         <li>autor kursu nadal ma do niego dostęp i może go przedłużyć, zmieniając termin.</li>
-      </ul>`],
+      </ul>
+      <p>Po upływie <strong>30 dni</strong> od daty zamknięcia zamknięty kurs jest automatycznie usuwany z bazy danych (wraz z przesłanymi plikami, quizami, nowościami i recenzjami).</p>`],
     ['Czy mogę wrócić do zamkniętego kursu?',
-     `<p>Kurs może ponownie otworzyć tylko jego autor, zmieniając <strong>termin zamknięcia</strong> na późniejszą datę. Jeśli potrzebujesz materiałów z zamkniętego kursu, poproś o nie prowadzącego, którego imię jest podane przy kursie.</p>`],
+     `<p>Kurs może ponownie otworzyć tylko jego autor, zmieniając <strong>termin zamknięcia</strong> na późniejszą datę (jeśli nie minęło jeszcze 30 dni i kurs nie został usunięty). Jeśli potrzebujesz materiałów z zamkniętego kursu, poproś o nie prowadzącego, którego imię jest podane w informacjach o kursie oraz w ramce <em>O prowadzącym</em>.</p>`],
     ['Dlaczego na stronie głównej widzę tylko kilka kursów?',
-     `<p>Strona główna pokazuje tylko sześć najnowszych kursów jako przedsmak. Pełną ofertę wraz z filtrami znajdziesz w sekcji <a href="/courses" data-link>Kursy</a>.</p>`],
+     `<p>Strona główna służy jako przegląd: oferuje wyszukiwanie, obracający się <strong>Polecany kurs</strong>, statystyki portalu, przewodnik <em>Jak to działa</em>, wybór do <strong>6 najnowszych kursów</strong> z szybkim filtrem przedmiotów, kafelki poziomów i przedmiotów oraz poziomy pasek <em>Wkrótce się zamykają</em>. Pełną ofertę ze wszystkimi filtrami znajdziesz w sekcji <a href="/courses" data-link>Kursy</a>.</p>`],
     ['Co zrobić, jeśli nie widzę kursu, którego szukam?',
-     `<p>Spójrz na wiersz <strong>Aktywne filtry</strong> nad listą – być może włączony jest któryś z filtrów (przedmiot, język, poziom trudności, nauczyciel, „Tylko otwarte kursy” lub „Tylko ulubione”). Usuń go kliknięciem w etykietę albo użyj <strong>Wyczyść wszystko</strong> u góry panelu filtrów. Jeśli kursu nadal brakuje, prowadzący mógł go jeszcze nie opublikować albo został usunięty.</p>`],
+     `<p>Spójrz na wiersz <strong>Aktywne filtry</strong> nad listą – być może włączony jest któryś z filtrów (przedmiot, język, poziom trudności, nauczyciel, „Tylko otwarte kursy” lub „Tylko ulubione”). Usuń go kliknięciem w etykietę albo użyj <strong>Wyczyść wszystko</strong> u góry panelu filtrów. Jeśli kursu nadal brakuje, prowadzący mógł go jeszcze nie opublikować, usunął go albo minęło już 30 dni od jego zamknięcia.</p>`],
   ]},
   materialy: { title: 'Materiały do nauki', items: [
     ['Jakie rodzaje materiałów do nauki znajdę w kursach?',
@@ -86,9 +94,9 @@ I18N.addFaq('pl', {
     ['Jak działa quiz?',
      `<ol>
         <li>Na stronie kursu przy wybranym quizie kliknij <strong>Rozpocznij quiz</strong>.</li>
-        <li>Odpowiedz na pytania. Przy niektórych wybierasz <em>jedną poprawną odpowiedź</em> (kółka), przy innych <em>wszystkie poprawne odpowiedzi</em> (pola wyboru). Typ pytania jest zawsze podany pod jego treścią.</li>
+        <li>Opcjonalnie możesz wpisać swoje <strong>Imię</strong> (w przeciwnym razie próba zostanie zapisana anonimowo) i odpowiedz na pytania. Przy niektórych wybierasz <em>jedną poprawną odpowiedź</em> (kółka), przy innych <em>wszystkie poprawne odpowiedzi</em> (pola wyboru). Typ pytania jest zawsze podany pod jego treścią.</li>
         <li>Kliknij <strong>Wyślij quiz</strong>.</li>
-        <li>Od razu pojawi się twój wynik, a przy każdym pytaniu twoja odpowiedź i poprawna odpowiedź. Poprawne odpowiedzi są oznaczone nie tylko kolorem, ale i tekstem.</li>
+        <li>Od razu pojawi się twój wynik, a przy każdym pytaniu twoja odpowiedź i poprawna odpowiedź. Poprawne odpowiedzi są oznaczone nie tylko kolorem, ale i tekstem; quiz możesz uruchomić ponownie przyciskiem <strong>Spróbuj ponownie</strong>.</li>
       </ol>`],
     ['Jak liczone są punkty?',
      `<p>Każde pytanie jest warte <strong>1 punkt</strong>.</p>
@@ -101,7 +109,8 @@ I18N.addFaq('pl', {
     ['Czy mogę powtórzyć quiz?',
      `<p>Tak. Liczba prób nie jest ograniczona, a każde przesłanie jest oceniane osobno. Przy każdym quizie widzisz, ile razy został już wypełniony (na przykład „Wypełniono 12×”). Powtarzanie to świetny sposób na przećwiczenie materiału.</p>`],
     ['Czy moje wyniki są zapisywane? Czy widzi je prowadzący?',
-     `<p>Wyniki są zapisywane <strong>anonimowo</strong>. Aby wysłać quiz, nie musisz się logować i nie jest zapisywana żadna informacja, po której dałoby się cię zidentyfikować. Prowadzący widzi tylko zbiorcze statystyki (ile razy quiz został wypełniony i jaki jest średni wynik), a nie to, kto jak odpowiadał.</p>`],
+     `<p>Aby wysłać quiz, nie musisz się logować i nie jest zapisywane ID użytkownika, adres IP ani plik cookie. Przy rozpoczęciu możesz dobrowolnie wpisać <strong>Imię</strong> (maks. 40 znaków) – jeśli je pominiesz, wynik zostanie zapisany <strong>anonimowo</strong>.</p>
+      <p>Zalogowany autor kursu widzi w widoku <strong>Wyniki</strong> liczbę wypełnień, średnią skuteczność, skuteczność poszczególnych pytań oraz listę zgłoszeń (czas, wynik i ewentualnie podane imię, w przeciwnym razie kreskę).</p>`],
     ['Dlaczego nie mogę rozpocząć quizu?',
      `<ul>
         <li><strong>Quiz nie ma jeszcze pytań</strong> – przycisk jest nieaktywny, a prowadzący musi je dopiero uzupełnić.</li>
@@ -119,7 +128,7 @@ I18N.addFaq('pl', {
     ['Jakie zdarzenia są zapisywane w kanale automatycznie?',
      `<ul>
         <li>utworzenie kursu,</li>
-        <li>zmiana nazwy, opisu, przedmiotu, poziomu trudności, terminu zamknięcia lub obrazu podglądu,</li>
+        <li>zmiana nazwy, opisu, przedmiotu, poziomu trudności, języka kursu, terminu zamknięcia lub obrazu podglądu,</li>
         <li>dodanie, edycja i usunięcie materiału do nauki,</li>
         <li>dodanie, edycja i usunięcie quizu.</li>
       </ul>
@@ -151,7 +160,7 @@ I18N.addFaq('pl', {
      `<p>Kurs zniknie z katalogu, a więc nie pojawi się na liście ulubionych. Jego identyfikator pozostanie w przeglądarce nieużywany, ale ci nie zaszkodzi.</p>`],
     ['Jak napisać recenzję kursu?',
      `<ol>
-        <li>Otwórz stronę kursu i zjedź w dół do sekcji <strong>Recenzje kursu</strong> (albo kliknij ocenę pod nazwą kursu).</li>
+        <li>Otwórz stronę kursu i przejdź do sekcji <strong>Recenzje kursu</strong> (przyciskiem szybkiej nawigacji, klikając ocenę w nagłówku kursu albo na telefonie przewijając na sam dół strony).</li>
         <li>Wybierz liczbę gwiazdek od <strong>1 do 5</strong>. Ocena jest jedynym wymaganym polem.</li>
         <li>Opcjonalnie wpisz imię (w przeciwnym razie wyświetli się „Anonim”, najwyżej 40 znaków) i swoje doświadczenie (najwyżej 1000 znaków).</li>
         <li>Kliknij <strong>Wyślij recenzję</strong>. Recenzja od razu pojawi się na liście i zostanie uwzględniona w średniej ocenie.</li>
@@ -186,7 +195,7 @@ I18N.addFaq('pl', {
         <li>krótki opis <strong>„o mnie”</strong> (najwyżej 1000 znaków),</li>
         <li><strong>zdjęcie profilowe</strong> (PNG, JPG, GIF lub WebP, najwyżej 5 MB); zdjęcie można też usunąć.</li>
       </ul>
-      <p>Zdjęcie, imię i opis są publicznie widoczne w ramce <em>O prowadzącym</em> na stronie Twoich kursów. Nazwa logowania się nie zmienia.</p>`],
+      <p>Zdjęcie, imię i opis są publicznie widoczne w ramce <em>O prowadzącym</em>, a twoje imię wyświetla się także w informacjach przy twoich kursach (dopóki go nie uzupełnisz, używana jest nazwa logowania). Nazwa logowania się nie zmienia.</p>`],
     ['Jak zarejestrować się jako prowadzący?',
      `<ol>
         <li>Na stronie <a href="/login" data-link>Logowanie</a> kliknij <strong>Zarejestruj się</strong> (albo otwórz od razu <a href="/register" data-link>Rejestrację</a>).</li>
@@ -211,12 +220,21 @@ I18N.addFaq('pl', {
      `<p>Tak, rejestracja jest otwarta dla każdego, kto chce tworzyć kursy, o ile administrator portalu jej nie wyłączył. Nowy prowadzący może zakładać <strong>własne kursy</strong> i zarządzać ich materiałami, quizami, wpisami i recenzjami. Nie może ingerować w cudze kursy.</p>`],
     ['Jak utworzyć nowy kurs?',
      `<ol>
-        <li>Zaloguj się i otwórz <strong>Dashboard</strong>.</li>
-        <li>Utwórz nowy kurs i wypełnij wszystkie wymagane pola: <strong>nazwę</strong> (maks. 120 znaków), <strong>opis</strong> (maks. 1000 znaków), <strong>przedmiot</strong> (wybierasz ze stałej listy: Informatyka, Matematyka, Fizyka, Chemia, Biologia, Design, Języki, Historia, Geografia, Ekonomia lub Inne), <strong>poziom trudności</strong> i <strong>datę zamknięcia</strong>.</li>
-        <li>Opcjonalnie dodaj <strong>obrazek podglądu</strong>. Jeśli żadnego nie wybierzesz, użyty zostanie domyślny motyw z logo Think different Academy.</li>
+        <li>Zaloguj się, otwórz <strong>Dashboard</strong> i kliknij <strong>+ Dodaj kurs</strong>.</li>
+        <li>Wypełnij wszystkie wymagane pola: <strong>nazwę</strong> (maks. 120 znaków), <strong>opis</strong> (maks. 1000 znaków), <strong>przedmiot</strong> (wybierasz ze stałej listy: Informatyka, Matematyka, Fizyka, Chemia, Biologia, Design, Języki, Historia, Geografia, Ekonomia lub Inne), <strong>poziom trudności</strong>, <strong>język kursu</strong> (CZ, EN, DE, SK lub PL) oraz <strong>datę zamknięcia</strong> (po 30 dniach od niej kurs zostanie automatycznie usunięty).</li>
+        <li>Opcjonalnie prześlij <strong>obrazek podglądu</strong> (PNG, JPG/JPEG, GIF, WEBP lub SVG do 5 MB) albo wklej adres URL obrazka. Jeśli żadnego nie wybierzesz, użyty zostanie domyślny motyw z logo Think different Academy.</li>
         <li>Zapisz. Kurs pojawi się w katalogu, a w jego kanale informacyjnym powstanie pierwsze zdarzenie.</li>
       </ol>
-      <p>Imię i nazwisko prowadzącego uzupełnia się w kursie automatycznie na podstawie logowania, nie musisz go wpisywać.</p>`],
+      <p>Jako autor do kursu zostaje przypisane twoje konto i wyświetlane jest imię z profilu (niewypełnione zastępuje nazwa logowania).</p>`],
+    ['Jak edytować kurs oraz zarządzać materiałami, quizami lub nowościami?',
+     `<p>W <strong>Dashboardzie</strong> kliknij przy swoim kursie przycisk <strong>Edytuj</strong>. Otworzy się okno zarządzania z czterema zakładkami:</p>
+      <ul>
+        <li><strong>Dane kursu</strong> – edycja nazwy, opisu, przedmiotu, poziomu trudności, języka, terminu zamknięcia i obrazka podglądu,</li>
+        <li><strong>Materiały</strong> – dodawanie plików lub linków, edycja i usuwanie,</li>
+        <li><strong>Quizy</strong> – tworzenie i edycja quizów oraz podgląd przyciskiem <strong>Wyniki</strong> (skuteczność pytań i poszczególne zgłoszenia),</li>
+        <li><strong>Kanał informacyjny</strong> – pisanie, edycja i usuwanie wpisów dla uczniów.</li>
+      </ul>
+      <p>Na każdej zakładce znajduje się na dole przycisk <strong>Zapisz zmiany</strong>, który po zakończeniu pracy od razu zamyka okno edycji.</p>`],
     ['Czy mogę edytować lub usuwać kursy innych prowadzących?',
      `<p>Nie. Każdy prowadzący zarządza <strong>tylko swoimi własnymi kursami</strong>, łącznie z ich materiałami, quizami i wpisami. Cudzy kurs może przeglądać jak każdy odwiedzający.</p>`],
     ['Co się stanie z materiałami i quizami, jeśli usunę kurs?',
@@ -230,10 +248,11 @@ I18N.addFaq('pl', {
   ]},
   technika: { title: 'Prywatność, bezpieczeństwo i technika', items: [
     ['Czy strona używa plików cookie?',
-     `<p>Tylko jednego technicznego pliku cookie <code>sid</code>, i to wyłącznie po <strong>zalogowaniu prowadzącego</strong>. Służy do utrzymania logowania, jest oznaczony jako <em>HttpOnly</em> (skrypty na stronie go nie odczytają) i wygasa po 8 godzinach. Zwykli odwiedzający nie dostają żadnych plików cookie i nie są śledzeni.</p>`],
+     `<p>Tylko jednego technicznego pliku cookie <code>sid</code>, i to wyłącznie po <strong>zalogowaniu prowadzącego</strong>. Służy do utrzymania logowania, jest oznaczony jako <em>HttpOnly</em> (skrypty na stronie go nie odczytają) i wygasa po 8 godzinach. Zwykli odwiedzający nie dostają żadnych plików cookie i nie są śledzeni.</p>
+      <p>Do ustawień interfejsu (język, tryb jasny/ciemny, widok katalogu, ulubione kursy i lista już ocenionych kursów) przeglądarka używa wyłącznie lokalnej pamięci <code>localStorage</code>, która nie jest wysyłana na serwer.</p>`],
     ['Jakie dane osobowe o mnie przechowuje portal?',
-     `<p><strong>Uczniowie:</strong> żadne. Quizy są anonimowe, a ulubione kursy zostają tylko w twojej przeglądarce. Recenzja zawiera tylko imię, które sam wpiszesz (lub „Anonim”).</p>
-      <p><strong>Prowadzący:</strong> nazwa logowania, data rejestracji i hasło, które nie jest przechowywane w czytelnej postaci, tylko jako hash. Nie jest zbierany e-mail ani inny kontakt.</p>`],
+     `<p><strong>Uczniowie:</strong> nie potrzebujesz konta. Quizy i recenzje są bez podania dobrowolnego imienia (maks. 40 znaków) anonimowe; jeśli je wpiszesz, zapisze się tylko przy danym zgłoszeniu lub recenzji. Ulubione kursy, język i motyw kolorystyczny pozostają wyłącznie w twojej przeglądarce.</p>
+      <p><strong>Prowadzący:</strong> nazwa logowania, data rejestracji, hasło zapisane jako hash oraz opcjonalne dane z profilu (imię, tekst „o mnie”, ewentualnie zdjęcie profilowe). Nie jest zbierany e-mail ani inny kontakt.</p>`],
     ['Jak chronione są dane i hasła?',
      `<ul>
         <li>Hasła prowadzących nie są przechowywane w czytelnej postaci, tylko jako hash (algorytm scrypt).</li>
@@ -242,7 +261,7 @@ I18N.addFaq('pl', {
         <li>Strony mają rygorystyczną politykę CSP (brak skryptów inline), a zmiany danych są przyjmowane tylko z własnej strony portalu.</li>
       </ul>`],
     ['Dlaczego po restarcie serwera dane się zmieniły?',
-     `<p>Aplikacja działa na bazie danych SQLite przechowywanej <strong>w pamięci</strong>. Przy każdym uruchomieniu serwera jest więc tworzona od nowa i wypełniana przykładowymi kursami. To zamierzone: nic nie trzeba instalować ani migrować, a wdrożenie trwa kilka sekund. To, co wprowadzisz do aplikacji w trakcie działania, po restarcie zniknie.</p>`],
+     `<p>Aplikacja działa na bazie danych SQLite przechowywanej <strong>w pamięci</strong>. Przy każdym uruchomieniu serwera jest więc tworzona od nowa i wypełniana przykładowymi kursami. To zamierzone: nic nie trzeba instalować ani migrować, a wdrożenie trwa kilka sekund. To, co wprowadzisz do aplikacji w trakcie działania, po restarcie zniknie (a zamknięte kursy w trakcie pracy usuwają się dodatkowo automatycznie 30 dni po dacie zamknięcia).</p>`],
     ['Czy aplikacja ma publiczne API?',
      `<p>Tak. Kursy, materiały, quizy i kanał są dostępne przez REST API (JSON) pod adresem <code>/api</code>. Zgodnie z zadaniem API jest publiczne. Zapisywać przez nie można bez logowania, o ile administrator nie włączy opcji <code>API_WRITE_AUTH=1</code>. Szczegóły znajdziesz w dokumentacji w pliku <code>README.md</code>.</p>`],
     ['Jakie są minimalne wymagania do uruchomienia aplikacji?',
