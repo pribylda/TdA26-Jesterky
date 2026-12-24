@@ -1,0 +1,13 @@
+# $schema: https://tourde.cloud/api/v2/schema
+exposedPort: 3000
+containers:
+  - name: web
+    image: registry.tourde.cloud/jesterky/web
+    port: 3000
+    env:
+      PORT: "3000"
+      NODE_ENV: "production"
+build:
+  - name: web
+    context: .
+    dockerfile: ./Dockerfile
