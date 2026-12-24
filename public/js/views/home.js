@@ -25,6 +25,7 @@ function viewHome() {
           </button>
         </form>
         <div class="chip-row hero-chips" id="hero-chips" aria-label="Rychlý výběr"></div>
+        <p id="api-health" aria-live="polite" style="margin-top:0.75rem;font-size:0.9rem;opacity:0.9;"></p>
       </div>
 
       <aside class="spotlight" id="spotlight" aria-live="polite" aria-label="Doporučený kurz">
@@ -161,7 +162,20 @@ function viewHome() {
   });
   observeReveal();
   _initHomeScroll();
+  _loadHealthStatus();
   _loadHomeCourses();
+}
+
+async function _loadHealthStatus() {
+  const el = $('#api-health');
+  if (!el) return;
+  try {
+    const data = await (await api('/api/v1/health')).json();
+    if (!$('#api-health')) return;
+    el.textContent = `Status: ${String(data.status || '').toUpperCase()}`;
+  } catch {
+    if ($('#api-health')) $('#api-health').textContent = 'Status: ERROR';
+  }
 }
 
 async function _loadHomeCourses() {
