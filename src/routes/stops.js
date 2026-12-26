@@ -116,16 +116,16 @@ router.get('/', (req, res) => {
 // GET /api/v1/stops/:id – detail jedné zastávky (200 OK / 400 / 404)
 router.get('/:id', (req, res) => {
   const id = parseId(req.params.id);
-  if (!id) return res.status(400).json({ message: 'Neplatné ID zastávky.' });
+  if (!id) return res.status(400).json({ error: 'Neplatné ID zastávky.' });
   const row = db.prepare(`${SELECT_STOP} WHERE id = ?`).get(id);
-  if (!row) return res.status(404).json({ message: 'Zastávka nenalezena.' });
+  if (!row) return res.status(404).json({ error: 'Zastávka nenalezena.' });
   res.status(200).json(serializeStop(row));
 });
 
 // POST /api/v1/stops – vytvoření nové zastávky (201 Created / 400)
 router.post('/', (req, res) => {
   const parsed = validateStopBody(req.body);
-  if (!parsed.ok) return res.status(400).json({ message: parsed.error });
+  if (!parsed.ok) return res.status(400).json({ error: parsed.error });
   const d = parsed.data;
 
   const info = db
@@ -144,13 +144,13 @@ router.post('/', (req, res) => {
 // PUT /api/v1/stops/:id – kompletní nahrazení existující zastávky (200 OK / 400 / 404)
 router.put('/:id', (req, res) => {
   const id = parseId(req.params.id);
-  if (!id) return res.status(400).json({ message: 'Neplatné ID zastávky.' });
+  if (!id) return res.status(400).json({ error: 'Neplatné ID zastávky.' });
 
   const existing = db.prepare('SELECT id FROM stops WHERE id = ?').get(id);
-  if (!existing) return res.status(404).json({ message: 'Zastávka nenalezena.' });
+  if (!existing) return res.status(404).json({ error: 'Zastávka nenalezena.' });
 
   const parsed = validateStopBody(req.body);
-  if (!parsed.ok) return res.status(400).json({ message: parsed.error });
+  if (!parsed.ok) return res.status(400).json({ error: parsed.error });
   const d = parsed.data;
 
   db.prepare(`
@@ -166,10 +166,10 @@ router.put('/:id', (req, res) => {
 // DELETE /api/v1/stops/:id – odstranění zastávky (204 No Content / 400 / 404)
 router.delete('/:id', (req, res) => {
   const id = parseId(req.params.id);
-  if (!id) return res.status(400).json({ message: 'Neplatné ID zastávky.' });
+  if (!id) return res.status(400).json({ error: 'Neplatné ID zastávky.' });
 
   const info = db.prepare('DELETE FROM stops WHERE id = ?').run(id);
-  if (info.changes === 0) return res.status(404).json({ message: 'Zastávka nenalezena.' });
+  if (info.changes === 0) return res.status(404).json({ error: 'Zastávka nenalezena.' });
   res.status(204).send();
 });
 
