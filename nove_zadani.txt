@@ -308,3 +308,32 @@ Pokud jsou vstupní data neplatná, vraťte 400 Bad Request. Pokud je v URL pou�
 Chybové odpovědi vracejte ve formátu definovaném ve Swagger specifikaci.
 
 14
+Zabezpečte operace, které mění data dopravního systému.
+
+Čtecí operace zůstávají veřejné:
+
+
+
+
+
+GET /api/v1/stops
+
+
+
+GET /api/v1/stops/:id
+
+Operace POST, PUT a DELETE musí vyžadovat platný administrátorský API klíč. Použijte klíč:
+
+Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk=
+
+Klient jej posílá pomocí Bearer schématu v HTTP hlavičce:
+
+Authorization: Bearer Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk=
+
+Pokud hlavička chybí nebo obsahuje neplatný klíč, vraťte 401 Unauthorized a požadovaná operace se nesmí provést.
+
+Autorizaci ověřte před zpracováním změny. Neautorizovaný požadavek nesmí změnit stav databáze ani v případě, že jinak obsahuje platná data.
+
+Přesné informace o zabezpečení jednotlivých endpointů naleznete také v přiložené Swagger specifikaci.
+
+15

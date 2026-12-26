@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const db = require('../db');
+const { requireAdminApiKey } = require('../middleware/auth');
 
 const SELECT_STOP = `
   SELECT id, name, image_url, is_transfer, x, y,
@@ -122,8 +123,8 @@ router.get('/:id', (req, res) => {
   res.status(200).json(serializeStop(row));
 });
 
-// POST /api/v1/stops – vytvoření nové zastávky (201 Created / 400)
-router.post('/', (req, res) => {
+// POST /api/v1/stops – vytvoření nové zastávky (201 Created / 400 / 401)
+router.post('/', requireAdminApiKey, (req, res) => {
   const parsed = validateStopBody(req.body);
   if (!parsed.ok) return res.status(400).json({ error: parsed.error });
   const d = parsed.data;
@@ -141,8 +142,8 @@ router.post('/', (req, res) => {
   res.status(201).json(serializeStop(created));
 });
 
-// PUT /api/v1/stops/:id – kompletní nahrazení existující zastávky (200 OK / 400 / 404)
-router.put('/:id', (req, res) => {
+// PUT /api/v1/stops/:id – kompletní nahrazení existující zastávky (200 OK / 400 / 401 / 404)
+router.put('/:id', requireAdminApiKey, (req, res) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Neplatné ID zastávky.' });
 
@@ -163,8 +164,8 @@ router.put('/:id', (req, res) => {
   res.status(200).json(serializeStop(updated));
 });
 
-// DELETE /api/v1/stops/:id – odstranění zastávky (204 No Content / 400 / 404)
-router.delete('/:id', (req, res) => {
+// DELETE /api/v1/stops/:id – odstranění zastávky (204 No Content / 400 / 401 / 404)
+router.delete('/:id', requireAdminApiKey, (req, res) => {
   const id = parseId(req.params.id);
   if (!id) return res.status(400).json({ error: 'Neplatné ID zastávky.' });
 
