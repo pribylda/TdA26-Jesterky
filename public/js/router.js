@@ -47,6 +47,7 @@ window.onpopstate = () => { scrollTopNow(); render(); };
 
 /* ── Hlavní render funkce ───────────────────────────────────── */
 function render() {
+  if (typeof _spotTimer !== 'undefined') clearInterval(_spotTimer);
   setNavOpen(false);
   const p = location.pathname;
   document.querySelectorAll('.nav-links a[data-link]').forEach(a => {

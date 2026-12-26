@@ -23,12 +23,12 @@ async function _loadStopDetail(id) {
   let stop;
   try {
     const res = await api('/api/v1/stops/' + encodeURIComponent(id));
-    if (res.status === 404) {
+    if (res.status === 404 || res.status === 400) {
       if (!$('#stop-detail')) return;
       box.innerHTML = `
         <div class="empty" role="alert">
           <h2>Zastávka nenalezena</h2>
-          <p style="margin:.5rem 0 1.25rem;">Zastávka s ID ${esc(id)} v systému neexistuje.</p>
+          <p style="margin:.5rem 0 1.25rem;">Požadovaná zastávka není v nabídce.</p>
           <a class="btn btn-primary" href="/stops" data-link>Zobrazit všechny zastávky</a>
         </div>`;
       return;
@@ -37,7 +37,7 @@ async function _loadStopDetail(id) {
     stop = await res.json();
   } catch {
     if (!$('#stop-detail')) return;
-    box.innerHTML = `<div class="empty" role="alert">Nepodařilo se načíst detail zastávky.</div>`;
+    box.innerHTML = `<div class="empty" role="alert">Detail zastávky se nepodařilo načíst. Zkuste to prosím znovu.</div>`;
     return;
   }
 
@@ -54,30 +54,30 @@ async function _loadStopDetail(id) {
 
   box.innerHTML = `
     <article class="card" style="overflow:hidden;">
-      <div class="${stop.image_url ? '' : 'card-thumb card-thumb-default'}" style="max-height:360px;min-height:200px;overflow:hidden;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;">
+      <div class="${stop.image_url ? '' : 'card-thumb card-thumb-default'}" style="max-height:380px;min-height:220px;overflow:hidden;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;">
         ${stop.image_url
           ? `<img src="${esc(stop.image_url)}" alt="${esc(stop.name)}"
-                  style="width:100%;max-height:360px;object-fit:cover;display:block;">`
+                  style="width:100%;max-height:380px;object-fit:cover;display:block;">`
           : `<img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
                   alt="${esc(stop.name)}" style="max-height:96px;opacity:.9;">`}
       </div>
       <div style="padding:2rem;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
           <div>
-            <span class="cc-subject">${stop.is_transfer ? 'Přestupní zastávka' : 'Zastávka'}</span>
-            <h1 style="font-size:2rem;margin-top:.25rem;">${esc(stop.name)}</h1>
+            <span class="cc-subject">${stop.is_transfer ? 'Přestupní zastávka' : 'Zastávka kampusu'}</span>
+            <h1 style="font-size:2.1rem;margin-top:.25rem;">${esc(stop.name)}</h1>
           </div>
-          <span class="badge">ID: ${esc(stop.id)}</span>
+          ${stop.wheelchair_accessible ? '<span class="tag-active">Bezbariérový přístup</span>' : ''}
         </div>
 
         <p style="color:var(--text-muted);margin-bottom:1.5rem;">
-          Pozice v mapě kampusu: <strong>X = ${esc(stop.x)}</strong>, <strong>Y = ${esc(stop.y)}</strong>
+          Poloha v mapě kampusu: <strong>X = ${esc(stop.x)}</strong>, <strong>Y = ${esc(stop.y)}</strong>
         </p>
 
-        <h2 style="font-size:1.25rem;margin-bottom:.75rem;">Vybavení a vlastnosti</h2>
+        <h2 style="font-size:1.25rem;margin-bottom:.75rem;">Vybavení zastávky</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;">
           ${features.map(f => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-radius:10px;border:1px solid var(--border, rgba(0,0,0,.1));background:var(--surface-2, rgba(0,112,187,.05));">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--border, rgba(0,0,0,.1));background:var(--surface-2, rgba(0,112,187,.05));">
               <span>${esc(f.label)}</span>
               <strong style="color:${f.value ? 'var(--blue-dark, #0257A5)' : 'var(--text-muted)'};">${f.value ? 'Ano' : 'Ne'}</strong>
             </div>

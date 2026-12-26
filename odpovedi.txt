@@ -3,3 +3,12 @@
 Zvolili jsme Node.js (Express), vestavěnou databázi SQLite (node:sqlite) a jednoduchý frontend v HTML, CSS a JavaScriptu. Zvažovali jsme i externí databázi (např. MySQL), ale SQLite je pro nás jednodušší, nepotřebuje žádný extra server a aplikace se snadno nasazuje na Tour de Cloud.
 
 V této fázi jsme připravili základ projektu, přidali MIT licenci (LICENSE i package.json), vytvořili hlavní stránku s textem „Think different Academy“, udělali endpoint GET /api/v1/health vracející {"status":"ok"} a jeho výsledek zobrazujeme na stránce jako „Status: OK“. Do databáze jsme uložili název týmu (Jesterky) a členy (Anna Uhlířová, David Přibyl) a načítáme je přes GET /api/v1/team do patičky webu.
+
+
+=== Fáze 2 – Rozhodovací log ===
+
+Pro opakované vytvoření databáze bez trvalého úložiště jsme zavedli vlastní jednoduchý migrační systém (tabulka schema_migrations v src/db/migrations.js), který při startu automaticky vytvoří tabulky a poté se spustí seed ze souboru src/db/data/stops.csv. K 15 zastávkám jsme automaticky přiřadili jejich PNG obrázky ze složky public/assets/stopsImages/, takže po každém novém nasazení jsou všechna data i obrázky hned připravené.
+
+Pro zastávky jsme vytvořili kompletní CRUD REST API na /api/v1/stops podle OpenAPI specifikace. Přidali jsme přísnou validaci vstupů (povinná pole, typy boolean, platná HTTP/HTTPS URL nebo null pro image_url, zákaz cizích polí, kontrola ID v URL) a jednotný formát chybových odpovědí {"error": "..."} (400 / 404). Zápisové operace (POST, PUT, DELETE) jsme zabezpečili Bearer API klíčem s porovnáním přes timingSafeEqual (401 bez platného klíče), zatímco čtení (GET) zůstalo veřejné.
+
+Na frontendu jsme podle brandmanuálu Think different Academy vytvořili seznam zastávek (/stops) s vyhledáváním podle názvu i vybavení a filtry vlastností (s možností snadného zrušení filtru a prázdným stavem) a detail zastávky (/stops/:id) s obrázkem, souřadnicemi a přehledem vybavení.
