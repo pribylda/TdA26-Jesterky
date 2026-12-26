@@ -38,3 +38,42 @@ Status: OK
 Endpoint /api/v1/health musí být skutečný API endpoint vracející data, nikoliv další stránka aplika
 
 4
+Připojte aplikaci k databázi a ověřte, že do ní dokážete ukládat data a následně je z aplikace znovu načíst.
+
+Do databáze uložte:
+
+
+
+
+
+název vašeho týmu
+
+
+
+jména jeho členů
+
+Způsob uložení i struktura databáze jsou na vás. Pokud nemáte důvod použít jiné řešení, doporučujeme například MySQL nebo SQLite.
+
+Zobrazené údaje musí být skutečně načteny z databáze; nestačí je pouze pevně zapsat do frontendového kódu. Uložené údaje následně zobrazte na libovolném místě webu – například v patičce stránky jako podpis autorů.
+
+Cílem úkolu je ověřit, že aplikace umí:
+
+
+
+
+
+připojit se k databázi
+
+
+
+uložit do ní data
+
+
+
+data znovu načíst
+
+
+
+zobrazit je ve frontendové čás
+
+5

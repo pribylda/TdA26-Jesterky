@@ -72,5 +72,21 @@ function view404() {
     </div>`;
 }
 
+/* Načtení názvu týmu a členů z databáze do patičky */
+async function loadTeamFooter() {
+  const el = $('#team-info');
+  if (!el) return;
+  try {
+    const res = await api('/api/v1/team');
+    if (!res.ok) return;
+    const data = await res.json();
+    const members = Array.isArray(data.members) ? data.members.join(', ') : '';
+    el.textContent = members
+      ? `Tým ${data.teamName}: ${members}`
+      : `Tým ${data.teamName}`;
+  } catch { /* server nedostupný */ }
+}
+
 /* Spuštění při načtení stránky */
 render();
+loadTeamFooter();
