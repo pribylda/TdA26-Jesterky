@@ -259,3 +259,52 @@ DELETE /api/v1/stops/:id – odstranění zastávky, 204 No Content bez těla od
 Pole id generuje aplikace nebo databáze a klient jej při vytváření ani úpravě neposílá. Při použití PUT posílá klient kompletní novou podobu zastávky, nikoliv pouze změněná pole.
 
 Přiložený Swagger soubor obsahuje kompletní specifikaci API. Berte jej jako závazný kontrakt pro podobu vstupů a odpovědí.
+
+13
+Doplňte API zastávek tak, aby správně reagovalo také na neplatné požadavky a situace, kdy požadovanou operaci nelze provést.
+
+Při vytváření a úpravě zastávky jsou povinná pole:
+
+
+
+
+
+name
+
+
+
+wheelchair_accessible
+
+
+
+has_shelter
+
+
+
+has_ticket_machine
+
+Pole image_url je nepovinné a může obsahovat také hodnotu null. Vstupní data validujte podle API specifikace. Zejména:
+
+
+
+
+
+name musí být neprázdný řetězec o maximální délce 255 znaků
+
+
+
+image_url, pokud je vyplněno, musí obsahovat platnou URL o maximální délce 255 znaků
+
+
+
+wheelchair_accessible, has_shelter a has_ticket_machine musí obsahovat boolean hodnotu
+
+
+
+vstup nesmí obsahovat pole, která nejsou součástí specifikace
+
+Pokud jsou vstupní data neplatná, vraťte 400 Bad Request. Pokud je v URL použito neplatné ID zastávky, například hodnota menší než 1 nebo hodnota, která není celé číslo, vraťte 400 Bad Request. Pokud je ID platné, ale odpovídající zastávka neexistuje, vraťte 404 Not Found.
+
+Chybové odpovědi vracejte ve formátu definovaném ve Swagger specifikaci.
+
+14

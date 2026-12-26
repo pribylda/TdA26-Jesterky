@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ASSETS_DIR = path.join(__dirname, '..', '..', 'public', 'assets');
-const STOPS_CSV_PATH = path.join(ASSETS_DIR, 'stops.csv');
+const STOPS_CSV_PATH = path.join(__dirname, 'data', 'stops.csv');
 const STOPS_IMAGES_DIR = path.join(ASSETS_DIR, 'stopsImages');
 
 function parseBool(value) {
