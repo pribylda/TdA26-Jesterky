@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Think different Academy</title>
-  <meta name="description" content="Think different Academy – vzdělávací platforma pro rozvoj kritického a kreativního myšlení.">
+  <meta name="description" content="Think different Academy – dopravní síť kampusu a přehled o jejím fungování.">
   <meta name="theme-color" content="#0070BB">
   <script src="/static/js/theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_erb.svg">
 
-  <!-- Styly -->
+  <!-- Styly (sdílený vizuální styl TdA) -->
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/components.css">
   <link rel="stylesheet" href="/static/css/redesign.css">
 </head>
 <body>
 
-  <!-- Navigace – obsah vyplní router.js -->
+  <!-- Navigace -->
   <nav>
     <a class="nav-logo" href="/" data-link>
       <img class="logo-light" src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1.svg"
@@ -29,17 +29,6 @@
     </button>
     <ul class="nav-links" id="nav-links">
       <li><a href="/" data-link>Domů</a></li>
-      <li><a href="/courses" data-link>Kurzy</a></li>
-      <li><a href="/faq" data-link aria-label="Často kladené dotazy"><span class="nav-long">Časté dotazy</span><span class="nav-short">Dotazy</span></a></li>
-      <li class="nav-lang" translate="no">
-        <select id="lang-select" class="lang-select" aria-label="Jazyk / Language" title="Jazyk / Language">
-          <option value="cs">CZ</option>
-          <option value="en">EN</option>
-          <option value="de">DE</option>
-          <option value="sk">SK</option>
-          <option value="pl">PL</option>
-        </select>
-      </li>
       <li class="nav-theme">
         <button type="button" class="theme-toggle" id="theme-toggle"
                 aria-pressed="false" aria-label="Přepnout na tmavý režim" title="Přepnout na tmavý režim">
@@ -55,9 +44,6 @@
           <span class="theme-toggle-label">Tmavý režim</span>
         </button>
       </li>
-      <li id="nav-auth">
-        <a class="btn-login" href="/login" data-link>Přihlásit se jako lektor</a>
-      </li>
     </ul>
   </nav>
 
@@ -67,42 +53,12 @@
   <!-- Patička -->
   <footer>
     <img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_bily.svg" alt="">
-    &copy; 2026 Think different Academy &mdash; nezisková organizace
+    &copy; 2026 Think different Academy &mdash; dopravní síť kampusu (MIT Licence)
   </footer>
 
-  <!-- JavaScript: pořadí načítání je důležité! -->
-  <!-- 0) Jazyky: jádro, slovníky, FAQ překlady, spuštění -->
-  <script src="/static/js/i18n/i18n.js"></script>
-  <script src="/static/js/i18n/strings.ui.js"></script>
-  <script src="/static/js/i18n/strings.admin.js"></script>
-  <script src="/static/js/i18n/strings.redesign.js"></script>
-  <script src="/static/js/i18n/strings.subjects.js"></script>
-  <script src="/static/js/i18n/strings.filters.js"></script>
-  <script src="/static/js/i18n/faq.en.js"></script>
-  <script src="/static/js/i18n/faq.de.js"></script>
-  <script src="/static/js/i18n/faq.sk.js"></script>
-  <script src="/static/js/i18n/faq.pl.js"></script>
-  <script src="/static/js/i18n/init.js"></script>
-  <!-- 1) Helpers (api, diffBadge, formatDate) -->
+  <!-- JavaScript -->
   <script src="/static/js/api.js"></script>
-
-  <!-- 2) Views – jednotlivé stránky -->
   <script src="/static/js/views/home.js"></script>
-  <script src="/static/js/views/courses.js"></script>
-  <script src="/static/js/views/courseDetail.js"></script>
-  <script src="/static/js/views/quiz.js"></script>
-  <script src="/static/js/views/feed.js"></script>
-  <script src="/static/js/views/reviews.js"></script>
-  <script src="/static/js/views/login.js"></script>
-  <script src="/static/js/views/register.js"></script>
-  <script src="/static/js/views/faq.js"></script>
-  <script src="/static/js/views/profile.js"></script>
-  <script src="/static/js/views/courseForm.js"></script>
-  <script src="/static/js/views/dashboard.js"></script>
-  <script src="/static/js/views/dashboardQuizzes.js"></script>
-  <script src="/static/js/views/dashboardCourse.js"></script>
-
-  <!-- 3) Router – spustí render() jako poslední (views musí být načteny) -->
   <script src="/static/js/router.js"></script>
 
 </body>

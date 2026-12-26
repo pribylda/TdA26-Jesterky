@@ -1,7 +1,8 @@
 {
-  "name": "tda-app",
-  "version": "0.1.0",
-  "description": "Think different Academy – výukový portál",
+  "name": "tda-campus-transport",
+  "version": "1.0.0",
+  "description": "Think different Academy – dopravní síť kampusu",
+  "license": "MIT",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

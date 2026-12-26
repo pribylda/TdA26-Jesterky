@@ -1,0 +1,40 @@
+Zadání
+Think different Academy se rozrostla v rozsáhlý kampus. Každý den se mezi jednotlivými budovami, kolejemi, laboratořemi a eventovými prostory přesouvají stovky studentů, mentorů a návštěvníků. Vaším úkolem je vytvořit systém, který jim umožní v dopravní síti rychle najít cestu a zároveň poskytne správě akademie přehled o jejím fungování. V průběhu zadání postupně připravíte základ aplikace a databázi, vytvoříte REST API, uživatelské a administrátorské rozhraní a jednotlivé části následně propojíte do jednoho funkčního celku.
+
+
+
+
+
+
+1
+Think different Academy se rozrostla v rozsáhlý kampus. Každý den se mezi jednotlivými budovami, kolejemi, laboratořemi a eventovými prostory přesouvají stovky studentů, mentorů a návštěvníků. Vaším úkolem je vytvořit systém, který jim umožní v dopravní síti rychle najít cestu a zároveň poskytne správě akademie přehled o jejím fungování.
+
+V průběhu zadání postupně připravíte základ aplikace a databázi, vytvoříte REST API, uživatelské a administrátorské rozhraní a jednotlivé části následně propojíte do jednoho funkčního celku.
+
+V první fázi připravíte základní aplikaci, její REST API a připojení k databázi. Cílem je ověřit, že aplikace funguje, umí komunikovat s vlastním API a dokáže ukládat a načítat data z databáze.
+
+Projekt musí být licencovaný pod MIT licencí pro Tour de App.
+
+2
+Připravte projekt a vytvořte základní frontend aplikace.
+
+Na adrese / musí být dostupná hlavní stránka, na které zobrazíte text „Think different Academy“. Způsob zobrazení je na vás – cílem je ověřit, že dokážete aplikaci spustit, vytvořit vlastní stránku a zobrazit na ní obsah.
+
+Tento text slouží pouze jako součást úvodního ověření a nemusí být součástí dalších stránek ani budoucí podoby aplikace.
+
+3
+Vytvořte jednoduché REST API a ověřte, že frontend dokáže jeho odpověď použít.
+
+Implementujte endpoint GET /api/v1/health, který vrátí HTTP kód 200 OK a následující JSON odpověď:
+
+{
+  "status": "ok"
+}
+
+Na hlavní stránce zavolejte tento endpoint a zobrazte jeho odpověď ve formátu:
+
+Status: OK
+
+Endpoint /api/v1/health musí být skutečný API endpoint vracející data, nikoliv další stránka aplika
+
+4
