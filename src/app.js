@@ -10,6 +10,7 @@ app.disable('x-powered-by');
 app.use(securityHeaders);
 app.use(express.json({ limit: config.BODY_LIMIT }));
 
+app.use('/api/v1/stops', require('./routes/stops'));
 app.use('/api', require('./routes/api'));
 app.use('/api', apiNotFound); // neznámé API cesty → JSON 404
 

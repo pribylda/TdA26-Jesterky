@@ -76,4 +76,88 @@ data znovu načíst
 
 zobrazit je ve frontendové čás
 
+
+
+
+
+V předchozí fázi jste aplikaci připojili k databázi. Teď je čas začít ji skutečně plnit daty, se kterými bude Think different Academy dále pracovat.
+
+V této fázi vytvoříte databázové schéma pro zastávky, zajistíte jeho opakované vytvoření při nasazení, připravíte výchozí data a zpřístupníte je prostřednictvím REST API. Následně vytvoříte jednoduché uživatelské rozhraní pro vyhledávání a zobrazení detailu zastávky.
+
 5
+Zajistěte, aby bylo možné strukturu databáze opakovaně vytvořit z prostředků uložených přímo v projektu.
+
+V prostředí Tour de Cloud nemáte k dispozici trvalé úložiště pro databázi. Při novém nasazení aplikace proto nemůžete spoléhat na to, že předchozí databáze zůstane zachována. Aplikace musí být schopna potřebnou databázovou strukturu znovu připravit automaticky.
+
+Pokud vaše databáze a zvolená technologie používají databázové migrace, zaveďte je a další změny schématu provádějte jejich prostřednictvím. Pokud používáte jiné řešení – například deklarativní schéma, automatickou synchronizaci nebo databázový systém, který migrace běžně nevyžaduje – můžete použít odpovídající mechanismus.
+
+Výsledkem musí být, že lze databázi v novém prostředí připravit bez ručního vytváření tabulek, kolekcí nebo jiné struktury. Zvolený postup musí být součástí projektu a reprodukovatelný.
+
+6
+Přidejte do databáze strukturu pro ukládání zastávek podle následující specifikace:
+
+
+
+
+
+id – jednoznačný identifikátor zastávky
+
+
+
+name – povinný název zastávky o maximální délce 255 znaků
+
+
+
+image_url – URL obrázku zastávky o maximální délce 255 znaků
+
+
+
+is_transfer – zda je zastávka přestupní
+
+
+
+x – horizontální pozice zastávky
+
+
+
+y – vertikální pozice zastávky
+
+
+
+wheelchair_accessible – informace o bezbariérovém přístupu
+
+
+
+has_shelter – zda má zastávka přístřešek
+
+
+
+has_bench – zda má zastávka lavičku
+
+
+
+has_ticket_machine – zda je na zastávce automat na jízdenky
+
+
+
+has_display – zda má zastávka informační displej
+
+Konkrétní databázová reprezentace je na vás. Použijte mechanismus zavedený v předchozím úkolu tak, aby bylo možné strukturu znovu vytvořit při nasazení aplikace do nového prostředí.
+
+7
+Od této chvíle musí veškeré nové i upravované UI dodržovat přiložený brand manuál Think different Academy.
+
+Používejte definované barvy, typografii, spacing, komponenty a další vizuální principy tak, aby aplikace působila jako jeden konzistentní produkt.
+
+Nestačí, že je něco technicky správně. Chceme, aby bylo na první pohled poznat, že všechny části aplikace patří k sobě.
+
+Think different Academy BRANDmanuál: https://drive.google.com/d
+
+8
+Na adrese /stops vytvořte stránku se seznamem všech zastávek evidovaných v systému.
+
+U každé zastávky zobrazte alespoň její název a obrázek z image_url, podle kterých ji uživatel snadno rozpozná.
+
+Z každé položky seznamu se musí být možné prokliknout na detail konkrétní zastávky na adrese /stops/:id.
+
+Pokud systém neeviduje žádnou zastávku, zobrazte uživateli srozumitelnou informaci místo prázdného seznamu.

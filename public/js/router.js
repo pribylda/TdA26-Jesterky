@@ -18,10 +18,12 @@ function scrollTopNow() {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-/* SPA navigace: kliknutí na [data-link] odkaz */
+/* SPA navigace: kliknutí na [data-link] odkaz nebo na kartu s [data-href] */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-link]');
-  if (a) { e.preventDefault(); go(a.getAttribute('href')); }
+  if (a) { e.preventDefault(); go(a.getAttribute('href')); return; }
+  const card = e.target.closest('[data-href]');
+  if (card && !e.target.closest('a, button')) go(card.dataset.href);
 });
 
 /* ── Mobilní menu (hamburger) ───────────────────────────────── */
@@ -54,6 +56,8 @@ function render() {
   });
 
   if (p === '/') viewHome();
+  else if (p === '/stops') viewStops();
+  else if (p.startsWith('/stops/')) viewStopDetail(p.split('/')[2]);
   else           view404();
 }
 

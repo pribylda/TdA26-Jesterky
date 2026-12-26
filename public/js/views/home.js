@@ -11,9 +11,12 @@ function viewHome() {
              alt="Think different Academy">
         <h1>Think different Academy</h1>
         <p>Dopravní systém kampusu pro rychlé vyhledání cesty mezi budovami, kolejemi, laboratořemi a eventovými prostory.</p>
-        <div style="margin-top:1.5rem;display:inline-flex;align-items:center;gap:.65rem;padding:.65rem 1.1rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);font-weight:700;letter-spacing:.01em;">
-          <span id="api-health-dot" aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
-          <span id="api-health" aria-live="polite">Status: načítání…</span>
+        <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;">
+          <a class="btn btn-primary" href="/stops" data-link>Prohlédnout zastávky &rsaquo;</a>
+          <div style="display:inline-flex;align-items:center;gap:.65rem;padding:.65rem 1.1rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);font-weight:700;letter-spacing:.01em;">
+            <span id="api-health-dot" aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+            <span id="api-health" aria-live="polite">Status: načítání…</span>
+          </div>
         </div>
       </div>
 
