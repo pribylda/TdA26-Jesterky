@@ -27,10 +27,10 @@ const migrations = [
         CREATE TABLE IF NOT EXISTS stops (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           name TEXT NOT NULL CHECK(length(name) <= 255),
-          image_url TEXT NOT NULL DEFAULT '' CHECK(length(image_url) <= 255),
+          image_url TEXT DEFAULT NULL CHECK(image_url IS NULL OR length(image_url) <= 255),
           is_transfer INTEGER NOT NULL DEFAULT 0 CHECK(is_transfer IN (0, 1)),
-          x REAL NOT NULL,
-          y REAL NOT NULL,
+          x REAL NOT NULL DEFAULT 0,
+          y REAL NOT NULL DEFAULT 0,
           wheelchair_accessible INTEGER NOT NULL DEFAULT 0 CHECK(wheelchair_accessible IN (0, 1)),
           has_shelter INTEGER NOT NULL DEFAULT 0 CHECK(has_shelter IN (0, 1)),
           has_bench INTEGER NOT NULL DEFAULT 0 CHECK(has_bench IN (0, 1)),

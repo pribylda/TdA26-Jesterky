@@ -172,3 +172,90 @@ Způsob implementace je na vás. Vyhledávání můžete provádět na frontendu
 Pokud žádná zastávka vyhledávání neodpovídá, zobrazte uživateli srozumitelnou zprávu.
 
 Vyhledávání navrhněte tak, aby bylo pohodlné i při větším počtu zastávek. Uživatel musí mít možnost vyhledávací dotaz snadno upravit nebo zrušit a vrátit se k úplnému seznamu.
+
+10
+Na adrese /stops/:id vytvořte stránku s detailem konkrétní zastávky. Data načítejte z REST API vytvořeného v předchozích úkolech.
+
+Na stránce zobrazte alespoň:
+
+název zastávky
+
+obrázek zastávky podle hodnoty image_url
+
+informaci, zda je zastávka bezbariérově přístupná
+
+informaci, zda má zastávka přístřešek
+
+informaci, zda je na zastávce automat na jízdenky
+
+Pokud API neodpoví, vrátí chybu nebo požadovaná zastávka neexistuje, zobrazte uživateli srozumitelnou chybovou zprávu.
+
+Vzdělávací materiály
+
+11
+Naplňte databázi připraveným seznamem zastávek.
+
+Data naleznete v přiloženém souboru stops.csv. Soubor obsahuje názvy zastávek, informace o bezbariérovosti a jejich vybavení. Ke každé zastávce je zároveň připraven odpovídající obrázek v archivu stopsImages.zip. Jednotlivé obrázky musí být přiřazeny ke správným zastávkám a aplikace je musí být schopna používat po každém novém nasazení.
+
+Vytvořte seed, který načte všechny záznamy z dodaného souboru do databáze. V prostředí Tour de App vzniká při každém nasazení nová instance aplikace bez zachování předchozí databáze. Seed se proto musí automaticky spustit při přípravě nové instance aplikace tak, aby po nasazení byly výchozí zastávky vždy dostupné.
+
+Výchozí zastávky nesmí existovat pouze v aktuální databázi – musí být možné je kdykoliv znovu vytvořit ze zdrojových dat uložených v projektu.
+
+Po dokončení nasazení musí databáze obsahovat všechny zastávky uvedené v stops.csv a jejich hodnoty musí odpovídat dodaným datům.
+
+12
+Vytvořte REST API pro práci se zastávkami dopravního systému. Každá zastávka obsahuje:
+
+
+
+
+
+id – jednoznačný identifikátor zastávky
+
+
+
+name – název zastávky
+
+
+
+image_url – URL obrázku zastávky nebo null
+
+
+
+wheelchair_accessible – zda je zastávka bezbariérově přístupná
+
+
+
+has_shelter – zda má zastávka přístřešek
+
+
+
+has_ticket_machine – zda je na zastávce automat na jízdenky
+
+Implementujte následující endpointy:
+
+
+
+
+
+GET /api/v1/stops – seznam všech zastávek, 200 OK
+
+
+
+GET /api/v1/stops/:id – detail konkrétní zastávky, 200 OK
+
+
+
+POST /api/v1/stops – vytvoření nové zastávky, 201 Created a vytvořená zastávka
+
+
+
+PUT /api/v1/stops/:id – nahrazení údajů existující zastávky, 200 OK a aktualizovaná zastávka
+
+
+
+DELETE /api/v1/stops/:id – odstranění zastávky, 204 No Content bez těla odpovědi
+
+Pole id generuje aplikace nebo databáze a klient jej při vytváření ani úpravě neposílá. Při použití PUT posílá klient kompletní novou podobu zastávky, nikoliv pouze změněná pole.
+
+Přiložený Swagger soubor obsahuje kompletní specifikaci API. Berte jej jako závazný kontrakt pro podobu vstupů a odpovědí.

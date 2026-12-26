@@ -54,9 +54,12 @@ async function _loadStopDetail(id) {
 
   box.innerHTML = `
     <article class="card" style="overflow:hidden;">
-      <div style="max-height:360px;overflow:hidden;background:var(--blue-dark);">
-        <img src="${esc(stop.image_url)}" alt="${esc(stop.name)}"
-             style="width:100%;max-height:360px;object-fit:cover;display:block;">
+      <div class="${stop.image_url ? '' : 'card-thumb card-thumb-default'}" style="max-height:360px;min-height:200px;overflow:hidden;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;">
+        ${stop.image_url
+          ? `<img src="${esc(stop.image_url)}" alt="${esc(stop.name)}"
+                  style="width:100%;max-height:360px;object-fit:cover;display:block;">`
+          : `<img src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
+                  alt="${esc(stop.name)}" style="max-height:96px;opacity:.9;">`}
       </div>
       <div style="padding:2rem;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">

@@ -3,12 +3,12 @@
    ══════════════════════════════════════════ */
 
 const STOP_FILTERS = [
-  { key: 'is_transfer',           label: 'Přestupní' },
+  { key: 'is_transfer', label: 'Přestupní' },
   { key: 'wheelchair_accessible', label: 'Bezbariérová' },
-  { key: 'has_shelter',           label: 'Přístřešek' },
-  { key: 'has_bench',             label: 'Lavička' },
-  { key: 'has_ticket_machine',    label: 'Automat na jízdenky' },
-  { key: 'has_display',           label: 'Informační displej' },
+  { key: 'has_shelter', label: 'Přístřešek' },
+  { key: 'has_bench', label: 'Lavička' },
+  { key: 'has_ticket_machine', label: 'Automat na jízdenky' },
+  { key: 'has_display', label: 'Informační displej' },
 ];
 
 function viewStops() {
@@ -68,9 +68,13 @@ function _stopCardHtml(stop) {
   return `
     <article class="card course-card" data-href="/stops/${esc(stop.id)}">
       <div class="cc-media">
-        <div class="card-thumb">
-          <img src="${esc(stop.image_url)}" alt="${esc(stop.name)}" loading="lazy"
-               style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="card-thumb${stop.image_url ? '' : ' card-thumb-default'}">
+          ${stop.image_url
+      ? `<img src="${esc(stop.image_url)}" alt="${esc(stop.name)}" loading="lazy"
+                    style="width:100%;height:100%;object-fit:cover;display:block;">`
+      : `<img class="card-thumb-icon"
+                    src="/static/assets/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni-bile.svg"
+                    alt="${esc(stop.name)}">`}
         </div>
       </div>
       <div class="cc-body">
