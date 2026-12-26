@@ -161,3 +161,14 @@ U každé zastávky zobrazte alespoň její název a obrázek z image_url, podle
 Z každé položky seznamu se musí být možné prokliknout na detail konkrétní zastávky na adrese /stops/:id.
 
 Pokud systém neeviduje žádnou zastávku, zobrazte uživateli srozumitelnou informaci místo prázdného seznamu.
+
+9
+Na stránce /stops umožněte uživateli vyhledávat zastávky podle jejich názvu nebo vlastností.
+
+Vyhledávání musí pracovat s daty z API a výsledky musí odpovídat zadanému vyhledávacímu dotazu.
+
+Způsob implementace je na vás. Vyhledávání můžete provádět na frontendu nad již načtenými daty, nebo jej řešit na backendu. Pokud pro vyhledávání vytvoříte nové API, neměňte tím chování ani podobu existujících endpointů, na kterých staví předchozí části zadání a automatické testy.
+
+Pokud žádná zastávka vyhledávání neodpovídá, zobrazte uživateli srozumitelnou zprávu.
+
+Vyhledávání navrhněte tak, aby bylo pohodlné i při větším počtu zastávek. Uživatel musí mít možnost vyhledávací dotaz snadno upravit nebo zrušit a vrátit se k úplnému seznamu.
